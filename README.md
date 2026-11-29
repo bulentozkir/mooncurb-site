@@ -15,7 +15,7 @@ Official static GitHub Pages showcase for **MoonCurb · Parking Rush** — an of
 
 ## Site presentation
 
-The site uses shared CSS and vanilla JavaScript with no build step. Serve the repository with a static HTTP server. When testing the custom 404 page, mount the site under `/mooncurb-site/` to match GitHub Pages so project-root links resolve from missing nested URLs as well. Clear View (`F9`) increases contrast across every page. The Microsoft Store icon in the header jumps to the download section, where the matching button opens Microsoft Store search for MoonCurb (updateable to the direct product URL once live). The closing button fades from curb-amber to pale mint and back once when it enters view, remaining static under reduced motion or forced colors.
+The site uses shared CSS and vanilla JavaScript with no build step. Serve the repository with a static HTTP server. When testing the custom 404 page, mount the site under `/mooncurb-site/` to match GitHub Pages so project-root links resolve from missing nested URLs as well. Clear View (`F9`) increases contrast across every page. The Microsoft Store icon in the header jumps to the download section, where the matching button opens the MoonCurb Microsoft Store product page (`9P0P6C56KXL4`). The closing button fades from curb-amber to pale mint and back once when it enters view, remaining static under reduced motion or forced colors.
 
 Gameplay videos use seekable, fast-start inline MP4s with `preload="none"`. Gallery links open full-resolution PNGs directly when JavaScript is unavailable and open an accessible `<dialog>` lightbox viewer when JavaScript is active. Heavier plates display responsive WebP thumbnails from `assets/thumbnails/`.
 

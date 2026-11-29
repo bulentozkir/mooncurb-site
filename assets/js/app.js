@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=4", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=5", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -465,18 +465,31 @@
     });
   }
 
-  function vehiclePalette(id, len, isTarget) {
-    if (isTarget) return ["#dc2c42", "#ffffff"];
-    if (len >= 3) return ["#48a874", "#0b0d14"];
-    let h = 0;
-    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-    const cols = [
-      ["#ebaa26", "#0b0d14"],
-      ["#4f88d4", "#0b0d14"],
-      ["#d6c6ac", "#0b0d14"],
-      ["#d47a6a", "#0b0d14"],
-    ];
-    return cols[h % cols.length];
+  // Exact 16-color maximally distinct low-vision & colorblind-aware palette from PixelArt16BitBaker.AccessibleVehiclePalette
+  const ACCESSIBLE_PALETTE = [
+    ["#e61938", "#ffffff"], // 0: Vivid Crimson Red (Hero)
+    ["#00a8e8", "#05060a"], // 1: Bright Sky Cyan
+    ["#ffb703", "#05060a"], // 2: Vivid Amber Gold
+    ["#00c48c", "#05060a"], // 3: Bright Emerald Green
+    ["#a855f7", "#ffffff"], // 4: Vivid Violet Purple
+    ["#ff5ca8", "#05060a"], // 5: Bright Magenta Pink
+    ["#ff6b1a", "#05060a"], // 6: Vivid Tangerine Orange
+    ["#56cfe1", "#05060a"], // 7: Crisp Ice Aqua
+    ["#9ef01a", "#05060a"], // 8: Bright Lime Chartreuse
+    ["#3a86ff", "#ffffff"], // 9: Vivid Cobalt Blue
+    ["#f4efe6", "#05060a"], // A: Warm Ivory Cream
+    ["#ff8fa3", "#05060a"], // B: Soft Coral Rose
+    ["#0096c7", "#ffffff"], // C: Deep Cerulean Teal
+    ["#ffe14d", "#05060a"], // D: Bright Lemon Yellow
+    ["#c77dff", "#05060a"], // E: Light Lavender
+    ["#2ec4b6", "#05060a"], // F: Bright Turquoise
+  ];
+
+  function accessibleColorForKey(keyChar, isTarget) {
+    if (isTarget) return ACCESSIBLE_PALETTE[0];
+    const idx = SELECTOR_ALPHABET.indexOf(String(keyChar).toUpperCase());
+    const safeIdx = idx <= 0 ? 1 : 1 + ((idx - 1) % (ACCESSIBLE_PALETTE.length - 1));
+    return ACCESSIBLE_PALETTE[safeIdx];
   }
 
   function buildOccupancy(vehicles) {
@@ -682,10 +695,14 @@
       lbl.textContent = t("select_car_label");
       stripEl.appendChild(lbl);
       selectorMap.forEach((vid, ch) => {
+        const isHero = vid === def.target;
+        const [pBg, pFg] = accessibleColorForKey(ch, isHero);
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "selector-pill";
-        if (ch === "0") pill.classList.add("is-hero");
+        if (isHero) pill.classList.add("is-hero");
+        pill.style.setProperty("--pill-bg", pBg);
+        pill.style.setProperty("--pill-fg", pFg);
         pill.textContent = ch;
         pill.disabled = isBoardSolved;
         pill.setAttribute("aria-pressed", String(vid === selectedVehId));
@@ -738,7 +755,8 @@
 
     liveVehicles.forEach((v) => {
       const isTarget = v.id === def.target;
-      const [bg, fg] = vehiclePalette(v.id, v.len, isTarget);
+      const badge = badgeByVehId.get(v.id) || "?";
+      const [bg, fg] = accessibleColorForKey(badge, isTarget);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
@@ -748,7 +766,6 @@
       btn.style.setProperty("--veh-fg", fg);
       btn.style.gridRow = v.axis === "V" ? `${v.row + 1} / span ${v.len}` : String(v.row + 1);
       btn.style.gridColumn = v.axis === "H" ? `${v.col + 1} / span ${v.len}` : String(v.col + 1);
-      const badge = badgeByVehId.get(v.id) || "?";
       const badgeEl = document.createElement("span");
       badgeEl.className = "veh-badge";
       badgeEl.textContent = badge;

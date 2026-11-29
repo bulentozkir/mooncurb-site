@@ -79,6 +79,8 @@
         "alternateName": "MoonCurb · Parking Rush",
         "softwareVersion": "0.0.1",
         "url": "https://bulentozkir.github.io/mooncurb-site/",
+        "sameAs": "https://apps.microsoft.com/detail/9P0P6C56KXL4",
+        "installUrl": "https://apps.microsoft.com/detail/9P0P6C56KXL4",
         "description": "An offline, single-player 2.5D tactile street diorama sliding-block puzzle for Windows 10 and 11 with 396 solver-verified rounds, 0–9 and A–Z Easy Car Selector, on-demand 2.5D / 2D camera switching, Juniper Street Bakery celebrations, spoken Sun Tzu quotes, and a 432 Hz soundtrack.",
         "trailer": {
           "@id": "https://bulentozkir.github.io/mooncurb-site/trailer.html#video"
@@ -154,7 +156,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -282,14 +284,14 @@
             <figcaption class="gallery-caption" lang="en" dir="ltr">Extreme · Round 99 of 99 (Par 36) · 2.5D Tactile Diorama</figcaption>
           </figure>
           <div class="update-copy" lang="en" dir="ltr">
-            <p>MoonCurb renders its <code>int[6, 6]</code> street grid as a stylized 3D die-cast street diorama (<code>57°</code> orthographic camera with <code>4× MSAA</code> and anti-occlusion height budgets) that interpolates smoothly into an overhead 2D schematic on demand.</p>
+            <p>MoonCurb renders its <code>int[6, 6]</code> street grid as a stylized 3D die-cast street diorama (<code>57°</code> orthographic camera with <code>4× MSAA</code> and anti-occlusion height budgets) over deep slate asphalt with a 16-color low-vision vehicle palette.</p>
             <ul>
-              <li><strong><code>0–9</code> / <code>A–Z</code> selector + <code>Shift+Arrow</code> full-lane slide:</strong> Press <kbd>0</kbd> for the crimson hero car or <kbd>1–9</kbd> / <kbd>A–Z</kbd> for any blocker; <kbd>Arrows</kbd> slide immediately on press, <kbd>Shift</kbd>+<kbd>Arrows</kbd> slide the full open lane, and live <code>★★★</code> Par stars update in the HUD.</li>
-              <li><strong>Sparkle departure &amp; bakery arrival:</strong> Clearing <code>(2, 4)</code> triggers an <code>EXIT</code> arch sparkle burst past waving articulated pedestrians, then cuts to <code>[0]</code> braking with a headlight double-blink outside Juniper Street Bakery beside a waving baker and striped tabby cat.</li>
-              <li><strong>Vowel-synced Sun Tzu &amp; <code>-19.6 LUFS</code> 432 Hz master:</strong> Master Sun Tzu speaks verified <em>Best</em>, <em>Medium</em>, and <em>Low</em> quotes with 4-state vowel mouth sync, blinking, head nods, and 8 formant baritone syllables over a seamless-loop <code>432 Hz</code> master.</li>
-              <li><strong>Redesigned Help, Settings &amp; native <code>x64</code> / <code>ARM64</code>:</strong> 4-step Help progress pips, nested Ink Settings cards with curb-amber sliders, <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo, and multi-architecture Store <code>.msixbundle</code> + WiX 5 <code>.msi</code> installers.</li>
+              <li><strong>16-color low-vision palette &amp; color-coded pills:</strong> Every vehicle on every board (`up to 14 cars`) carries a unique colorblind-aware paint, dark chassis perimeter skirt, oversized roof badge, and matching color-coded <strong>Select car</strong> pill (<kbd>0–9</kbd> &amp; <kbd>A–Z</kbd>).</li>
+              <li><strong>Instant <kbd>Arrow</kbd> &amp; <kbd>Shift+Arrow</kbd> full-lane slide:</strong> <kbd>Arrows</kbd> move 1 cell immediately on press, <kbd>Shift</kbd>+<kbd>Arrows</kbd> slide the full open lane, and live <code>★★★</code> Par stars update in the HUD.</li>
+              <li><strong>Sparkle departure &amp; festoon-lit bakery arrival:</strong> Clearing <code>(2, 4)</code> triggers a pulsing <code>EXIT</code> beacon and sparkle burst past waving pedestrians, cutting to <code>[0]</code> arriving under Bakery awning festoon lights beside Sun Tzu's 4-state vowel-synced speech.</li>
+              <li><strong>Redesigned Help, Settings &amp; native <code>x64</code> / <code>ARM64</code>:</strong> 4-step Help pips, nested Ink Settings cards with curb-amber sliders, <code>-19.6 LUFS</code> 432 Hz master, <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo, and Store <code>.msixbundle</code> + WiX 5 <code>.msi</code> packages.</li>
             </ul>
-            <a href="support.html#accessibility-help">Car selector, Shift+Arrow slide, and Windows packages</a>
+            <a href="support.html#accessibility-help">Low-vision palette, car selector, and Windows packages</a>
           </div>
         </div>
       </div>
@@ -333,8 +335,8 @@
 
         <div class="temple-frame trailer-stage">
           <video id="trailer-video" class="trailer-video" controls playsinline preload="none" muted
-            poster="assets/media/trailer-poster.webp?v=4" width="960" height="540" aria-label="MoonCurb gameplay trailer">
-            <source src="assets/media/trailer.mp4?v=4" type="video/mp4">
+            poster="assets/media/trailer-poster.webp?v=5" width="960" height="540" aria-label="MoonCurb gameplay trailer">
+            <source src="assets/media/trailer.mp4?v=5" type="video/mp4">
             <a href="assets/media/trailer.mp4" data-i18n="watch_trailer">Watch trailer</a>
           </video>
           <p class="media-error" id="trailer-error" role="status" hidden>Could not play the trailer. <a href="trailer.html">Open the gameplay trailer page</a>.</p>
@@ -346,7 +348,7 @@
               </div>
             </div>
             <div class="audio-deck-controls">
-              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=4" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
+              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=5" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
             </div>
             <p class="media-error" id="soundtrack-error" role="status" hidden>Could not play the soundtrack.</p>
           </div>
@@ -946,8 +948,8 @@
 
           <div class="a11y-pills">
             <div class="a11y-box">
-              <strong>0–9 &amp; A–Z Roof Badges</strong>
-              <span>Key <kbd>0</kbd> always targets the hero car; <kbd>1–9</kbd> and <kbd>A–Z</kbd> select any blocker directly without cycling.</span>
+              <strong>16-Color Low-Vision Palette &amp; Badges</strong>
+              <span>Every car gets a unique high-contrast paint, dark perimeter skirt, oversized roof badge, and color-matched <kbd>0–9</kbd> / <kbd>A–Z</kbd> pill.</span>
             </div>
             <div class="a11y-box">
               <strong>2.5D Diorama or 2D Top-Down</strong>
@@ -1043,7 +1045,7 @@
           </div>
 
           <a
-            href="https://apps.microsoft.com/search?query=MoonCurb"
+            href="https://apps.microsoft.com/detail/9P0P6C56KXL4?hl=en-us&amp;ocid=pdpshare"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-primary msstore-cta"
@@ -1109,7 +1111,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=4" defer></script>
-  <script src="assets/js/app.js?v=4" defer></script>
+  <script src="assets/js/i18n-data.js?v=5" defer></script>
+  <script src="assets/js/app.js?v=5" defer></script>
 </body>
 </html>
