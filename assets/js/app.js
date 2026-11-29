@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=11", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=12", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -216,12 +216,19 @@
   const QUOTE_COUNT = 12;
   let quoteIndex = 0;
   const quoteTextEl = document.getElementById("quote-ticker-line");
+  const bakerReplyEl = document.getElementById("quote-baker-reply");
   const quotePageEl = document.getElementById("quote-index");
 
   function renderQuoteLine(index) {
     if (!quoteTextEl) return;
     quoteIndex = (index + QUOTE_COUNT) % QUOTE_COUNT;
     quoteTextEl.textContent = t(`quote_${quoteIndex}`);
+    if (bakerReplyEl) {
+      const replyTxt = t(`reply_${quoteIndex}`, "");
+      bakerReplyEl.innerHTML = replyTxt
+        ? `“${replyTxt}” <cite>— Bakery Lady, Juniper Street</cite>`
+        : "";
+    }
     if (quotePageEl) quotePageEl.textContent = `${String(quoteIndex + 1).padStart(2, "0")} / ${QUOTE_COUNT}`;
   }
 
@@ -240,8 +247,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=11", meta: "01 / Gameplay Score · DEAF KEV — Invincible 8bit (432 Hz, [NCS 8BIT])" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=11", meta: "02 / Opening Menu Theme · MoonCurb Retro Arcade (432 Hz, Original)" },
+      { src: "assets/media/mooncurb.mp3?v=12", meta: "01 / Gameplay Score · DEAF KEV — Invincible 8bit (432 Hz, [NCS 8BIT])" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=12", meta: "02 / Opening Menu Theme · MoonCurb Retro Arcade (432 Hz, Original)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -509,37 +516,29 @@
     });
   }
 
-  // Exact 16-color Okabe-Ito & Paul Tol colorblind-safe palette from PixelArt16BitBaker.AccessibleVehiclePalette
+  // Exact CVD-verified Okabe-Ito palette from VehicleColorPalette (WCAG >= 3:1 against #111318 & spatial graph-colored)
   const ACCESSIBLE_PALETTE = [
-    ["#D91E36", "#ffffff"], // 0: Target Hero Vivid Crimson (twin white stripes + ★0)
-    ["#0072B2", "#ffffff"], // 1: Okabe-Ito Deep Blue (diagonal stripes)
-    ["#E69F00", "#05060a"], // 2: Okabe-Ito Orange-Gold (polka dots)
-    ["#56B4E9", "#05060a"], // 3: Okabe-Ito Sky Blue (crosshatch)
-    ["#009E73", "#ffffff"], // 4: Okabe-Ito Bluish-Green (transverse ribs)
-    ["#F0E442", "#05060a"], // 5: Okabe-Ito Bright Yellow (checkerboard)
-    ["#CC79A7", "#05060a"], // 6: Okabe-Ito Reddish-Purple (chevron herringbone)
-    ["#F2F4F8", "#05060a"], // 7: High-Luminance Ivory (diamond trellis)
-    ["#D55E00", "#ffffff"], // 8: Okabe-Ito Vermilion Orange (diagonal stripes)
-    ["#332288", "#ffffff"], // 9: Paul Tol Deep Indigo (polka dots)
-    ["#88CCEE", "#05060a"], // A: Paul Tol Pale Cyan (crosshatch)
-    ["#44AA99", "#05060a"], // B: Paul Tol Teal (transverse ribs)
-    ["#DDCC77", "#05060a"], // C: Paul Tol Sand Gold (checkerboard)
-    ["#AA4499", "#ffffff"], // D: Paul Tol Magenta-Plum (chevron herringbone)
-    ["#117733", "#ffffff"], // E: Paul Tol Forest Green (diamond trellis)
-    ["#999933", "#05060a"], // F: Paul Tol Olive Gold (diagonal stripes)
+    ["#F02B3E", "#ffffff"], // 0: Crimson Hero (twin white stripes + ★0)
+    ["#006EC4", "#ffffff"], // 1: Cobalt Blue   (L* 45.8)
+    ["#F5E83D", "#05060a"], // 2: Bright Yellow (L* 90.5)
+    ["#56B4E9", "#05060a"], // 3: Sky Cyan      (L* 69.8)
+    ["#EB9600", "#05060a"], // 4: Amber Orange  (L* 69.2)
+    ["#008A66", "#ffffff"], // 5: Bluish Green  (L* 50.8)
+    ["#D46AA8", "#05060a"], // 6: Orchid Rose   (L* 59.1)
+    ["#7BE092", "#05060a"], // 7: Mint Lime     (L* 81.6)
+    ["#F4F6FA", "#05060a"], // 8: Pearl Ivory   (L* 96.8)
   ];
 
-  function accessibleColorForKey(keyChar, isTarget) {
-    if (isTarget) return ACCESSIBLE_PALETTE[0];
+  function accessibleSpecForVehicle(def, vehId, keyChar, isTarget) {
+    const spec = def?.colors?.[vehId];
+    if (spec && spec.length >= 3) {
+      return [spec[0], spec[1], Number(spec[2]) || 0];
+    }
+    if (isTarget) return [ACCESSIBLE_PALETTE[0][0], ACCESSIBLE_PALETTE[0][1], 0];
     const idx = SELECTOR_ALPHABET.indexOf(String(keyChar).toUpperCase());
     const safeIdx = idx <= 0 ? 1 : 1 + ((idx - 1) % (ACCESSIBLE_PALETTE.length - 1));
-    return ACCESSIBLE_PALETTE[safeIdx];
-  }
-
-  function accessiblePatternForKey(keyChar, isTarget) {
-    if (isTarget) return 0;
-    const idx = SELECTOR_ALPHABET.indexOf(String(keyChar).toUpperCase());
-    return idx <= 0 ? 1 : 1 + ((idx - 1) % 7);
+    const patIdx = idx <= 0 ? 1 : 1 + ((idx - 1) % 7);
+    return [ACCESSIBLE_PALETTE[safeIdx][0], ACCESSIBLE_PALETTE[safeIdx][1], patIdx];
   }
 
   function buildOccupancy(vehicles) {
@@ -764,7 +763,7 @@
       stripEl.appendChild(lbl);
       selectorMap.forEach((vid, ch) => {
         const isHero = vid === def.target;
-        const [pBg, pFg] = accessibleColorForKey(ch, isHero);
+        const [pBg, pFg] = accessibleSpecForVehicle(def, vid, ch, isHero);
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "selector-pill";
@@ -830,8 +829,7 @@
     liveVehicles.forEach((v) => {
       const isTarget = v.id === def.target;
       const badge = badgeByVehId.get(v.id) || "?";
-      const [bg, fg] = accessibleColorForKey(badge, isTarget);
-      const patIdx = accessiblePatternForKey(badge, isTarget);
+      const [bg, fg, patIdx] = accessibleSpecForVehicle(def, v.id, badge, isTarget);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
@@ -1119,7 +1117,7 @@
       page: "01 / 05",
       part: "INK GLASS STARTUP",
       title: "Balanced 4-Track Stage & Universal Tooltips",
-      plate: "assets/help/help-startup.png?v=11",
+      plate: "assets/help/help-startup.png?v=12",
       items: [
         ["Centered Ink-glass track cards & amber divider", "Four balanced 99-round track cards (Easy, Medium, Hard, Extreme) float over the twilight skyline with independent saved progress across 16:9, 16:10, and ultrawide displays."],
         ["Isometric miniature previews & Copyrights modal", "Each card previews your active or next 6×6 intersection (Play, Resume, Replay), while Help, Settings, Copyrights, and English / Türkçe sit cleanly in the top utility bar."],
@@ -1130,7 +1128,7 @@
       page: "02 / 05",
       part: "OKABE-ITO & ★0",
       title: "Okabe-Ito Patterns, Double Borders & Axis Chevrons",
-      plate: "assets/help/help-intersection.png?v=11",
+      plate: "assets/help/help-intersection.png?v=12",
       items: [
         ["★0 hero beacon & 8 surface patterns", "Key 0 always selects the ★0 crimson hero car; cars 1–9 and A–Z combine Okabe-Ito & Paul Tol colors with 8 geometric roof patterns, double borders, and < > axis chevrons."],
         ["Instant Arrow, Shift+Arrow & lane drag", "Drag along X/Z lanes or press Arrows (1 cell) and Shift + Arrows (full lane) against low-glare matte asphalt and a hazard-striped EXIT gate."],
@@ -1141,7 +1139,7 @@
       page: "03 / 05",
       part: "2.5D <-> 2D & HELP",
       title: "On-Demand 2D View, 4-Step Pips & PBR Normals",
-      plate: "assets/help/help-tutorial.png?v=11",
+      plate: "assets/help/help-tutorial.png?v=12",
       items: [
         ["Smooth 2.5D <-> 2D switch (V) & PBR normals", "Press V or click 2.5D / 2D to tween smoothly between 57° isometric diorama and overhead 2D schematic with procedural tangent-space PBR asphalt and brick normal maps."],
         ["4-step tutorial pips & anti-occlusion", "The Help overlay guides select → slide → undo → exit with 4 progress pips and a recessed compact diorama where 0.56u buses never hide neighboring cars."],
@@ -1152,10 +1150,10 @@
       page: "04 / 05",
       part: "398 SUN TZU QUOTES",
       title: "Bakery Arrival & Auto-Fit 398-Quote Balloon",
-      plate: "assets/help/help-celebration.png?v=11",
+      plate: "assets/help/help-celebration.png?v=12",
       items: [
         ["EXIT sparkle burst & left-to-right arrival", "Clearing (2, 4) triggers a golden-emerald EXIT arch sparkle burst as ★0 departs, then cuts to ★0 braking with a double headlight blink outside Juniper Street Bakery."],
-        ["398 non-repeating quotes & auto-fit balloon", "Master Sun Tzu draws from 398 curated Art of War quotes in a non-repeating full-deck random shuffle inside a dynamic font-scaling speech balloon with 8 formant voice syllables."],
+        ["398 two-voice banter exchanges", "Master Sun Tzu delivers 398 non-repeating Art of War quotes on warm parchment, answered by the Bakery Lady in a midnight-teal & cream-gold balloon (1.48× soprano voice)."],
         ["432 Hz audio context & held-Enter guard", "Pairs the upbeat 432 Hz opening arcade theme on Startup with the 432 Hz gameplay score; held Enter never skips the celebration."],
       ],
     },
@@ -1163,7 +1161,7 @@
       page: "05 / 05",
       part: "INK SETTINGS CARDS",
       title: "Nested Settings Cards, Amber Sliders & Window Modes",
-      plate: "assets/help/help-settings.png?v=11",
+      plate: "assets/help/help-settings.png?v=12",
       items: [
         ["Live Difficulty & Board View cards", "Switch between Easy, Medium, Hard, and Extreme or toggle 2.5D Isometric / 2D Top-down inside structured Ink section cards while preserving mid-board saves."],
         ["Bespoke curb-amber audio sliders", "Independent Music and Sound effects sliders with circular ringed knobs control the 432 Hz score and procedural SFX."],
@@ -1336,32 +1334,32 @@
         badge: "Visual Style 03 · Illustrated 2.5D",
         title: "Illustrated 2.5D: Painted Pieces & Court Tiles",
         desc: "Replaces the 3D car bodies with transparent painted fastback, sedan, van, and bus artwork enameled in the Okabe-Ito palette with 8 geometric markings, tiled over painted asphalt.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=11",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=11",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=12",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=12",
         alt: "Illustrated 2.5D visual style showing painted fastback, sedan, van, and bus pieces over painted asphalt tiles",
       },
       hybrid: {
         badge: "Visual Style 01 · Hybrid (Default)",
         title: "Hybrid: Sculpted 3D Street + Illustrated Scenes",
         desc: "The default shipping balance: pairs the sculpted 3D tabletop street board during play with illustrated Startup and Juniper Street Bakery roadster-arrival & portrait scenes.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=11",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=11",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=12",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=12",
         alt: "Hybrid visual style showing Okabe-Ito patterned sculpted 3D vehicles, normal-mapped brick corners, and color-coded selector pills",
       },
       sculpted: {
         badge: "Visual Style 02 · Sculpted 3D (PBR)",
         title: "Sculpted 3D: Beveled ArrayMesh & Procedural Scenes",
         desc: "Uses the sculpted beveled ArrayMesh board with tangent-space PBR normal maps for weathered asphalt and brick masonry plus procedural framing scenes across Startup and Bakery.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=11",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=11",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=12",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=12",
         alt: "Sculpted 3D PBR visual style showing tangent-space normal-mapped brick and weathered asphalt with Okabe-Ito 3D vehicles",
       },
       topdown: {
         badge: "Camera Mode · 2D Top-Down (Press V)",
         title: "Independent 2D Overhead Camera",
         desc: "Visual style and camera are independent: press V or click 2.5D / 2D to tween smoothly from 57° isometric to 89.85° overhead without moving a single piece.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=11",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=11",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=12",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=12",
         alt: "On-demand 2D top-down camera mode showing Okabe-Ito geometric patterns and 0-9 / A-C roof badges",
       },
     };

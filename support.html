@@ -124,12 +124,12 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" sizes="44x44" href="assets/logos/MoonCurb-Logo-44x44.png?v=11">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=11">
-  <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=11">
-  <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=11">
+  <link rel="icon" type="image/png" sizes="44x44" href="assets/logos/MoonCurb-Logo-44x44.png?v=12">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=12">
+  <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=12">
+  <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=12">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=11">
+  <link rel="stylesheet" href="assets/css/styles.css?v=12">
 </head>
 <body data-page="support">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -137,7 +137,7 @@
   <header class="top-toolbar" role="banner">
     <div class="toolbar-inner">
       <a href="./" class="brand-link" aria-label="MoonCurb Home">
-        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=11" alt="" class="brand-crest" width="32" height="32">
+        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=12" alt="" class="brand-crest" width="32" height="32">
         <span>MoonCurb</span>
       </a>
 
@@ -172,7 +172,7 @@
     </div>
   </header>
 
-  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=11" preload="none"></audio>
+  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=12" preload="none"></audio>
 
   <main id="main-content">
     <section class="doc-hero">
@@ -210,11 +210,10 @@
               <li><strong>Graphics:</strong> Direct3D 12 or OpenGL Compatibility renderer (orthographic <code>4× MSAA</code> 3D diorama SubViewport + high-DPI UI).</li>
               <li><strong>Network:</strong> None required — MoonCurb runs 100% offline.</li>
             </ul>
-            <div class="sha-list" aria-label="Release v0.0.1 SHA-256 package checksums">
-              <div><strong>SHA-256 (v0.0.1 release artifacts):</strong></div>
-              <div>30da4851d5af295c0b3c3f4ee526284ca48e1210b71503ad1d1bf60c4cee42dd  MoonCurb_0.0.1.0_x64_arm64.msixbundle</div>
-              <div>4581d9e1ca705c33d5bd44399fa9fbc86c25cbd7678e6259c1a8846ea2513311  MoonCurb-0.0.1-x64.msi</div>
-              <div>8daebfa8f8a0117676e8552c3918145d03bb8d0d064cd82313efb930efbda0d0  MoonCurb-0.0.1-arm64.msi</div>
+            <div class="sha-list" aria-label="Release v0.0.2 SHA-256 package checksums">
+              <div><strong>SHA-256 (v0.0.2 Windows MSI installers · Store ID 9P0P6C56KXL4):</strong></div>
+              <div>3012ba5434db4c87eb0591e6c18a5277f563182839f6dc771116e95147a14191  MoonCurb-0.0.2-x64.msi</div>
+              <div>9010802ecc4ab76d076aa000ab38029de8e3139248ebc3095e6ed90703801646  MoonCurb-0.0.2-arm64.msi</div>
             </div>
             <p style="margin-block-start:12px"><a href="./#get-mooncurb">Find MoonCurb on the Microsoft Store</a> or <a href="trailer.html">watch the 60-second gameplay trailer</a>.</p>
           </article>
@@ -244,13 +243,13 @@
               <li><kbd>F11</kbd> — Returns to <strong>Full screen</strong> mode from any screen (also available under <strong>Settings → Display &amp; accessibility</strong>).</li>
               <li><kbd>Ctrl</kbd>+<kbd>R</kbd> — Resets the active round <strong>immediately</strong> to its starting position (Move <code>0</code>) at any time without a confirmation prompt, while plain <kbd>R</kbd> opens a confirmation dialog if moves &gt; 0.</li>
               <li><kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>H</kbd> — Unlimited <strong>Undo</strong> and <strong>Redo</strong>, plus <strong>1 free single-move Hint per round</strong> (rebindable under <strong>Settings → Keyboard shortcuts</strong>).</li>
-              <li><strong>Okabe-Ito colorblind-safe design, Visual styles &amp; universal tooltips:</strong> Switch in <strong>Settings → Display &amp; accessibility → Visual style</strong> between <strong>Hybrid</strong> (default sculpted 3D board + illustrated Startup/Bakery), <strong>Sculpted 3D</strong>, and <strong>Illustrated 2.5D</strong> (painted fastback, sedan, van, and bus pieces over painted asphalt tiles) without moving a piece. Color is never the sole channel—vehicles combine an <strong>Okabe-Ito &amp; Paul Tol 16-color palette</strong> with <strong>8 geometric surface patterns</strong>, double perimeter borders (<code>#05060A</code> + <code>#F4F7FC</code>), bidirectional <code>&lt; &gt;</code> axis chevrons, a hazard-striped <strong>EXIT</strong> gate, and localized <strong>English</strong> / <strong>Türkçe</strong> tooltips on every button.</li>
+              <li><strong>Spatial graph-colored Okabe-Ito design, Visual styles &amp; universal tooltips:</strong> Switch in <strong>Settings → Display &amp; accessibility → Visual style</strong> between <strong>Hybrid</strong> (default sculpted 3D board + illustrated Startup/Bakery), <strong>Sculpted 3D</strong>, and <strong>Illustrated 2.5D</strong> (painted fastback, sedan, van, and bus pieces over painted asphalt tiles) without moving a piece. On the neutral matte mid-gray board (<code>#7A8089</code>, High Contrast <code>#6C727C</code>), deterministic spatial graph-coloring assigns 8 luminance-staggered Okabe-Ito fills (WCAG <code>&ge; 3:1</code> vs <code>#111318</code>) and 7 non-hero geometric patterns so adjacent or same-lane vehicles never collide.</li>
             </ul>
           </article>
 
           <article class="temple-frame doc-card" id="hint-help">
             <h2>1 Free Hint, Golden Solution Bulb &amp; Jam Twins</h2>
-            <p>All <strong>397 intersections</strong> (Tutorial + <code>4 × 99</code> campaign rounds) have their verified optimal breadth-first search solutions recorded in <code>mooncurb-solutions.json</code>. Every round gives you <strong>1 free single-move Hint</strong> (<kbd>H</kbd>), and a <strong>Show Me Solution</strong> golden lightbulb icon unlocks in the top menu bar once you reach that round’s move threshold:</p>
+            <p>All <strong>396 campaign intersections</strong> (<code>4 × 99</code> across Easy, Medium, Hard, and Extreme, plus <code>1</code> standalone Help practice board) have their verified optimal breadth-first search solutions recorded in <code>mooncurb-solutions.json</code>. Every round gives you <strong>1 free single-move Hint</strong> (<kbd>H</kbd>), and a <strong>Show Me Solution</strong> golden lightbulb icon unlocks in the top menu bar once you reach that round’s move threshold:</p>
             <div class="bulb-thresholds" aria-label="Show Me Solution lightbulb unlock thresholds">
               <div class="bulb-head">
                 <svg class="bulb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -332,7 +331,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="./" class="brand-link">
-        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=11" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
+        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=12" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
         <span class="brand-wordmark">
           <span>MoonCurb</span>
           <span class="brand-sub" data-i18n="subtitle_game">MoonCurb — a 2.5D nocturnal street puzzle by Habvil Studios.</span>
@@ -351,7 +350,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=11" defer></script>
-  <script src="assets/js/app.js?v=11" defer></script>
+  <script src="assets/js/i18n-data.js?v=12" defer></script>
+  <script src="assets/js/app.js?v=12" defer></script>
 </body>
 </html>
