@@ -464,10 +464,59 @@ select {
   gap: var(--stage-space);
 }
 .update-plate { border: 1px solid var(--line); border-radius: var(--plate-radius); overflow: hidden; background: var(--panel); }
+.update-plate a { display: block; border: 0; border-radius: 0; }
 .update-plate img { inline-size: 100%; }
 .update-copy { max-inline-size: 62ch; color: var(--secondary); }
 .update-copy ul { margin-block: 12px; padding-inline-start: 20px; }
 .update-copy li + li { margin-block-start: 8px; }
+
+/* Golden Solution Bulb Thresholds & Hint Strip */
+.bulb-thresholds {
+  margin-block: 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 44%, var(--line));
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--deep)), var(--deep));
+}
+.bulb-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 10px;
+  color: var(--text);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.bulb-icon {
+  flex: 0 0 18px;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 48%, transparent));
+}
+.bulb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.bulb-pill {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  text-align: center;
+}
+.bulb-pill strong {
+  color: var(--accent);
+  font: 700 .9375rem/1.15 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.bulb-pill span {
+  color: var(--muted);
+  font-size: .75rem;
+}
 
 .temple-frame {
   border: 1px solid var(--line);
@@ -862,6 +911,19 @@ a[data-lightbox-title]:hover {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
+}
+.street-vehicle.is-hinted {
+  box-shadow: 0 0 0 2px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.street-cell.is-stop.is-hint-target {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 34%, var(--deep));
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.btn-bulb-icon {
+  flex: 0 0 16px;
+  inline-size: 16px;
+  block-size: 16px;
 }
 .curb-exit-gate {
   align-self: start;
@@ -1307,7 +1369,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .section-header { margin-block-end: 24px; }
   .section-header > .section-sub { grid-area: auto; }
   .section-title { text-wrap: wrap; }
-  .bestiary-banners, .logos-trio, .diorama-track, .scene-list, .playable-meters {
+  .bestiary-banners, .logos-trio, .diorama-track, .scene-list, .playable-meters, .bulb-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .boards-rail, .help-tabs-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }

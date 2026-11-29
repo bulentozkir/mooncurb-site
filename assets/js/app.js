@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=6", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=7", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -225,8 +225,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=6", meta: "01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=6", meta: "02 / MoonCurb Retro Arcade · 432 Hz (124 BPM Square-Wave Loop)" },
+      { src: "assets/media/mooncurb.mp3?v=7", meta: "01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=7", meta: "02 / MoonCurb Retro Arcade · 432 Hz (124 BPM Square-Wave Loop)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -462,6 +462,17 @@
   let badgeByVehId = new Map(); // vehId -> keyChar
   let selectedVehId = "courier";
   let isBoardSolved = false;
+  let freeHintUsed = false;
+  let isAssistedAttempt = false;
+  let activeHintMove = null;
+  let solutionPlaybackTimer = null;
+
+  function cancelSolutionPlayback() {
+    if (solutionPlaybackTimer !== null) {
+      clearInterval(solutionPlaybackTimer);
+      solutionPlaybackTimer = null;
+    }
+  }
 
   function computeSelectorMaps(def) {
     selectorMap = new Map();
@@ -590,8 +601,9 @@
     return null;
   }
 
-  function loadPlayableBoard(index) {
+  function loadPlayableBoard(index, keepFreeHintState) {
     if (!PLAYABLE_BOARDS.length) return;
+    cancelSolutionPlayback();
     activeBoardIdx = (index + PLAYABLE_BOARDS.length) % PLAYABLE_BOARDS.length;
     const def = PLAYABLE_BOARDS[activeBoardIdx];
     computeSelectorMaps(def);
@@ -600,6 +612,11 @@
     redoHistory = [];
     selectedVehId = def.target;
     isBoardSolved = false;
+    isAssistedAttempt = false;
+    activeHintMove = null;
+    if (!keepFreeHintState) {
+      freeHintUsed = false;
+    }
     renderPlayableBoard();
   }
 
@@ -610,6 +627,7 @@
     const bounds = getSlideBounds(liveVehicles, vehId);
     if (delta < bounds.min || delta > bounds.max) return;
 
+    activeHintMove = null;
     moveHistory.push({ id: vehId, delta });
     if (!preserveRedo) redoHistory = [];
     if (v.axis === "H") v.col += delta;
@@ -619,6 +637,7 @@
     const target = liveVehicles.find((x) => x.id === def.target);
     if (target && target.col === 4) {
       isBoardSolved = true;
+      cancelSolutionPlayback();
     }
     selectedVehId = vehId;
     renderPlayableBoard();
@@ -647,6 +666,7 @@
     const quoteBox = document.getElementById("playable-quote-box");
     const undoBtn = document.getElementById("btn-playable-undo");
     const redoBtn = document.getElementById("btn-playable-redo");
+    const hintBtn = document.getElementById("btn-free-hint");
     const stepBtn = document.getElementById("btn-step-witness");
     const stripEl = document.getElementById("selector-strip");
     const selBadge = badgeByVehId.get(selectedVehId) || "0";
@@ -680,7 +700,7 @@
       };
       titleEl.textContent = `${def.id} → ${t(sceneMap[def.scene] || "scene_0")}`;
     }
-    if (movesEl) movesEl.textContent = String(movesCount);
+    if (movesEl) movesEl.textContent = isAssistedAttempt ? `${movesCount} · ast` : String(movesCount);
     if (parEl) parEl.textContent = `${def.par} ${stars}`;
     if (vehEl) vehEl.textContent = String(liveVehicles.length);
     if (statusEl) {
@@ -690,18 +710,27 @@
     }
     if (undoBtn) undoBtn.disabled = moveHistory.length === 0 || isBoardSolved;
     if (redoBtn) redoBtn.disabled = redoHistory.length === 0 || isBoardSolved;
-    if (stepBtn) stepBtn.disabled = isBoardSolved;
+    if (hintBtn) {
+      hintBtn.disabled = isBoardSolved || freeHintUsed;
+      const hintSpan = hintBtn.querySelector("span");
+      if (hintSpan) hintSpan.textContent = t(freeHintUsed ? "btn_free_hint_used" : "btn_free_hint");
+    }
+    if (stepBtn) stepBtn.disabled = isBoardSolved && solutionPlaybackTimer === null;
 
     if (quoteBox) {
       if (isBoardSolved) {
         quoteBox.innerHTML = `<strong>Delivery complete · Juniper Street Bakery lit</strong><span>${t(`quote_${activeBoardIdx % 6}`)}</span>`;
+      } else if (activeHintMove) {
+        const hBadge = badgeByVehId.get(activeHintMove.id) || "?";
+        const dirDelta = activeHintMove.delta > 0 ? `+${activeHintMove.delta}` : String(activeHintMove.delta);
+        quoteBox.innerHTML = `<strong>1 Free Hint · Next move: [${hBadge}] (${activeHintMove.id}) ${dirDelta}</strong><span>Click the glowing amber lane cell or press Arrow / Shift+Arrow to slide [${hBadge}].</span>`;
       } else {
         const bounds = getSlideBounds(liveVehicles, selectedVehId);
         const spanMoves = bounds.max - bounds.min;
         quoteBox.innerHTML = `<strong>0–9 &amp; A–Z Easy Car Selector</strong><span>${
           spanMoves > 0
-            ? `Click a highlighted lane cell to slide [${selBadge}] (${selectedVehId}), or press 0–9 / A–Z to switch cars.`
-            : `[${selBadge}] (${selectedVehId}) is boxed in—select a blocking car via 0–9 / A–Z or the Select car strip.`
+            ? `Click a highlighted lane cell to slide [${selBadge}] (${selectedVehId}), press H for 1 free hint, or R to reset.`
+            : `[${selBadge}] (${selectedVehId}) is boxed in—select a blocking car via 0–9 / A–Z or press H for 1 free hint.`
         }</span>`;
       }
     }
@@ -760,8 +789,14 @@
         if (stopDelta) {
           cell.type = "button";
           cell.className = "street-cell is-stop";
+          if (activeHintMove && activeHintMove.id === selectedVehId && activeHintMove.delta === stopDelta) {
+            cell.classList.add("is-hint-target");
+          }
           cell.setAttribute("aria-label", `Slide ${selectedVehId} by ${stopDelta > 0 ? `+${stopDelta}` : stopDelta} to row ${r + 1}, column ${c + 1}`);
-          cell.addEventListener("click", () => applyPlayableMove(selectedVehId, stopDelta));
+          cell.addEventListener("click", () => {
+            cancelSolutionPlayback();
+            applyPlayableMove(selectedVehId, stopDelta);
+          });
         } else {
           cell.className = r === 2 && c >= 4 ? "street-cell is-exit-lane" : "street-cell";
         }
@@ -780,6 +815,7 @@
       btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
       if (isTarget) btn.classList.add("is-target");
       if (v.id === selectedVehId) btn.classList.add("is-selected");
+      if (activeHintMove && activeHintMove.id === v.id) btn.classList.add("is-hinted");
       btn.style.setProperty("--veh-bg", bg);
       btn.style.setProperty("--veh-fg", fg);
       btn.style.gridRow = v.axis === "V" ? `${v.row + 1} / span ${v.len}` : String(v.row + 1);
@@ -816,8 +852,11 @@
       rail.appendChild(btn);
     });
 
-    document.getElementById("btn-playable-undo")?.addEventListener("click", () => {
+    function triggerUndo() {
+      cancelSolutionPlayback();
       if (!moveHistory.length || isBoardSolved) return;
+      isAssistedAttempt = true;
+      activeHintMove = null;
       const last = moveHistory.pop();
       redoHistory.push(last);
       const v = liveVehicles.find((x) => x.id === last.id);
@@ -827,24 +866,74 @@
       }
       selectedVehId = last.id;
       renderPlayableBoard();
-    });
+    }
+
+    function computeOptimalSingleMove() {
+      const def = PLAYABLE_BOARDS[activeBoardIdx];
+      let matchesPrefix = moveHistory.length < def.witness.length;
+      for (let i = 0; matchesPrefix && i < moveHistory.length; i++) {
+        if (moveHistory[i].id !== def.witness[i][0] || moveHistory[i].delta !== def.witness[i][1]) {
+          matchesPrefix = false;
+        }
+      }
+      if (matchesPrefix) {
+        const [vid, d] = def.witness[moveHistory.length];
+        return { id: vid, delta: d };
+      }
+      return solveNextMoveBfs(liveVehicles, def.target);
+    }
+
+    function triggerFreeHint() {
+      if (isBoardSolved || freeHintUsed) return;
+      cancelSolutionPlayback();
+      const nextMove = computeOptimalSingleMove();
+      if (!nextMove) return;
+      freeHintUsed = true;
+      isAssistedAttempt = true;
+      activeHintMove = nextMove;
+      selectedVehId = nextMove.id;
+      renderPlayableBoard();
+    }
+
+    document.getElementById("btn-playable-undo")?.addEventListener("click", triggerUndo);
 
     document.getElementById("btn-playable-redo")?.addEventListener("click", () => {
+      cancelSolutionPlayback();
       if (!redoHistory.length || isBoardSolved) return;
       const next = redoHistory.pop();
       applyPlayableMove(next.id, next.delta, true);
     });
 
+    document.getElementById("btn-free-hint")?.addEventListener("click", triggerFreeHint);
+
     document.getElementById("playable")?.addEventListener("keydown", (ev) => {
-      if (isBoardSolved || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const ch = !ev.shiftKey && ev.key.length === 1 ? ev.key.toUpperCase() : "";
+      if (ch === "R") {
+        ev.preventDefault();
+        loadPlayableBoard(activeBoardIdx, true);
+        return;
+      }
+      if (isBoardSolved) return;
       if (ch && selectorMap.has(ch)) {
         ev.preventDefault();
+        cancelSolutionPlayback();
         selectedVehId = selectorMap.get(ch);
         renderPlayableBoard();
         return;
       }
+      if (ch === "H") {
+        ev.preventDefault();
+        triggerFreeHint();
+        return;
+      }
+      if (ch === "Z") {
+        ev.preventDefault();
+        triggerUndo();
+        return;
+      }
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(ev.key)) {
+        cancelSolutionPlayback();
         const cur = liveVehicles.find((v) => v.id === selectedVehId);
         if (!cur) return;
         const bounds = getSlideBounds(liveVehicles, cur.id);
@@ -864,30 +953,30 @@
     });
 
     document.getElementById("btn-playable-reset")?.addEventListener("click", () => {
-      loadPlayableBoard(activeBoardIdx);
+      loadPlayableBoard(activeBoardIdx, true);
     });
 
     document.getElementById("btn-step-witness")?.addEventListener("click", () => {
-      if (isBoardSolved) return;
-      const def = PLAYABLE_BOARDS[activeBoardIdx];
-      // Check if current history matches witness prefix; otherwise run live BFS solver!
-      let matchesPrefix = moveHistory.length < def.witness.length;
-      for (let i = 0; matchesPrefix && i < moveHistory.length; i++) {
-        if (moveHistory[i].id !== def.witness[i][0] || moveHistory[i].delta !== def.witness[i][1]) {
-          matchesPrefix = false;
-        }
-      }
-      if (matchesPrefix) {
-        const [vid, d] = def.witness[moveHistory.length];
-        applyPlayableMove(vid, d);
+      if (solutionPlaybackTimer !== null) {
+        cancelSolutionPlayback();
+        renderPlayableBoard();
         return;
       }
-      const nextMove = solveNextMoveBfs(liveVehicles, def.target);
-      if (nextMove) {
-        applyPlayableMove(nextMove.id, nextMove.delta);
-      } else {
-        loadPlayableBoard(activeBoardIdx);
-      }
+      const def = PLAYABLE_BOARDS[activeBoardIdx];
+      if (!def?.witness?.length) return;
+      loadPlayableBoard(activeBoardIdx, true);
+      isAssistedAttempt = true;
+      renderPlayableBoard();
+      let stepIdx = 0;
+      const cadence = reducedMotion.matches ? 150 : 360;
+      solutionPlaybackTimer = setInterval(() => {
+        if (isBoardSolved || stepIdx >= def.witness.length) {
+          cancelSolutionPlayback();
+          return;
+        }
+        const [vid, d] = def.witness[stepIdx++];
+        applyPlayableMove(vid, d);
+      }, cadence);
     });
 
     loadPlayableBoard(activeBoardIdx);
@@ -929,7 +1018,7 @@
     if (sBoard) sBoard.textContent = isBakeryLit ? "Cleared · East exit roll-off" : "Active 6×6 intersection only";
     if (sBakery) sBakery.textContent = isBakeryLit ? "Warm tungsten spill · Open" : "Hidden until round clears";
     if (sSunTzu) sSunTzu.textContent = isBakeryLit ? "Speech balloon & lip-sync" : "Waiting on night sidewalk";
-    if (sGuard) sGuard.textContent = isBakeryLit ? "Held-Enter guard active" : "Unlimited Undo, Reset, Hint";
+    if (sGuard) sGuard.textContent = isBakeryLit ? "Held-Enter guard active" : "1 Free Hint · 29/99/199/299 Bulb";
   }
 
   curbToggleBtn?.addEventListener("click", () => {
@@ -960,7 +1049,7 @@
       items: [
         ["0–9 & A–Z roof badges", "Key 0 always selects the crimson hero sports car [0]; keys 1–9 and A–Z follow top-to-bottom, left-to-right reading order and match the bottom Select car strip."],
         ["Instant Arrow & Shift+Arrow full-lane slide", "Arrow keys move the selected car immediately on press, while Shift + Arrow slides all the way to the farthest open cell in one move; hovering lifts the chassis with a drag cursor."],
-        ["Live ★–★★★ Par stars, Undo & Redo", "Track your live Par star rating in the HUD while stepping freely through Undo (Z / Ctrl+Z) and Redo (Ctrl+Y)."],
+        ["1 Free Hint (H), Solution Bulb & Ctrl+R", "Get 1 free single-move BFS hint per round, instant Ctrl+R level reset, and a top-bar Golden Solution Bulb after 29 / 99 / 199 / 299 moves."],
       ],
     },
     {

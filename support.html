@@ -105,10 +105,18 @@
           },
           {
             "@type": "Question",
-            "name": "Does using Undo, Redo, or Hint block clearing a round or advancing in a track?",
+            "name": "How do the 1 Free Hint and the Show Me Solution lightbulb unlock work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Never. Unlimited Undo (Z or Ctrl+Z), Redo (Ctrl+Y), and optimal BFS Hint (H) are available on every round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo or Hint) separately."
+              "text": "Every round includes 1 free single-move optimal BFS Hint (press H or click Hint). In addition, a Show Me Solution golden lightbulb icon button unlocks in the top menu bar strictly after you have made 29 moves on Easy, 99 moves on Medium, 199 moves on Hard, or 299 moves on Extreme on that specific round, playing back the recorded optimal solution step-by-step."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does using Undo, Redo, Hint, or Show Me Solution block clearing a round or advancing in a track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Unlimited Undo (Z or Ctrl+Z), unlimited Redo (Ctrl+Y), instant level reset (Ctrl+R), 1 free single-move Hint per round (H), and the Show Me Solution bulb never block clearing a round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo, Hint, or Solution playback) separately."
             }
           }
         ]
@@ -121,7 +129,7 @@
   <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
 </head>
 <body data-page="support">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -164,7 +172,7 @@
     </div>
   </header>
 
-  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=6" preload="none"></audio>
+  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=7" preload="none"></audio>
 
   <main id="main-content">
     <section class="doc-hero">
@@ -188,7 +196,7 @@
           <a href="#installation">Installation</a>
           <a href="#save-files">Save files</a>
           <a href="#accessibility-help">Accessibility &amp; shortcuts</a>
-          <a href="#hint-help">Solver hints &amp; rules</a>
+          <a href="#hint-help">1 Free Hint &amp; Solution Bulb</a>
           <a href="#troubleshooting">Troubleshooting</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -228,20 +236,36 @@
               <li><kbd>V</kbd> (or the top-bar <strong>2.5D / 2D</strong> button) — Smoothly switches the board between the <code>57°</code> <strong>2.5D tactile street diorama</strong> and an overhead <strong>2D top-down</strong> schematic.</li>
               <li><kbd>Esc</kbd> — Closes an open overlay (<em>Help</em>, <em>Settings</em>, or <em>Restart</em> confirmation) or cancels an uncommitted move preview; otherwise switches from Full screen to a <strong>Windows Maximized</strong> window.</li>
               <li><kbd>F11</kbd> — Returns to <strong>Full screen</strong> mode from any screen (also available under <strong>Settings → Display &amp; accessibility</strong>).</li>
-              <li><kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>R</kbd>, <kbd>H</kbd> — <strong>Undo</strong>, <strong>Redo</strong>, <strong>Restart round</strong>, and <strong>Show hint</strong> (rebindable under <strong>Settings → Keyboard shortcuts</strong>).</li>
+              <li><kbd>Ctrl</kbd>+<kbd>R</kbd> — Resets the active round <strong>immediately</strong> to its starting position (Move <code>0</code>) at any time without a confirmation prompt, while plain <kbd>R</kbd> opens a confirmation dialog if moves &gt; 0.</li>
+              <li><kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>H</kbd> — Unlimited <strong>Undo</strong> and <strong>Redo</strong>, plus <strong>1 free single-move Hint per round</strong> (rebindable under <strong>Settings → Keyboard shortcuts</strong>).</li>
               <li><strong>Visual style &amp; accessibility:</strong> Choose live between <strong>Hybrid</strong>, <strong>Sculpted 3D</strong>, and <strong>Illustrated 2.5D</strong> under <strong>Settings → Visual style</strong>, backed by a 16-color low-vision vehicle palette, dark perimeter skirts, color-matched selector pills, <strong>High contrast</strong>, <strong>Reduced motion</strong>, <strong>Larger text (1.25×)</strong>, and instant <strong>English</strong> / <strong>Türkçe</strong> switching.</li>
             </ul>
           </article>
 
           <article class="temple-frame doc-card" id="hint-help">
-            <h2>Optimal BFS hints, multi-cell slides, and Jam Twins</h2>
-            <p>Every campaign board is solved at build time by a 64-bit packed breadth-first search solver. When you press <kbd>H</kbd> or click <strong>Hint</strong>, MoonCurb runs an asynchronous BFS from your exact live board state and highlights the single shortest next slide.</p>
+            <h2>1 Free Hint, Golden Solution Bulb &amp; Jam Twins</h2>
+            <p>All <strong>397 intersections</strong> (Tutorial + <code>4 × 99</code> campaign rounds) have their verified optimal breadth-first search solutions recorded in <code>mooncurb-solutions.json</code>. Every round gives you <strong>1 free single-move Hint</strong> (<kbd>H</kbd>), and a <strong>Show Me Solution</strong> golden lightbulb icon unlocks in the top menu bar once you reach that round’s move threshold:</p>
+            <div class="bulb-thresholds" aria-label="Show Me Solution lightbulb unlock thresholds">
+              <div class="bulb-head">
+                <svg class="bulb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 18h6m-5 3h4M12 2a7 7 0 0 0-4 12.75c.64.46 1 1.19 1 1.98V18h6v-1.27c0-.79.36-1.52 1-1.98A7 7 0 0 0 12 2Z"/>
+                </svg>
+                <span>Show Me Solution Unlock Thresholds (cumulative moves on that round)</span>
+              </div>
+              <div class="bulb-grid">
+                <div class="bulb-pill"><strong>29 moves</strong><span>Easy</span></div>
+                <div class="bulb-pill"><strong>99 moves</strong><span>Medium</span></div>
+                <div class="bulb-pill"><strong>199 moves</strong><span>Hard</span></div>
+                <div class="bulb-pill"><strong>299 moves</strong><span>Extreme</span></div>
+              </div>
+            </div>
             <ul>
-              <li>Any uninterrupted slide along a vehicle's <code>X</code> or <code>Z</code> lane—whether <code>1</code> cell or <code>4</code> cells—counts as <strong>1 move</strong>.</li>
-              <li><strong>Jam Twins</strong> (such as <code>bakery-01</code> and <code>bakery-02</code>) share the same vehicle set with one non-goal blocker shifted by <code>1</code> cell, invalidating or lengthening the prior solution.</li>
-              <li>Using <strong>Undo</strong> or <strong>Hint</strong> marks the current attempt <em>assisted</em> for <strong>Unassisted Best</strong> tracking, but never prevents clearing the round or unlocking the celebration.</li>
+              <li><strong>1 Free Hint (<kbd>H</kbd>):</strong> Computes and highlights <code>1</code> optimal BFS slide from your live board state once per round.</li>
+              <li><strong>Golden Solution Bulb:</strong> Strictly hidden until you reach <code>29 / 99 / 199 / 299</code> moves on that specific round (persisted in <code>save.json</code>); clicking it resets to Move <code>0</code> and plays back the recorded optimal solution step-by-step.</li>
+              <li><strong>Multi-cell slides &amp; Jam Twins:</strong> Any uninterrupted slide along an <code>X</code> or <code>Z</code> lane counts as <strong>1 move</strong>; <strong>Jam Twins</strong> shift one non-goal blocker by <code>1</code> cell to rewrite the route.</li>
+              <li><strong>Assisted vs. Unassisted Best:</strong> Using <strong>Undo</strong>, <strong>Hint</strong>, or <strong>Show Me Solution</strong> marks the attempt <em>assisted</em> for <strong>Unassisted Best</strong> tracking, while never blocking progress or celebrations.</li>
             </ul>
-            <p><a href="./#playable">Try a live 6×6 intersection and optimal solver step on the home page</a>.</p>
+            <p><a href="./#playable">Try a live 6×6 intersection, 1 Free Hint, and Solution playback on the home page</a>.</p>
           </article>
 
           <article class="temple-frame doc-card" id="troubleshooting">
@@ -286,8 +310,12 @@
               <p>MoonCurb launches in Full screen by default. Pressing <kbd>Esc</kbd> when no overlay or move preview is open switches cleanly to a Windows Maximized window, and pressing <kbd>F11</kbd> returns to Full screen. Pressing <kbd>V</kbd> (or clicking the top-bar <strong>2.5D / 2D</strong> button) smoothly switches between the <code>57°</code> 2.5D diorama and a 2D top-down view.</p>
             </details>
             <details class="faq-item">
-              <summary>Does using Undo, Redo, or Hint block clearing a round or advancing in a track?</summary>
-              <p>Never. Unlimited Undo (<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Z</kbd>), Redo (<kbd>Ctrl</kbd>+<kbd>Y</kbd>), and optimal BFS Hint (<kbd>H</kbd>) are available on every round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo or Hint) separately.</p>
+              <summary>How do the 1 Free Hint and the Show Me Solution lightbulb unlock work?</summary>
+              <p>Every round includes <strong>1 free single-move optimal BFS Hint</strong> (press <kbd>H</kbd> or click <strong>Hint</strong>). In addition, a <strong>Show Me Solution</strong> golden lightbulb icon button unlocks in the top menu bar strictly after you have made <strong>29 moves on Easy</strong>, <strong>99 moves on Medium</strong>, <strong>199 moves on Hard</strong>, or <strong>299 moves on Extreme</strong> on that specific round, playing back the recorded optimal solution step-by-step.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does using Undo, Redo, Hint, or Show Me Solution block clearing a round or advancing in a track?</summary>
+              <p>Never. Unlimited Undo (<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Z</kbd>), unlimited Redo (<kbd>Ctrl</kbd>+<kbd>Y</kbd>), instant level reset (<kbd>Ctrl</kbd>+<kbd>R</kbd>), 1 free single-move Hint per round (<kbd>H</kbd>), and the Show Me Solution bulb never block clearing a round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo, Hint, or Solution playback) separately.</p>
             </details>
           </div>
         </article>
@@ -317,7 +345,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=6" defer></script>
-  <script src="assets/js/app.js?v=6" defer></script>
+  <script src="assets/js/i18n-data.js?v=7" defer></script>
+  <script src="assets/js/app.js?v=7" defer></script>
 </body>
 </html>
