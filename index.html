@@ -135,18 +135,18 @@
           }
         ],
         "screenshot": [
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/01-Gameplay-Easy-Bakery01.png",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/14-Style-Illustrated-25D.png",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/03-Gameplay-Medium-Crossings.png",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/13-Style-Sculpted-3D.png",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/04-Gameplay-TopDown-2D.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/05-Gameplay-Extreme-Gridlock.png",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/06-Celebration-Juniper-Bakery.png"
         ],
         "featureList": [
           "396 SHA-256-verified 6×6 street intersections across Easy, Medium, Hard, and Extreme (99 rounds each)",
-          "2.5D tactile street diorama (57° anti-occlusion camera, 4× MSAA) with smooth on-demand 2D top-down switching (V)",
-          "0–9 and A–Z Easy Car Selector with camera-facing roof badges and bottom Select car strip",
-          "64-bit breadth-first search optimal solver hints, Undo (Z / Ctrl+Z), Redo (Ctrl+Y), and Personal / Unassisted Best records",
-          "Juniper Street Bakery post-solve illumination with Master Sun Tzu's animated speech balloon and 432 Hz score",
+          "Three live switchable visual styles (Hybrid, Sculpted 3D with clearcoat PBR & beveled meshes, and Illustrated 2.5D) plus 2D top-down camera (V)",
+          "16-color low-vision vehicle palette with dark perimeter skirts, oversized roof badges, and 0–9 / A–Z color-matched selector pills",
+          "Instant Arrow sliding, Shift+Arrow full-lane slides, 64-bit BFS hints, Undo (Z / Ctrl+Z), and Redo (Ctrl+Y)",
+          "Illustrated Juniper Street Bakery celebration with Master Sun Tzu's vowel-synced speech balloon and dual 432 Hz soundtracks",
           "Native x64 and ARM64 offline Windows packages with High Contrast, Larger Text (1.25×), Reduced Motion, and English + Türkçe"
         ]
       }
@@ -156,7 +156,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=6">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -208,11 +208,11 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero_platform">Offline 2.5D tactile street puzzle for Windows</p>
+          <p class="eyebrow" data-i18n="hero_platform">Offline 2.5D street puzzle for Windows · 3 visual styles</p>
           <h1 class="hero-title">MoonCurb</h1>
-          <p class="hero-kicker" data-i18n="hero_tagline">396 gridlocked intersections with 2.5D / 2D views &amp; 0–9 car select</p>
+          <p class="hero-kicker" data-i18n="hero_tagline">396 intersections across Hybrid, Sculpted 3D &amp; Illustrated 2.5D</p>
           <p class="hero-lead" data-i18n="intro_rules">
-            Press 0–9 or A–Z (or drag along X and Z lanes) to clear taxis, step-vans, and city buses so the crimson hero sports car [0] launches through the east exit, lights up Juniper Street Bakery, and reveals a Sun Tzu night dispatch.
+            Select any car with 0–9 or A–Z and slide along X and Z lanes to launch the crimson sports car [0] out the east exit, light up Juniper Street Bakery, and hear Master Sun Tzu's night dispatch.
           </p>
           <div class="cta-row">
             <a href="trailer.html" class="btn-primary" hreflang="en">
@@ -230,11 +230,11 @@
           <img src="assets/screenshots/hero-intersection-768.webp"
             srcset="assets/screenshots/hero-intersection-480.webp 480w, assets/screenshots/hero-intersection-768.webp 768w, assets/screenshots/hero-intersection-1440.webp 1440w"
             sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 92vw, (max-width: 1344px) 53vw, 706px"
-            alt="MoonCurb 2.5D tactile street diorama showing crimson hero car [0], roof selector badges 0 through A, retractable bollards, and east exit arch"
+            alt="MoonCurb Illustrated 2.5D intersection showing sculpted clearcoat 3D vehicles framed by lantern-lit downtown bistro cafes and color-coded 0–A selector pills"
             width="768" height="432" fetchpriority="high">
           <figcaption>
             <bdi class="plate-index">M15 /</bdi>
-            <strong>2.5D Tactile Diorama · 0–9 &amp; A–Z Selector</strong>
+            <strong>Illustrated 2.5D Style · Sculpted 3D Fleet</strong>
             <span class="plate-kind" data-i18n="gameplay_still">Gameplay still</span>
           </figcaption>
         </figure>
@@ -274,24 +274,24 @@
       <div class="container">
         <div class="section-header" lang="en" dir="ltr">
           <p class="eyebrow"><span>Game development · <time datetime="2026-11-29">November 29, 2026</time></span></p>
-          <h2 class="section-title" id="update-title">Build 0.0.1: 2.5D tactile street diorama, 0–9 &amp; A–Z car selector, and ARM64</h2>
+          <h2 class="section-title" id="update-title">Build 0.0.1: 3 live visual styles, sculpted clearcoat 3D fleet &amp; dual 432 Hz OST</h2>
           <p class="section-sub">What’s new in Windows release build 0.0.1 (x64 &amp; ARM64).</p>
         </div>
         <div class="update-grid">
           <figure class="update-plate">
             <img src="assets/screenshots/update-extreme-gridlock.webp" width="960" height="540" loading="lazy" decoding="async"
-              alt="Extreme Round 99 of 99 (Par 36) in 2.5D tactile diorama view with roof badges 0 through D and bottom Select car strip">
-            <figcaption class="gallery-caption" lang="en" dir="ltr">Extreme · Round 99 of 99 (Par 36) · 2.5D Tactile Diorama</figcaption>
+              alt="Extreme Round 99 of 99 (Par 36) with sculpted beveled clearcoat 3D vehicles, 16-color low-vision palette, and color-coded selector pills">
+            <figcaption class="gallery-caption" lang="en" dir="ltr">Extreme · Round 99 of 99 (Par 36) · Sculpted 3D Fleet</figcaption>
           </figure>
           <div class="update-copy" lang="en" dir="ltr">
-            <p>MoonCurb renders its <code>int[6, 6]</code> street grid as a stylized 3D die-cast street diorama (<code>57°</code> orthographic camera with <code>4× MSAA</code> and anti-occlusion height budgets) over deep slate asphalt with a 16-color low-vision vehicle palette.</p>
+            <p>MoonCurb now ships three live-switchable visual styles—<strong>Hybrid</strong> (default), <strong>Sculpted 3D</strong>, and <strong>Illustrated 2.5D</strong>—alongside custom beveled <code>ArrayMesh</code> vehicles, automotive clearcoat + Fresnel rim shaders, studio-illustrated backdrops, and two <code>432 Hz</code> soundtracks.</p>
             <ul>
-              <li><strong>16-color low-vision palette &amp; color-coded pills:</strong> Every vehicle on every board (`up to 14 cars`) carries a unique colorblind-aware paint, dark chassis perimeter skirt, oversized roof badge, and matching color-coded <strong>Select car</strong> pill (<kbd>0–9</kbd> &amp; <kbd>A–Z</kbd>).</li>
-              <li><strong>Instant <kbd>Arrow</kbd> &amp; <kbd>Shift+Arrow</kbd> full-lane slide:</strong> <kbd>Arrows</kbd> move 1 cell immediately on press, <kbd>Shift</kbd>+<kbd>Arrows</kbd> slide the full open lane, and live <code>★★★</code> Par stars update in the HUD.</li>
-              <li><strong>Sparkle departure &amp; festoon-lit bakery arrival:</strong> Clearing <code>(2, 4)</code> triggers a pulsing <code>EXIT</code> beacon and sparkle burst past waving pedestrians, cutting to <code>[0]</code> arriving under Bakery awning festoon lights beside Sun Tzu's 4-state vowel-synced speech.</li>
-              <li><strong>Redesigned Help, Settings &amp; native <code>x64</code> / <code>ARM64</code>:</strong> 4-step Help pips, nested Ink Settings cards with curb-amber sliders, <code>-19.6 LUFS</code> 432 Hz master, <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo, and Store <code>.msixbundle</code> + WiX 5 <code>.msi</code> packages.</li>
+              <li><strong>Three live visual styles + 2D view (<kbd>V</kbd>):</strong> Switch instantly in <strong>Settings → Visual style</strong> between <em>Hybrid</em>, <em>Sculpted 3D</em> (weathered asphalt, brick masonry, faceted trees), and <em>Illustrated 2.5D</em>.</li>
+              <li><strong>16-color low-vision palette &amp; <kbd>Shift+Arrow</kbd>:</strong> Every car gets a unique colorblind-aware paint, dark perimeter skirt, oversized roof badge, and color-matched <kbd>0–9</kbd> / <kbd>A–Z</kbd> pill, with instant <kbd>Arrow</kbd> and full-lane <kbd>Shift+Arrow</kbd> moves.</li>
+              <li><strong>Dual <code>432 Hz</code> original soundtracks:</strong> Includes both the <code>-19.6 LUFS</code> nocturnal score (<code>mooncurb.mp3</code>) and the upbeat <code>124 BPM</code> square-wave puzzle track (<code>mooncurb-arcade-432hz.mp3</code>).</li>
+              <li><strong>Illustrated Juniper Street Bakery &amp; native <code>x64</code> / <code>ARM64</code>:</strong> Hand-crafted harbor-night bakery celebration with Sun Tzu's vowel-synced speech, packaged as a Store <code>.msixbundle</code> and WiX 5 <code>.msi</code> installers.</li>
             </ul>
-            <a href="support.html#accessibility-help">Low-vision palette, car selector, and Windows packages</a>
+            <a href="#fleet">Compare all 3 visual styles and 2D camera below</a>
           </div>
         </div>
       </div>
@@ -329,28 +329,35 @@
       <div class="container">
         <div class="section-header">
           <p class="eyebrow" data-i18n="gameplay_label">Gameplay footage</p>
-          <h2 class="section-title" data-i18n="trailer_title">Trailer and 432 Hz soundtrack</h2>
+          <h2 class="section-title" data-i18n="trailer_title">Trailer and dual 432 Hz soundtracks</h2>
           <p class="section-sub"><a href="trailer.html" lang="en" hreflang="en">Full MoonCurb gameplay trailer (60 seconds · 1080p)</a></p>
         </div>
 
         <div class="temple-frame trailer-stage">
           <video id="trailer-video" class="trailer-video" controls playsinline preload="none" muted
-            poster="assets/media/trailer-poster.webp?v=5" width="960" height="540" aria-label="MoonCurb gameplay trailer">
-            <source src="assets/media/trailer.mp4?v=5" type="video/mp4">
+            poster="assets/media/trailer-poster.webp?v=6" width="960" height="540" aria-label="MoonCurb gameplay trailer">
+            <source src="assets/media/trailer.mp4?v=6" type="video/mp4">
             <a href="assets/media/trailer.mp4" data-i18n="watch_trailer">Watch trailer</a>
           </video>
           <p class="media-error" id="trailer-error" role="status" hidden>Could not play the trailer. <a href="trailer.html">Open the gameplay trailer page</a>.</p>
           <div class="audio-deck">
             <div class="audio-deck-heading">
               <div>
-                <h3 data-i18n="soundtrack_label">Original 432 Hz soundtrack</h3>
-                <span class="audio-deck-meta">Habvil Studios · MoonCurb OST (-19.6 LUFS Master · Seamless Loop)</span>
+                <h3 data-i18n="soundtrack_label">Dual 432 Hz soundtracks</h3>
+                <span class="audio-deck-meta" id="audio-track-meta">01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)</span>
               </div>
             </div>
             <div class="audio-deck-controls">
-              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=5" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
+              <label class="track-picker">
+                <span class="sr-only" data-i18n="soundtrack_label">Dual 432 Hz soundtracks</span>
+                <select id="audio-track">
+                  <option value="0">01 / MoonCurb Nocturne · 432 Hz</option>
+                  <option value="1">02 / MoonCurb Retro Arcade · 432 Hz</option>
+                </select>
+              </label>
+              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=6" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
             </div>
-            <p class="media-error" id="soundtrack-error" role="status" hidden>Could not play the soundtrack.</p>
+            <p class="media-error" id="soundtrack-error" role="status" hidden>Could not play the selected soundtrack.</p>
           </div>
         </div>
 
@@ -517,17 +524,38 @@
     <section id="fleet" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow" data-i18n="fleet_eyebrow">2.5D diorama &amp; 2D top-down</p>
-          <h2 class="section-title" data-i18n="fleet_title">Tactile 3D Fleet, Anti-Occlusion &amp; Jam Twins</h2>
+          <p class="eyebrow" data-i18n="fleet_eyebrow">3 visual styles &amp; sculpted 3D fleet</p>
+          <h2 class="section-title" data-i18n="fleet_title">Hybrid, Sculpted 3D, Illustrated 2.5D &amp; Fleet</h2>
           <p class="section-sub" data-i18n="fleet_sub">
-            A 57° orthographic diorama camera caps 3-cell bus height so smaller cars behind them never hide—and tweens smoothly into a 2D top-down schematic whenever you press V.
+            Switch live in Settings between Hybrid, Sculpted 3D (beveled clearcoat meshes &amp; PBR brick/asphalt), and Illustrated 2.5D—plus instant 2D top-down view (V).
           </p>
         </div>
 
+        <div class="temple-frame style-showcase">
+          <figure class="style-showcase-plate">
+            <a id="style-showcase-link" href="assets/screenshots/14-Style-Illustrated-25D.png" data-lightbox-title="Illustrated 2.5D: Lantern-Lit Bistro Corners">
+              <img id="style-showcase-img" src="assets/thumbnails/14-Style-Illustrated-25D.webp" alt="Illustrated 2.5D visual style showing sculpted 3D cars framed by lantern-lit downtown bistro cafes and autumn trees" width="768" height="432" loading="lazy" decoding="async">
+            </a>
+          </figure>
+          <div class="style-showcase-copy">
+            <span class="sanctum-badge gold" id="style-showcase-badge">Visual Style 03 · Illustrated 2.5D</span>
+            <h3 id="style-showcase-title" aria-live="polite">Illustrated 2.5D: Lantern-Lit Bistro Corners</h3>
+            <p id="style-showcase-desc">
+              Pairs sculpted beveled 3D clearcoat vehicles and oversized roof badges with a full hand-crafted golden-hour downtown street illustration.
+            </p>
+            <div class="filter-bar" role="group" aria-label="Preview visual styles and camera modes">
+              <button type="button" class="filter-btn" data-style-mode="illustrated" aria-pressed="true">Illustrated 2.5D</button>
+              <button type="button" class="filter-btn" data-style-mode="hybrid" aria-pressed="false">Hybrid (Default)</button>
+              <button type="button" class="filter-btn" data-style-mode="sculpted" aria-pressed="false">Sculpted 3D</button>
+              <button type="button" class="filter-btn" data-style-mode="topdown" aria-pressed="false">2D Top-Down (V)</button>
+            </div>
+          </div>
+        </div>
+
         <div class="bestiary-banners" data-viewer-group>
-          <a class="bestiary-plate-btn" href="assets/vehicles/plate-downtown-fleet.png" data-lightbox-title="2.5D Tactile Diorama (57° Pitch) vs On-Demand 2D Top-Down View (Press V)">
-            <img src="assets/vehicles/plate-downtown-fleet.png" alt="Side-by-side comparison of MoonCurb 2.5D isometric street diorama and 2D top-down view with 0–9 and A–C roof badges" width="1040" height="400" loading="lazy" decoding="async">
-            <div class="gallery-caption"><strong>2.5D Tactile Diorama &amp; 2D Top-Down View</strong><span>Camera comparison plate I</span></div>
+          <a class="bestiary-plate-btn" href="assets/vehicles/plate-downtown-fleet.png" data-lightbox-title="Three Live Visual Styles — Hybrid (Default), Sculpted 3D (PBR) &amp; Illustrated 2.5D">
+            <img src="assets/vehicles/plate-downtown-fleet.png" alt="Three-panel comparison of Hybrid, Sculpted 3D PBR, and Illustrated 2.5D visual styles on Medium Round 15" width="1040" height="400" loading="lazy" decoding="async">
+            <div class="gallery-caption"><strong>Hybrid · Sculpted 3D · Illustrated 2.5D</strong><span>Visual styles comparison plate I</span></div>
           </a>
 
           <a class="bestiary-plate-btn" href="assets/vehicles/plate-bakery-celebration.png" data-lightbox-title="Post-Solve Celebration — Lit Juniper Street Bakery, Baker, Tabby Cat &amp; Master Sun Tzu">
@@ -798,9 +826,19 @@
             <div class="gallery-caption"><strong>Jam Twin Layout (bakery-02)</strong><span>TWIN · PAR 4</span></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/03-Gameplay-Medium-Crossings.png" data-lightbox-title="Medium Round 15 — 2.5D Tactile Street Diorama &amp; 0–A Selector">
-            <img class="gallery-thumb" src="assets/thumbnails/03-Gameplay-Medium-Crossings.webp" alt="Medium difficulty 2.5D tactile street diorama with roof selector badges" width="768" height="432" loading="lazy" decoding="async">
-            <div class="gallery-caption"><strong>Downtown Crossings (2.5D)</strong><span>MEDIUM · ROUND 15</span></div>
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/14-Style-Illustrated-25D.png" data-lightbox-title="Illustrated 2.5D Visual Style — Lantern-Lit Bistro Corners &amp; Sculpted 3D Cars">
+            <img class="gallery-thumb" src="assets/thumbnails/14-Style-Illustrated-25D.webp" alt="Illustrated 2.5D downtown bistro corner style on Medium Round 15" width="768" height="432" loading="lazy" decoding="async">
+            <div class="gallery-caption"><strong>Illustrated 2.5D Style</strong><span>VISUAL STYLE 03</span></div>
+          </a>
+
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/03-Gameplay-Medium-Crossings.png" data-lightbox-title="Hybrid Default Visual Style — Medium Round 15 &amp; 0–A Selector">
+            <img class="gallery-thumb" src="assets/thumbnails/03-Gameplay-Medium-Crossings.webp" alt="Hybrid visual style on Medium Round 15 with sculpted clearcoat 3D vehicles" width="768" height="432" loading="lazy" decoding="async">
+            <div class="gallery-caption"><strong>Hybrid Style (Default)</strong><span>VISUAL STYLE 01</span></div>
+          </a>
+
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/13-Style-Sculpted-3D.png" data-lightbox-title="Sculpted 3D (PBR) Visual Style — Beveled Clearcoat Meshes &amp; Weathered Asphalt">
+            <img class="gallery-thumb" src="assets/thumbnails/13-Style-Sculpted-3D.webp" alt="Sculpted 3D PBR visual style on Medium Round 15" width="768" height="432" loading="lazy" decoding="async">
+            <div class="gallery-caption"><strong>Sculpted 3D Style (PBR)</strong><span>VISUAL STYLE 02</span></div>
           </a>
 
           <a class="gallery-item" data-category="gameplay" href="assets/screenshots/04-Gameplay-TopDown-2D.png" data-lightbox-title="On-Demand 2D Top-Down View (Press V) — Hard Round 25 &amp; 0–C Car Selector">
@@ -1111,7 +1149,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=5" defer></script>
-  <script src="assets/js/app.js?v=5" defer></script>
+  <script src="assets/js/i18n-data.js?v=6" defer></script>
+  <script src="assets/js/app.js?v=6" defer></script>
 </body>
 </html>

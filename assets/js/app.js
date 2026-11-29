@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=5", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=6", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -216,12 +216,19 @@
     document.getElementById("quote-next")?.addEventListener("click", () => renderQuoteLine(quoteIndex + 1));
   }
 
-  // 432 Hz Soundtrack Player
+  // Dual 432 Hz Soundtrack Player (matching relicmaze-site track switcher)
   function initSoundtrack() {
     const audio = document.getElementById("mc-audio");
     const menuButton = document.getElementById("toolbar-music-btn");
+    const picker = document.getElementById("audio-track");
+    const metaLabel = document.getElementById("audio-track-meta");
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
+    const tracks = [
+      { src: "assets/media/mooncurb.mp3?v=6", meta: "01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=6", meta: "02 / MoonCurb Retro Arcade · 432 Hz (124 BPM Square-Wave Loop)" },
+    ];
+    let track = 0;
     audio.volume = 0.75;
 
     const reportAudioError = (reason) => {
@@ -230,16 +237,27 @@
       console.warn("MoonCurb soundtrack could not play:", reason);
     };
 
+    const setTrack = (index, play) => {
+      track = (index + tracks.length) % tracks.length;
+      if (error) error.hidden = true;
+      if (picker) picker.value = String(track);
+      if (metaLabel) metaLabel.textContent = tracks[track].meta;
+      audio.src = tracks[track].src;
+      if (play) audio.play().catch(reportAudioError);
+    };
+
     audio.addEventListener("play", () => {
       if (error) error.hidden = true;
       menuButton?.setAttribute("aria-pressed", "true");
     });
     audio.addEventListener("pause", () => menuButton?.setAttribute("aria-pressed", "false"));
+    audio.addEventListener("ended", () => setTrack((track + 1) % tracks.length, true));
     audio.addEventListener("error", () => reportAudioError(audio.error));
     menuButton?.addEventListener("click", () => {
       if (audio.paused) audio.play().catch(reportAudioError);
       else audio.pause();
     });
+    picker?.addEventListener("change", () => setTrack(Number(picker.value), !audio.paused));
   }
 
   const trailer = document.getElementById("trailer-video");
@@ -1138,11 +1156,72 @@
     });
   }
 
+  function initVisualStyleShowcase() {
+    const STYLE_MODES = {
+      illustrated: {
+        badge: "Visual Style 03 · Illustrated 2.5D",
+        title: "Illustrated 2.5D: Lantern-Lit Bistro Corners",
+        desc: "Pairs sculpted beveled 3D clearcoat vehicles and oversized roof badges with a full hand-crafted golden-hour downtown street illustration.",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png",
+        alt: "Illustrated 2.5D visual style showing sculpted 3D cars framed by lantern-lit downtown bistro cafes and autumn trees",
+      },
+      hybrid: {
+        badge: "Visual Style 01 · Hybrid (Default)",
+        title: "Hybrid: Clean Tabletop Plinth + Studio Backdrops",
+        desc: "The default shipping balance: studio-illustrated Startup and Juniper Street Bakery scenes paired with a focused architectural street plinth during active play.",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png",
+        alt: "Hybrid visual style showing sculpted 3D vehicles, brick corner buildings, faceted trees, and color-coded selector pills",
+      },
+      sculpted: {
+        badge: "Visual Style 02 · Sculpted 3D (PBR)",
+        title: "Sculpted 3D: Beveled ArrayMesh & Procedural PBR",
+        desc: "Pure procedural 3D presentation across every screen with extruded fastback and sloped-windshield profiles, automotive clearcoat + Fresnel rim shading, weathered asphalt, and brick masonry.",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png",
+        alt: "Sculpted 3D PBR visual style showing procedural brick, weathered asphalt, and clearcoat 3D vehicles",
+      },
+      topdown: {
+        badge: "Camera Mode · 2D Top-Down (Press V)",
+        title: "On-Demand 2D Overhead Schematic",
+        desc: "Press V or click the top-bar 2.5D / 2D button to smoothly interpolate the orthographic camera from 57° isometric to 89.85° straight overhead in 0.26 seconds.",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png",
+        alt: "On-demand 2D top-down camera mode showing overhead schematic view with 0-9 and A-C roof badges",
+      },
+    };
+
+    const btns = document.querySelectorAll("[data-style-mode]");
+    const img = document.getElementById("style-showcase-img");
+    const link = document.getElementById("style-showcase-link");
+    const badge = document.getElementById("style-showcase-badge");
+    const title = document.getElementById("style-showcase-title");
+    const desc = document.getElementById("style-showcase-desc");
+    if (!btns.length || !img || !link) return;
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = STYLE_MODES[btn.dataset.styleMode];
+        if (!mode) return;
+        btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        img.src = mode.thumb;
+        img.alt = mode.alt;
+        link.href = mode.full;
+        link.dataset.lightboxTitle = mode.title;
+        if (badge) badge.textContent = mode.badge;
+        if (title) title.textContent = mode.title;
+        if (desc) desc.textContent = mode.desc;
+      });
+    });
+  }
+
   initNavigation();
   initStoreHighlight();
   initSoundtrack();
   initAtlasExplorer();
   initPlayableSandbox();
+  initVisualStyleShowcase();
   initFleetFilters();
   syncCurbDioramaState();
   initHelpExplorer();

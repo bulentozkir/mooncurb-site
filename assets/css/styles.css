@@ -492,7 +492,9 @@ select {
 }
 .audio-deck-heading h3 { font-size: 1rem; }
 .audio-deck-meta { color: var(--muted); font-size: .875rem; }
-.audio-player { flex: 1 1 260px; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
+.track-picker { flex: 1 1 220px; }
+.track-picker select { inline-size: 100%; font-size: .925rem; }
+.audio-player { flex: 2 1 240px; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
 .media-error { padding: 12px 16px; color: var(--warning); }
 
 .walkthrough-strip { margin-block-start: 32px; }
@@ -956,6 +958,34 @@ a[data-lightbox-title]:hover {
 }
 .sanctum-clue-box > strong { color: var(--text); }
 
+.style-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  margin-block-end: 24px;
+  padding: var(--stage-space);
+}
+.style-showcase-plate {
+  margin: 0;
+}
+.style-showcase-plate img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.style-showcase-copy {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.style-showcase-copy h3 {
+  font: 400 clamp(1.375rem, 2.5vw, 1.875rem)/1.2 var(--serif);
+}
+.style-showcase-copy p {
+  color: var(--secondary);
+}
+
 .warning-note {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -1267,7 +1297,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 760px) {
-  .hero-grid, .field-note, .section-header, .playable-stage, .help-book-stage,
+  .hero-grid, .field-note, .section-header, .playable-stage, .help-book-stage, .style-showcase,
   .a11y-split, .audio-deck, .warning-note, .voices-grid, .doc-hero .recovery-grid, .atlas-explorer, .update-grid {
     grid-template-columns: minmax(0, 1fr);
   }
