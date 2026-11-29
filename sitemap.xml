@@ -6,7 +6,7 @@
 >
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/hero-intersection-1440.webp</image:loc>
     </image:image>
@@ -58,26 +58,29 @@
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/trailer.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer-poster.webp</video:thumbnail_loc>
       <video:title>MoonCurb Gameplay Trailer — Parking Rush</video:title>
       <video:description>Watch the 60-second MoonCurb · Parking Rush trailer showcasing 2.5D / 2D camera switching, 0–9 &amp; A–Z car select, and Juniper Street Bakery.</video:description>
       <video:content_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer.mp4</video:content_loc>
       <video:duration>60</video:duration>
-      <video:publication_date>2026-11-29</video:publication_date>
+      <video:publication_date>2026-11-30</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/support.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/privacy.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/copyright.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/16-Copyrights-Modal.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

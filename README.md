@@ -8,7 +8,7 @@ Official static GitHub Pages showcase for **MoonCurb · Parking Rush** — an of
 - `trailer.html` — Dedicated English gameplay trailer watch page with native playback and `VideoObject` structured data.
 - `support.html` — Player Support, Windows `x64` & `ARM64` system requirements, local save file locations (`%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush`), `1` free Hint (`H`) & Golden Solution Bulb (`29 / 99 / 199 / 299` moves) rules, `Ctrl+R` instant reset, `0–9` & `A–Z` car selector, `V` (`2.5D / 2D`), `Esc` / `F11` window shortcuts, and FAQ.
 - `privacy.html` — Privacy Policy (100% offline play, zero telemetry, zero accounts, local-only saves).
-- `copyright.html` — Copyright, clean-room provenance, public-domain Sun Tzu attribution, Unslop CC BY 4.0 credit, and MIT licences for Godot Engine and .NET.
+- `copyright.html` — Original work (`© 2026 Bulent Ozkir`), clean-room `fogleman/rush`-inspired C# puzzle generator provenance, `[NCS 8BIT] DEAF KEV - Invincible 8bit` (`432 Hz`) gameplay music attribution, `398` curated public-domain Sun Tzu quotes, Unslop CC BY 4.0 credit, independent trademark disclaimer, and MIT licences for Godot Engine and .NET 8.
 - `robots.txt` and `sitemap.xml` — Crawl guidance and canonical public URLs with image and video entries.
 - `site.webmanifest` and `404.html` — Web app manifest (icons, screenshots, theme metadata) and custom `noindex, follow` 404 recovery page for GitHub Pages.
 - `.nojekyll` — Static GitHub Pages marker.

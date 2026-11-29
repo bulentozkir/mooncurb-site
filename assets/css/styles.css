@@ -849,9 +849,9 @@ a[data-lightbox-title]:hover {
   padding: 2px;
   border: 2.5px solid #05060a;
   border-radius: 7px;
-  background: var(--veh-bg, #00a8e8);
-  color: var(--veh-fg, #05060a);
-  box-shadow: inset 0 1px 0 #ffffff48, inset 0 -2px 0 #00000060, 0 2px 4px #000a;
+  background-color: var(--veh-bg, #0072B2);
+  color: var(--veh-fg, #ffffff);
+  box-shadow: inset 0 0 0 1.5px #f4f7fcc7, 0 3px 6px #000b;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -865,36 +865,57 @@ a[data-lightbox-title]:hover {
   z-index: 4;
   cursor: grabbing;
   transition: none;
-  box-shadow: 0 10px 22px #000c, 0 0 0 2px #fff;
+  box-shadow: 0 10px 22px #000c, 0 0 0 2px #fff, inset 0 0 0 1.5px #f4f7fc;
 }
-.street-vehicle.axis-h::before {
+.street-vehicle[data-pattern="1"] {
+  background-image: repeating-linear-gradient(45deg, transparent 0 6px, #05060a2e 6px 10px);
+}
+.street-vehicle[data-pattern="2"] {
+  background-image: radial-gradient(#05060a38 2px, transparent 2.5px);
+  background-size: 10px 10px;
+}
+.street-vehicle[data-pattern="3"] {
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 7px, #05060a26 7px 9px),
+    repeating-linear-gradient(-45deg, transparent 0 7px, #05060a26 7px 9px);
+}
+.street-vehicle[data-pattern="4"] {
+  background-image: repeating-linear-gradient(90deg, transparent 0 7px, #ffffff29 7px 10px);
+}
+.street-vehicle[data-pattern="5"] {
+  background-image: repeating-conic-gradient(#05060a24 0% 25%, transparent 0% 50%);
+  background-size: 12px 12px;
+}
+.street-vehicle[data-pattern="6"] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, #05060a2b 5px 8px);
+}
+.street-vehicle[data-pattern="7"] {
+  background-image:
+    linear-gradient(45deg, #05060a22 25%, transparent 25%, transparent 75%, #05060a22 75%),
+    linear-gradient(-45deg, #05060a22 25%, transparent 25%, transparent 75%, #05060a22 75%);
+  background-size: 12px 12px;
+}
+.veh-chevron {
   position: absolute;
-  inset-block: 4px;
-  right: 5px;
-  inline-size: 5px;
-  border-radius: 2px;
-  background: #182338cc;
-  content: "";
+  color: var(--veh-fg, #fff);
+  opacity: .86;
+  font: 700 .75rem/1 var(--mono);
+  pointer-events: none;
 }
-.street-vehicle.axis-v::before {
-  position: absolute;
-  inset-inline: 4px;
-  bottom: 5px;
-  block-size: 5px;
-  border-radius: 2px;
-  background: #182338cc;
-  content: "";
-}
+.street-vehicle.axis-h .veh-chevron-start { inset-inline-start: 4px; }
+.street-vehicle.axis-h .veh-chevron-end { inset-inline-end: 4px; }
+.street-vehicle.axis-v .veh-chevron-start { inset-block-start: 2px; }
+.street-vehicle.axis-v .veh-chevron-end { inset-block-end: 2px; }
 .street-vehicle.is-target {
   background-image: linear-gradient(
     to bottom,
     transparent calc(50% - 4px),
-    #f7f4eed9 calc(50% - 4px),
-    #f7f4eed9 calc(50% - 1.5px),
+    #f7f4eee6 calc(50% - 4px),
+    #f7f4eee6 calc(50% - 1.5px),
     transparent calc(50% - 1.5px),
     transparent calc(50% + 1.5px),
-    #f7f4eed9 calc(50% + 1.5px),
-    #f7f4eed9 calc(50% + 4px),
+    #f7f4eee6 calc(50% + 1.5px),
+    #f7f4eee6 calc(50% + 4px),
     transparent calc(50% + 4px)
   );
 }
@@ -906,15 +927,16 @@ a[data-lightbox-title]:hover {
   min-inline-size: 26px;
   min-block-size: 26px;
   padding-inline: 5px;
-  border: 2px solid #ffffffd9;
+  border: 2px solid #ffffffeb;
   border-radius: 6px;
-  background: #05060af2;
+  background: #05060af5;
   color: #fff;
-  font: 700 .875rem/1 var(--mono);
+  font: 700 .8125rem/1 var(--mono);
 }
 .street-vehicle.is-selected {
-  outline: 2.5px solid #fff;
-  outline-offset: 1px;
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1.5px #fff, inset 0 0 0 1.5px #f4f7fc, 0 4px 10px #000c;
 }
 .street-vehicle.is-selected .veh-badge {
   border-color: var(--accent);
@@ -941,11 +963,13 @@ a[data-lightbox-title]:hover {
   justify-items: center;
   gap: 6px;
   padding: 10px 8px;
-  border: 1px solid var(--control-line);
+  border: 2px solid #F0E442;
   border-radius: 8px;
-  background: #131c1a;
-  color: var(--muted);
-  font: 600 .6875rem/1.1 var(--mono);
+  background:
+    linear-gradient(#0b0e14eb, #0b0e14eb) padding-box,
+    repeating-linear-gradient(135deg, #F0E442 0 6px, #05060a 6px 12px) border-box;
+  color: #F0E442;
+  font: 700 .6875rem/1.1 var(--mono);
   letter-spacing: .06em;
   text-align: center;
 }

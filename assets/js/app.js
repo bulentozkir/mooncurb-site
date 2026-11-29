@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=8", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=9", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -225,8 +225,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=8", meta: "01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=8", meta: "02 / MoonCurb Retro Arcade · 432 Hz (124 BPM Square-Wave Loop)" },
+      { src: "assets/media/mooncurb.mp3?v=9", meta: "01 / Gameplay Score · DEAF KEV — Invincible 8bit (432 Hz, [NCS 8BIT])" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=9", meta: "02 / Opening Menu Theme · MoonCurb Retro Arcade (432 Hz, Original)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -494,24 +494,24 @@
     });
   }
 
-  // Exact 16-color maximally distinct low-vision & colorblind-aware palette from PixelArt16BitBaker.AccessibleVehiclePalette
+  // Exact 16-color Okabe-Ito & Paul Tol colorblind-safe palette from PixelArt16BitBaker.AccessibleVehiclePalette
   const ACCESSIBLE_PALETTE = [
-    ["#e61938", "#ffffff"], // 0: Vivid Crimson Red (Hero)
-    ["#00a8e8", "#05060a"], // 1: Bright Sky Cyan
-    ["#ffb703", "#05060a"], // 2: Vivid Amber Gold
-    ["#00c48c", "#05060a"], // 3: Bright Emerald Green
-    ["#a855f7", "#ffffff"], // 4: Vivid Violet Purple
-    ["#ff5ca8", "#05060a"], // 5: Bright Magenta Pink
-    ["#ff6b1a", "#05060a"], // 6: Vivid Tangerine Orange
-    ["#56cfe1", "#05060a"], // 7: Crisp Ice Aqua
-    ["#9ef01a", "#05060a"], // 8: Bright Lime Chartreuse
-    ["#3a86ff", "#ffffff"], // 9: Vivid Cobalt Blue
-    ["#f4efe6", "#05060a"], // A: Warm Ivory Cream
-    ["#ff8fa3", "#05060a"], // B: Soft Coral Rose
-    ["#0096c7", "#ffffff"], // C: Deep Cerulean Teal
-    ["#ffe14d", "#05060a"], // D: Bright Lemon Yellow
-    ["#c77dff", "#05060a"], // E: Light Lavender
-    ["#2ec4b6", "#05060a"], // F: Bright Turquoise
+    ["#D91E36", "#ffffff"], // 0: Target Hero Vivid Crimson (twin white stripes + ★0)
+    ["#0072B2", "#ffffff"], // 1: Okabe-Ito Deep Blue (diagonal stripes)
+    ["#E69F00", "#05060a"], // 2: Okabe-Ito Orange-Gold (polka dots)
+    ["#56B4E9", "#05060a"], // 3: Okabe-Ito Sky Blue (crosshatch)
+    ["#009E73", "#ffffff"], // 4: Okabe-Ito Bluish-Green (transverse ribs)
+    ["#F0E442", "#05060a"], // 5: Okabe-Ito Bright Yellow (checkerboard)
+    ["#CC79A7", "#05060a"], // 6: Okabe-Ito Reddish-Purple (chevron herringbone)
+    ["#F2F4F8", "#05060a"], // 7: High-Luminance Ivory (diamond trellis)
+    ["#D55E00", "#ffffff"], // 8: Okabe-Ito Vermilion Orange (diagonal stripes)
+    ["#332288", "#ffffff"], // 9: Paul Tol Deep Indigo (polka dots)
+    ["#88CCEE", "#05060a"], // A: Paul Tol Pale Cyan (crosshatch)
+    ["#44AA99", "#05060a"], // B: Paul Tol Teal (transverse ribs)
+    ["#DDCC77", "#05060a"], // C: Paul Tol Sand Gold (checkerboard)
+    ["#AA4499", "#ffffff"], // D: Paul Tol Magenta-Plum (chevron herringbone)
+    ["#117733", "#ffffff"], // E: Paul Tol Forest Green (diamond trellis)
+    ["#999933", "#05060a"], // F: Paul Tol Olive Gold (diagonal stripes)
   ];
 
   function accessibleColorForKey(keyChar, isTarget) {
@@ -519,6 +519,12 @@
     const idx = SELECTOR_ALPHABET.indexOf(String(keyChar).toUpperCase());
     const safeIdx = idx <= 0 ? 1 : 1 + ((idx - 1) % (ACCESSIBLE_PALETTE.length - 1));
     return ACCESSIBLE_PALETTE[safeIdx];
+  }
+
+  function accessiblePatternForKey(keyChar, isTarget) {
+    if (isTarget) return 0;
+    const idx = SELECTOR_ALPHABET.indexOf(String(keyChar).toUpperCase());
+    return idx <= 0 ? 1 : 1 + ((idx - 1) % 7);
   }
 
   function buildOccupancy(vehicles) {
@@ -810,9 +816,11 @@
       const isTarget = v.id === def.target;
       const badge = badgeByVehId.get(v.id) || "?";
       const [bg, fg] = accessibleColorForKey(badge, isTarget);
+      const patIdx = accessiblePatternForKey(badge, isTarget);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
+      btn.dataset.pattern = String(patIdx);
       if (isTarget) btn.classList.add("is-target");
       if (v.id === selectedVehId) btn.classList.add("is-selected");
       if (activeHintMove && activeHintMove.id === v.id) btn.classList.add("is-hinted");
@@ -820,10 +828,18 @@
       btn.style.setProperty("--veh-fg", fg);
       btn.style.gridRow = v.axis === "V" ? `${v.row + 1} / span ${v.len}` : String(v.row + 1);
       btn.style.gridColumn = v.axis === "H" ? `${v.col + 1} / span ${v.len}` : String(v.col + 1);
+      const cStart = document.createElement("span");
+      cStart.className = "veh-chevron veh-chevron-start";
+      cStart.setAttribute("aria-hidden", "true");
+      cStart.textContent = v.axis === "H" ? "\u2039" : "\u25B4";
+      const cEnd = document.createElement("span");
+      cEnd.className = "veh-chevron veh-chevron-end";
+      cEnd.setAttribute("aria-hidden", "true");
+      cEnd.textContent = v.axis === "H" ? "\u203A" : "\u25BE";
       const badgeEl = document.createElement("span");
       badgeEl.className = "veh-badge";
-      badgeEl.textContent = badge;
-      btn.appendChild(badgeEl);
+      badgeEl.textContent = isTarget ? `\u2605${badge}` : badge;
+      btn.append(cStart, badgeEl, cEnd);
       btn.setAttribute("aria-label", `Car ${badge}: ${v.id} (${v.axis === "H" ? "horizontal" : "vertical"}, length ${v.len})`);
       btn.setAttribute("aria-pressed", String(v.id === selectedVehId));
 
@@ -1081,53 +1097,53 @@
   const HELP_CHAPTERS = [
     {
       page: "01 / 05",
-      part: "STARTUP & TRACKS",
-      title: "Choosing a 99-Round Track",
-      plate: "assets/help/help-startup.png",
+      part: "INK GLASS STARTUP",
+      title: "Balanced 4-Track Stage & Universal Tooltips",
+      plate: "assets/help/help-startup.png?v=9",
       items: [
-        ["Quiet nocturnal header & four open tracks", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all unlocked immediately with independent saved progress."],
-        ["Isometric miniature previews", "Each track card previews your active or next 6×6 intersection and switches automatically between Play, Resume, and Replay."],
-        ["Instant language toggle", "Switch between English and Türkçe from the right-aligned utility bar without losing board state or UI focus."],
+        ["Centered Ink-glass track cards & amber divider", "Four balanced 99-round track cards (Easy, Medium, Hard, Extreme) float over the twilight skyline with independent saved progress across 16:9, 16:10, and ultrawide displays."],
+        ["Isometric miniature previews & Copyrights modal", "Each card previews your active or next 6×6 intersection (Play, Resume, Replay), while Help, Settings, Copyrights, and English / Türkçe sit cleanly in the top utility bar."],
+        ["Localized tooltips on every button", "Every interactive button across Startup, Gameplay, Selector pills, Celebration, Help, Settings, and Copyrights includes localized English and Türkçe tooltips."],
       ],
     },
     {
       page: "02 / 05",
-      part: "0–9 & SHIFT+ARROW",
-      title: "Easy Car Selector, Hover Lift & Full-Lane Slide",
-      plate: "assets/help/help-intersection.png",
+      part: "OKABE-ITO & ★0",
+      title: "Okabe-Ito Patterns, Double Borders & Axis Chevrons",
+      plate: "assets/help/help-intersection.png?v=9",
       items: [
-        ["0–9 & A–Z roof badges", "Key 0 always selects the crimson hero sports car [0]; keys 1–9 and A–Z follow top-to-bottom, left-to-right reading order and match the bottom Select car strip."],
-        ["Instant Arrow & Shift+Arrow full-lane slide", "Arrow keys move the selected car immediately on press, while Shift + Arrow slides all the way to the farthest open cell in one move; hovering lifts the chassis with a drag cursor."],
+        ["★0 hero beacon & 8 surface patterns", "Key 0 always selects the ★0 crimson hero car; cars 1–9 and A–Z combine Okabe-Ito & Paul Tol colors with 8 geometric roof patterns, double borders, and < > axis chevrons."],
+        ["Instant Arrow, Shift+Arrow & lane drag", "Drag along X/Z lanes or press Arrows (1 cell) and Shift + Arrows (full lane) against low-glare matte asphalt and a hazard-striped EXIT gate."],
         ["1 Free Hint (H), Solution Bulb & Ctrl+R", "Get 1 free single-move BFS hint per round, instant Ctrl+R level reset, and a top-bar Golden Solution Bulb after 29 / 99 / 199 / 299 moves."],
       ],
     },
     {
       page: "03 / 05",
       part: "2.5D <-> 2D & HELP",
-      title: "On-Demand 2D View, 4-Step Pips & Living Street",
-      plate: "assets/help/help-tutorial.png",
+      title: "On-Demand 2D View, 4-Step Pips & PBR Normals",
+      plate: "assets/help/help-tutorial.png?v=9",
       items: [
-        ["Smooth 2.5D <-> 2D switch (V)", "Press V or click the top-bar 2.5D / 2D button to interpolate the orthographic camera between 57° isometric diorama and 89.85° overhead schematic in 0.26s."],
+        ["Smooth 2.5D <-> 2D switch (V) & PBR normals", "Press V or click 2.5D / 2D to tween smoothly between 57° isometric diorama and overhead 2D schematic with procedural tangent-space PBR asphalt and brick normal maps."],
         ["4-step tutorial pips & anti-occlusion", "The Help overlay guides select → slide → undo → exit with 4 progress pips and a recessed compact diorama where 0.56u buses never hide neighboring cars."],
         ["Articulated pedestrians & expressive drivers", "Drivers turn their heads when steering and shake on blocked honks; hatted sidewalk pedestrians walk with articulated legs and wave both arms on clear."],
       ],
     },
     {
       page: "04 / 05",
-      part: "TWO-SHOT ARRIVAL",
-      title: "Sparkle Departure, Bakery Arrival & Sun Tzu Voice",
-      plate: "assets/help/help-celebration.png",
+      part: "398 SUN TZU QUOTES",
+      title: "Bakery Arrival & Auto-Fit 398-Quote Balloon",
+      plate: "assets/help/help-celebration.png?v=9",
       items: [
-        ["EXIT sparkle burst & left-to-right arrival", "Clearing (2, 4) triggers a golden-emerald EXIT arch sparkle burst as [0] departs, then cuts to [0] braking with a double headlight blink outside Juniper Street Bakery."],
-        ["4-state vowel-synced Sun Tzu & lively bakery", "Master Sun Tzu speaks verified Best, Medium, and Low Art of War quotes with 8 formant baritone syllables, blinking, head nods, and scroll gestures beside a waving baker and striped tabby cat."],
-        ["Mastered 432 Hz score & held-Enter guard", "Accompanied by a -19.6 LUFS seamless-loop 432 Hz score; Reduced Motion cuts straight to the parked shot and held Enter never skips the celebration."],
+        ["EXIT sparkle burst & left-to-right arrival", "Clearing (2, 4) triggers a golden-emerald EXIT arch sparkle burst as ★0 departs, then cuts to ★0 braking with a double headlight blink outside Juniper Street Bakery."],
+        ["398 non-repeating quotes & auto-fit balloon", "Master Sun Tzu draws from 398 curated Art of War quotes in a non-repeating full-deck random shuffle inside a dynamic font-scaling speech balloon with 8 formant voice syllables."],
+        ["432 Hz audio context & held-Enter guard", "Pairs the upbeat 432 Hz opening arcade theme on Startup with the 432 Hz gameplay score; held Enter never skips the celebration."],
       ],
     },
     {
       page: "05 / 05",
       part: "INK SETTINGS CARDS",
       title: "Nested Settings Cards, Amber Sliders & Window Modes",
-      plate: "assets/help/help-settings.png",
+      plate: "assets/help/help-settings.png?v=9",
       items: [
         ["Live Difficulty & Board View cards", "Switch between Easy, Medium, Hard, and Extreme or toggle 2.5D Isometric / 2D Top-down inside structured Ink section cards while preserving mid-board saves."],
         ["Bespoke curb-amber audio sliders", "Independent Music and Sound effects sliders with circular ringed knobs control the 432 Hz score and procedural SFX."],
@@ -1299,34 +1315,34 @@
       illustrated: {
         badge: "Visual Style 03 · Illustrated 2.5D",
         title: "Illustrated 2.5D: Lantern-Lit Bistro Corners",
-        desc: "Pairs sculpted beveled 3D clearcoat vehicles and oversized roof badges with a full hand-crafted golden-hour downtown street illustration.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png",
-        alt: "Illustrated 2.5D visual style showing sculpted 3D cars framed by lantern-lit downtown bistro cafes and autumn trees",
+        desc: "Pairs Okabe-Ito patterned clearcoat 3D vehicles, ★0 hero beacon, and tangent-space normal-mapped asphalt with a hand-crafted golden-hour downtown street illustration.",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=9",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=9",
+        alt: "Illustrated 2.5D visual style showing Okabe-Ito patterned sculpted 3D cars framed by lantern-lit downtown bistro cafes",
       },
       hybrid: {
         badge: "Visual Style 01 · Hybrid (Default)",
         title: "Hybrid: Clean Tabletop Plinth + Studio Backdrops",
-        desc: "The default shipping balance: studio-illustrated Startup and Juniper Street Bakery scenes paired with a focused architectural street plinth during active play.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png",
-        alt: "Hybrid visual style showing sculpted 3D vehicles, brick corner buildings, faceted trees, and color-coded selector pills",
+        desc: "The default shipping balance: studio-illustrated Startup and Juniper Street Bakery scenes paired with a normal-mapped architectural street plinth and hazard-striped EXIT gate.",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=9",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=9",
+        alt: "Hybrid visual style showing Okabe-Ito patterned sculpted 3D vehicles, normal-mapped brick corners, and color-coded selector pills",
       },
       sculpted: {
         badge: "Visual Style 02 · Sculpted 3D (PBR)",
-        title: "Sculpted 3D: Beveled ArrayMesh & Procedural PBR",
-        desc: "Pure procedural 3D presentation across every screen with extruded fastback and sloped-windshield profiles, automotive clearcoat + Fresnel rim shading, weathered asphalt, and brick masonry.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png",
-        alt: "Sculpted 3D PBR visual style showing procedural brick, weathered asphalt, and clearcoat 3D vehicles",
+        title: "Sculpted 3D: Beveled ArrayMesh & PBR Normal Maps",
+        desc: "Pure procedural 3D presentation with beveled ArrayMesh cars, 8 geometric surface patterns, tangent-space PBR normal maps for weathered asphalt and brick masonry, and Fresnel clearcoat.",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=9",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=9",
+        alt: "Sculpted 3D PBR visual style showing tangent-space normal-mapped brick and weathered asphalt with Okabe-Ito 3D vehicles",
       },
       topdown: {
         badge: "Camera Mode · 2D Top-Down (Press V)",
         title: "On-Demand 2D Overhead Schematic",
-        desc: "Press V or click the top-bar 2.5D / 2D button to smoothly interpolate the orthographic camera from 57° isometric to 89.85° straight overhead in 0.26 seconds.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png",
-        alt: "On-demand 2D top-down camera mode showing overhead schematic view with 0-9 and A-C roof badges",
+        desc: "Press V or click 2.5D / 2D to tween smoothly from 57° isometric to 89.85° straight overhead—making the 8 geometric roof patterns, ★0 badge, and < > axis chevrons crystal-clear.",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=9",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=9",
+        alt: "On-demand 2D top-down camera mode showing Okabe-Ito geometric patterns and 0-9 / A-C roof badges",
       },
     };
 

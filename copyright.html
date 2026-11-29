@@ -56,7 +56,7 @@
         "name": "MoonCurb Copyright, Provenance & Open-Source Licences",
         "description": "Review MoonCurb copyright and clean-room asset provenance, public-domain Sun Tzu quotes, Unslop attribution, and MIT notices for Godot Engine and .NET.",
         "inLanguage": "en",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-11-30",
         "isPartOf": {
           "@id": "https://bulentozkir.github.io/mooncurb-site/#website"
         },
@@ -70,12 +70,12 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" sizes="44x44" href="assets/logos/MoonCurb-Logo-44x44.png?v=8">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=8">
-  <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=8">
-  <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=8">
+  <link rel="icon" type="image/png" sizes="44x44" href="assets/logos/MoonCurb-Logo-44x44.png?v=9">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=9">
+  <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=9">
+  <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=9">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 </head>
 <body data-page="copyright">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -83,7 +83,7 @@
   <header class="top-toolbar" role="banner">
     <div class="toolbar-inner">
       <a href="./" class="brand-link" aria-label="MoonCurb Home">
-        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=8" alt="" class="brand-crest" width="32" height="32">
+        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=9" alt="" class="brand-crest" width="32" height="32">
         <span>MoonCurb</span>
       </a>
 
@@ -118,7 +118,7 @@
     </div>
   </header>
 
-  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=8" preload="none"></audio>
+  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=9" preload="none"></audio>
 
   <main id="main-content">
     <section class="doc-hero">
@@ -142,22 +142,30 @@
       <div class="container">
         <div class="doc-grid">
           <article class="temple-frame doc-card">
-            <h2>1. Copyright &amp; Clean-Room Provenance</h2>
-            <p><strong>© 2026 Bulent Ozkir / Habvil Studios. All rights reserved for MoonCurb · Parking Rush original code, clean-room puzzle pack tooling, sculpted beveled 3D meshes &amp; PBR shaders, studio illustrations (<code>Hybrid</code>, <code>Sculpted 3D</code>, and <code>Illustrated 2.5D</code>), Juniper Street Bakery celebration scenes, procedural 432 Hz sound effects, and dual 432 Hz original soundtracks (<code>mooncurb.mp3</code> &amp; <code>mooncurb-arcade-432hz.mp3</code>).</strong></p>
+            <h2>1. Original Work &amp; Clean-Room Puzzle Generation</h2>
+            <p><strong>© 2026 Bulent Ozkir. All rights reserved for MoonCurb · Parking Rush (<code>v0.0.1</code>) original source code (<code>MoonCurb.PuzzleCore</code>, <code>MoonCurb.Application</code>, <code>MoonCurb.Godot</code>, <code>MoonCurb.ContentCli</code>), procedural sound effects, opening arcade soundtrack (<code>mooncurb-arcade-432hz.mp3</code>), sculpted 3D diorama meshes, tangent-space PBR textures, and original visual assets.</strong></p>
             <p>
-              Every one of the 397 intersections in <code>mooncurb-puzzles.json</code> (396 campaign boards across Easy, Medium, Hard, and Extreme plus one isolated tutorial board) is verified unique by canonical SHA-256 <code>content_hash</code>, solved by MoonCurb's deterministic 64-bit packed breadth-first search solver, recorded in <code>mooncurb-solutions.json</code>, and replayed step-by-step through the shipping reducer. 3D vehicle rigs, street dioramas, and sound effects are constructed procedurally in C# code without third-party mesh packs or commercial sample libraries.
+              <strong>Clean-Room Puzzle Generation Statement:</strong> Puzzle generation algorithm inspired by <a href="https://github.com/fogleman/rush" target="_blank" rel="noopener noreferrer">fogleman/rush</a>, with <strong>no code or puzzle database reused from that project</strong>. All <code>397</code> puzzle layouts in <code>mooncurb-puzzles.json</code> and optimal solutions in <code>content/solutions/mooncurb-solutions.json</code> were independently generated from scratch by our clean-room C# generator (<code>MoonCurb.ContentCli</code>) and verified by our independent BFS solver (<code>MoonCurb.PuzzleCore</code>).
             </p>
             <p>
-              MoonCurb takes classic sliding-block grid puzzle mechanics into an original nocturnal city dispatch setting. No proprietary puzzle card decks, extracted artwork, sound samples, or third-party trademarks are included, and no affiliation with or endorsement by any third-party publisher is claimed.
+              <strong>Independent Trademark Disclaimer:</strong> MoonCurb · Parking Rush is an independent sliding-block puzzle game developed by Bulent Ozkir and is not affiliated with, endorsed by, sponsored by, or associated with any third-party board game publisher or trademark holder.
             </p>
           </article>
 
           <article class="temple-frame doc-card">
-            <h2>2. Literary &amp; Design Attribution</h2>
+            <h2>2. Music, Literary Quotes &amp; UI Craft Attribution</h2>
             <ul>
-              <li><strong>Sun Tzu, <em>The Art of War</em> (Public Domain):</strong> Post-solve celebration quotes in <code>sun-tzu-quotes.json</code> are curated from public-domain translations of Sun Tzu's <em>The Art of War</em>.</li>
-              <li><strong>Unslop Design Principles (CC BY 4.0):</strong> Interface tokens, neutral ink elevation ramps, typographic restraint, and website presentation follow <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener noreferrer">Unslop</a> by Damir Sokolovsky (<a href="https://x.com/heydamir" target="_blank" rel="noopener noreferrer">@heydamir</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+              <li><strong>Gameplay Soundtrack (<code>mooncurb.mp3</code>, tuned to <code>432 Hz</code>):</strong> <code>[NCS 8BIT] DEAF KEV - Invincible 8bit</code> — No copyright, free to use.</li>
+              <li><strong>Opening Arcade Soundtrack (<code>mooncurb-arcade-432hz.mp3</code>, <code>432 Hz</code>):</strong> Original composition © 2026 Bulent Ozkir.</li>
+              <li><strong>Sun Tzu Quotes (<code>sun-tzu-quotes.json</code>):</strong> <code>398</code> curated excerpts from <em>The Art of War</em> by Sun Tzu (public domain), presented in a non-repeating full-deck random shuffle.</li>
+              <li><strong>Unslop Design Tokens (CC BY 4.0):</strong> Visual craft and interface design tokens informed by <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener noreferrer">unslop</a> by Damir Sokolovsky (<a href="https://x.com/heydamir" target="_blank" rel="noopener noreferrer">@heydamir</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
             </ul>
+            <figure class="update-plate" style="margin-block-start:14px">
+              <a href="assets/screenshots/16-Copyrights-Modal.png?v=9">
+                <img src="assets/thumbnails/16-Copyrights-Modal.webp?v=9" alt="In-game Copyrights and Licenses modal in MoonCurb · Parking Rush" width="768" height="432" loading="lazy" decoding="async">
+              </a>
+              <figcaption class="gallery-caption"><strong>In-Game Copyrights &amp; Licenses Modal</strong><span>Accessible from Start Page &amp; Settings</span></figcaption>
+            </figure>
           </article>
         </div>
 
@@ -221,7 +229,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="./" class="brand-link">
-        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=8" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
+        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=9" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
         <span class="brand-wordmark">
           <span>MoonCurb</span>
           <span class="brand-sub" data-i18n="subtitle_game">MoonCurb — a 2.5D nocturnal street puzzle by Habvil Studios.</span>
@@ -239,7 +247,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</pre>
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=8" defer></script>
-  <script src="assets/js/app.js?v=8" defer></script>
+  <script src="assets/js/i18n-data.js?v=9" defer></script>
+  <script src="assets/js/app.js?v=9" defer></script>
 </body>
 </html>
