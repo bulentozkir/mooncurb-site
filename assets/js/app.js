@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=7", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=8", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -225,8 +225,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=7", meta: "01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=7", meta: "02 / MoonCurb Retro Arcade · 432 Hz (124 BPM Square-Wave Loop)" },
+      { src: "assets/media/mooncurb.mp3?v=8", meta: "01 / MoonCurb Nocturne · 432 Hz (-19.6 LUFS Seamless Loop)" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=8", meta: "02 / MoonCurb Retro Arcade · 432 Hz (124 BPM Square-Wave Loop)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -727,10 +727,10 @@
       } else {
         const bounds = getSlideBounds(liveVehicles, selectedVehId);
         const spanMoves = bounds.max - bounds.min;
-        quoteBox.innerHTML = `<strong>0–9 &amp; A–Z Easy Car Selector</strong><span>${
+        quoteBox.innerHTML = `<strong>0–9 &amp; A–Z Easy Car Selector &amp; Drag</strong><span>${
           spanMoves > 0
-            ? `Click a highlighted lane cell to slide [${selBadge}] (${selectedVehId}), press H for 1 free hint, or R to reset.`
-            : `[${selBadge}] (${selectedVehId}) is boxed in—select a blocking car via 0–9 / A–Z or press H for 1 free hint.`
+            ? `Drag [${selBadge}] (${selectedVehId}) along its lane, click an open stop, press H for 1 free hint, or R to reset.`
+            : `[${selBadge}] (${selectedVehId}) is boxed in—drag or select a blocking car via 0–9 / A–Z, or press H for 1 free hint.`
         }</span>`;
       }
     }
@@ -826,7 +826,56 @@
       btn.appendChild(badgeEl);
       btn.setAttribute("aria-label", `Car ${badge}: ${v.id} (${v.axis === "H" ? "horizontal" : "vertical"}, length ${v.len})`);
       btn.setAttribute("aria-pressed", String(v.id === selectedVehId));
+
+      let dragStart = null;
+      let suppressClick = false;
+      btn.addEventListener("pointerdown", (ev) => {
+        if (isBoardSolved || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+        cancelSolutionPlayback();
+        const rect = gridEl.getBoundingClientRect();
+        const stepPx = Math.max(32, (rect.width - 20) / 6);
+        const bounds = getSlideBounds(liveVehicles, v.id);
+        dragStart = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, stepPx, bounds, moved: false, deltaPx: 0 };
+        try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
+      });
+      btn.addEventListener("pointermove", (ev) => {
+        if (!dragStart || ev.pointerId !== dragStart.id) return;
+        const raw = v.axis === "H" ? ev.clientX - dragStart.x : ev.clientY - dragStart.y;
+        if (!dragStart.moved && Math.abs(raw) < 6) return;
+        dragStart.moved = true;
+        btn.classList.add("is-dragging");
+        const minPx = dragStart.bounds.min * dragStart.stepPx;
+        const maxPx = dragStart.bounds.max * dragStart.stepPx;
+        dragStart.deltaPx = Math.max(minPx, Math.min(maxPx, raw));
+        btn.style.transform = v.axis === "H"
+          ? `translate3d(${dragStart.deltaPx}px, 0, 0)`
+          : `translate3d(0, ${dragStart.deltaPx}px, 0)`;
+      });
+      const finishDrag = (ev, cancelled) => {
+        if (!dragStart || ev.pointerId !== dragStart.id) return;
+        const state = dragStart;
+        dragStart = null;
+        btn.classList.remove("is-dragging");
+        btn.style.transform = "";
+        if (!cancelled && state.moved) {
+          suppressClick = true;
+          const snapped = Math.round(state.deltaPx / state.stepPx);
+          if (snapped !== 0) {
+            applyPlayableMove(v.id, snapped);
+          } else if (selectedVehId !== v.id) {
+            selectedVehId = v.id;
+            renderPlayableBoard();
+          }
+        }
+      };
+      btn.addEventListener("pointerup", (ev) => finishDrag(ev, false));
+      btn.addEventListener("pointercancel", (ev) => finishDrag(ev, true));
       btn.addEventListener("click", () => {
+        if (suppressClick) {
+          suppressClick = false;
+          return;
+        }
+        cancelSolutionPlayback();
         selectedVehId = v.id;
         renderPlayableBoard();
       });

@@ -57,11 +57,18 @@
   ],
   "screenshots": [
     {
-      "src": "assets/screenshots/01-Gameplay-Easy-Bakery01.png",
+      "src": "assets/screenshots/14-Style-Illustrated-25D.png",
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Easy Round 1 (bakery-01) — 16-Bit Isometric Intersection"
+      "label": "Illustrated 2.5D Style — Sculpted 3D Fleet & Lantern-Lit Bistro Corners"
+    },
+    {
+      "src": "assets/screenshots/15-Solution-Bulb-Unlocked.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Golden Solution Bulb Unlocked & 1 Free Optimal Hint"
     },
     {
       "src": "assets/screenshots/06-Celebration-Juniper-Bakery.png",
@@ -69,13 +76,6 @@
       "type": "image/png",
       "form_factor": "wide",
       "label": "Delivery Complete — Juniper Street Bakery & Master Sun Tzu"
-    },
-    {
-      "src": "assets/screenshots/08-Startup-Four-Tracks.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "MoonCurb Startup — Easy, Medium, Hard & Extreme Tracks"
     }
   ]
 }
