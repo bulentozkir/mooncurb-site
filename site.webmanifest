@@ -1,0 +1,81 @@
+{
+  "name": "MoonCurb — Parking Rush · 16-Bit Isometric Puzzle for Windows",
+  "short_name": "MoonCurb",
+  "description": "Clear 396 solver-verified 6x6 city intersections across Easy, Medium, Hard, and Extreme tracks in MoonCurb, an offline 16-bit isometric puzzle game for Windows.",
+  "id": "/mooncurb-site/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/logos/MoonCurb-Logo-44x44.png",
+      "sizes": "44x44",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/MoonCurb-Logo-71x71.png",
+      "sizes": "71x71",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/MoonCurb-Logo-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/MoonCurb-Logo-150x150.png",
+      "sizes": "150x150",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/MoonCurb-Logo-300x300.png",
+      "sizes": "300x300",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logos/MoonCurb-Logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logos/MoonCurb-Logo-1024x1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/01-Gameplay-Easy-Bakery01.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Easy Round 1 (bakery-01) — 16-Bit Isometric Intersection"
+    },
+    {
+      "src": "assets/screenshots/06-Celebration-Juniper-Bakery.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Delivery Complete — Juniper Street Bakery & Master Sun Tzu"
+    },
+    {
+      "src": "assets/screenshots/08-Startup-Four-Tracks.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "MoonCurb Startup — Easy, Medium, Hard & Extreme Tracks"
+    }
+  ]
+}

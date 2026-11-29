@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+>
+  <url>
+    <loc>https://bulentozkir.github.io/mooncurb-site/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/hero-intersection-1440.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/update-extreme-gridlock.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/logos/MoonCurb-Logo-1920x1080.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/logos/MoonCurb-Poster-720x1080.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/logos/MoonCurb-BoxArt-1080x1080.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/01-Gameplay-Easy-Bakery01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/03-Gameplay-Medium-Crossings.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/05-Gameplay-Extreme-Gridlock.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/06-Celebration-Juniper-Bakery.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/08-Startup-Four-Tracks.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/09-Help-Practice-Tutorial.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/previews/all-396-intersections.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bulentozkir.github.io/mooncurb-site/trailer.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer-poster.webp</video:thumbnail_loc>
+      <video:title>MoonCurb Gameplay Trailer — Parking Rush</video:title>
+      <video:description>Watch the 60-second MoonCurb gameplay trailer, from 16-bit isometric street gridlocks to Juniper Street Bakery and Master Sun Tzu's night dispatch.</video:description>
+      <video:content_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-11-29</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://bulentozkir.github.io/mooncurb-site/support.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://bulentozkir.github.io/mooncurb-site/privacy.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://bulentozkir.github.io/mooncurb-site/copyright.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+</urlset>
