@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=10", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=11", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -240,8 +240,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=10", meta: "01 / Gameplay Score · DEAF KEV — Invincible 8bit (432 Hz, [NCS 8BIT])" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=10", meta: "02 / Opening Menu Theme · MoonCurb Retro Arcade (432 Hz, Original)" },
+      { src: "assets/media/mooncurb.mp3?v=11", meta: "01 / Gameplay Score · DEAF KEV — Invincible 8bit (432 Hz, [NCS 8BIT])" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=11", meta: "02 / Opening Menu Theme · MoonCurb Retro Arcade (432 Hz, Original)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -1119,7 +1119,7 @@
       page: "01 / 05",
       part: "INK GLASS STARTUP",
       title: "Balanced 4-Track Stage & Universal Tooltips",
-      plate: "assets/help/help-startup.png?v=10",
+      plate: "assets/help/help-startup.png?v=11",
       items: [
         ["Centered Ink-glass track cards & amber divider", "Four balanced 99-round track cards (Easy, Medium, Hard, Extreme) float over the twilight skyline with independent saved progress across 16:9, 16:10, and ultrawide displays."],
         ["Isometric miniature previews & Copyrights modal", "Each card previews your active or next 6×6 intersection (Play, Resume, Replay), while Help, Settings, Copyrights, and English / Türkçe sit cleanly in the top utility bar."],
@@ -1130,7 +1130,7 @@
       page: "02 / 05",
       part: "OKABE-ITO & ★0",
       title: "Okabe-Ito Patterns, Double Borders & Axis Chevrons",
-      plate: "assets/help/help-intersection.png?v=10",
+      plate: "assets/help/help-intersection.png?v=11",
       items: [
         ["★0 hero beacon & 8 surface patterns", "Key 0 always selects the ★0 crimson hero car; cars 1–9 and A–Z combine Okabe-Ito & Paul Tol colors with 8 geometric roof patterns, double borders, and < > axis chevrons."],
         ["Instant Arrow, Shift+Arrow & lane drag", "Drag along X/Z lanes or press Arrows (1 cell) and Shift + Arrows (full lane) against low-glare matte asphalt and a hazard-striped EXIT gate."],
@@ -1141,7 +1141,7 @@
       page: "03 / 05",
       part: "2.5D <-> 2D & HELP",
       title: "On-Demand 2D View, 4-Step Pips & PBR Normals",
-      plate: "assets/help/help-tutorial.png?v=10",
+      plate: "assets/help/help-tutorial.png?v=11",
       items: [
         ["Smooth 2.5D <-> 2D switch (V) & PBR normals", "Press V or click 2.5D / 2D to tween smoothly between 57° isometric diorama and overhead 2D schematic with procedural tangent-space PBR asphalt and brick normal maps."],
         ["4-step tutorial pips & anti-occlusion", "The Help overlay guides select → slide → undo → exit with 4 progress pips and a recessed compact diorama where 0.56u buses never hide neighboring cars."],
@@ -1152,7 +1152,7 @@
       page: "04 / 05",
       part: "398 SUN TZU QUOTES",
       title: "Bakery Arrival & Auto-Fit 398-Quote Balloon",
-      plate: "assets/help/help-celebration.png?v=10",
+      plate: "assets/help/help-celebration.png?v=11",
       items: [
         ["EXIT sparkle burst & left-to-right arrival", "Clearing (2, 4) triggers a golden-emerald EXIT arch sparkle burst as ★0 departs, then cuts to ★0 braking with a double headlight blink outside Juniper Street Bakery."],
         ["398 non-repeating quotes & auto-fit balloon", "Master Sun Tzu draws from 398 curated Art of War quotes in a non-repeating full-deck random shuffle inside a dynamic font-scaling speech balloon with 8 formant voice syllables."],
@@ -1163,7 +1163,7 @@
       page: "05 / 05",
       part: "INK SETTINGS CARDS",
       title: "Nested Settings Cards, Amber Sliders & Window Modes",
-      plate: "assets/help/help-settings.png?v=10",
+      plate: "assets/help/help-settings.png?v=11",
       items: [
         ["Live Difficulty & Board View cards", "Switch between Easy, Medium, Hard, and Extreme or toggle 2.5D Isometric / 2D Top-down inside structured Ink section cards while preserving mid-board saves."],
         ["Bespoke curb-amber audio sliders", "Independent Music and Sound effects sliders with circular ringed knobs control the 432 Hz score and procedural SFX."],
@@ -1334,34 +1334,34 @@
     const STYLE_MODES = {
       illustrated: {
         badge: "Visual Style 03 · Illustrated 2.5D",
-        title: "Illustrated 2.5D: Lantern-Lit Bistro Corners",
-        desc: "Pairs Okabe-Ito patterned clearcoat 3D vehicles, ★0 hero beacon, and tangent-space normal-mapped asphalt with a hand-crafted golden-hour downtown street illustration.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=10",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=10",
-        alt: "Illustrated 2.5D visual style showing Okabe-Ito patterned sculpted 3D cars framed by lantern-lit downtown bistro cafes",
+        title: "Illustrated 2.5D: Painted Pieces & Court Tiles",
+        desc: "Replaces the 3D car bodies with transparent painted fastback, sedan, van, and bus artwork enameled in the Okabe-Ito palette with 8 geometric markings, tiled over painted asphalt.",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=11",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=11",
+        alt: "Illustrated 2.5D visual style showing painted fastback, sedan, van, and bus pieces over painted asphalt tiles",
       },
       hybrid: {
         badge: "Visual Style 01 · Hybrid (Default)",
-        title: "Hybrid: Clean Tabletop Plinth + Studio Backdrops",
-        desc: "The default shipping balance: studio-illustrated Startup and Juniper Street Bakery scenes paired with a normal-mapped architectural street plinth and hazard-striped EXIT gate.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=10",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=10",
+        title: "Hybrid: Sculpted 3D Street + Illustrated Scenes",
+        desc: "The default shipping balance: pairs the sculpted 3D tabletop street board during play with illustrated Startup and Juniper Street Bakery roadster-arrival & portrait scenes.",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=11",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=11",
         alt: "Hybrid visual style showing Okabe-Ito patterned sculpted 3D vehicles, normal-mapped brick corners, and color-coded selector pills",
       },
       sculpted: {
         badge: "Visual Style 02 · Sculpted 3D (PBR)",
-        title: "Sculpted 3D: Beveled ArrayMesh & PBR Normal Maps",
-        desc: "Pure procedural 3D presentation with beveled ArrayMesh cars, 8 geometric surface patterns, tangent-space PBR normal maps for weathered asphalt and brick masonry, and Fresnel clearcoat.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=10",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=10",
+        title: "Sculpted 3D: Beveled ArrayMesh & Procedural Scenes",
+        desc: "Uses the sculpted beveled ArrayMesh board with tangent-space PBR normal maps for weathered asphalt and brick masonry plus procedural framing scenes across Startup and Bakery.",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=11",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=11",
         alt: "Sculpted 3D PBR visual style showing tangent-space normal-mapped brick and weathered asphalt with Okabe-Ito 3D vehicles",
       },
       topdown: {
         badge: "Camera Mode · 2D Top-Down (Press V)",
-        title: "On-Demand 2D Overhead Schematic",
-        desc: "Press V or click 2.5D / 2D to tween smoothly from 57° isometric to 89.85° straight overhead—making the 8 geometric roof patterns, ★0 badge, and < > axis chevrons crystal-clear.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=10",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=10",
+        title: "Independent 2D Overhead Camera",
+        desc: "Visual style and camera are independent: press V or click 2.5D / 2D to tween smoothly from 57° isometric to 89.85° overhead without moving a single piece.",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=11",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=11",
         alt: "On-demand 2D top-down camera mode showing Okabe-Ito geometric patterns and 0-9 / A-C roof badges",
       },
     };

@@ -55,6 +55,12 @@
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/previews/all-396-intersections.png</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/sun-tzu-portrait.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/baker-portrait.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/trailer.html</loc>

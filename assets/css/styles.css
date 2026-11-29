@@ -1174,6 +1174,33 @@ a.enemy-portrait-wrap {
 .bakery-lit .tile-next-guard .diorama-glyph {
   color: var(--accent);
 }
+.dialogue-portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-start: 20px;
+}
+.portrait-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--plate-radius);
+  background: var(--panel);
+}
+.portrait-avatar {
+  inline-size: 96px;
+  block-size: 96px;
+  border: 2px solid color-mix(in srgb, var(--accent) 62%, var(--line));
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--deep);
+  box-shadow: 0 6px 16px #0009;
+}
+.portrait-card h3 { font-size: 1.0625rem; margin-block: 2px 4px; }
+.portrait-card p { color: var(--secondary); font-size: .875rem; }
 
 .relics-grid, .engine-proofs-grid, .voices-grid, .cast-grid { margin-block-start: 24px; }
 .relic-card, .proof-card, .cast-card, .voice-card {
@@ -1464,7 +1491,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 
 @media (max-width: 760px) {
   .hero-grid, .field-note, .section-header, .playable-stage, .help-book-stage, .style-showcase,
-  .a11y-split, .audio-deck, .warning-note, .voices-grid, .doc-hero .recovery-grid, .atlas-explorer, .update-grid {
+  .a11y-split, .audio-deck, .warning-note, .voices-grid, .doc-hero .recovery-grid, .atlas-explorer, .update-grid, .dialogue-portraits {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-grid { min-block-size: 0; padding-block: 32px; }
@@ -1505,7 +1532,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .plate-kind { margin-inline-start: 0; }
   .stat-card { padding-inline: 8px; }
   .stat-label { font-size: .8125rem; }
-  .bestiary-banners, .enemies-grid, .logos-trio, .relics-grid, .cast-grid, .engine-proofs-grid, .a11y-pills {
+  .bestiary-banners, .enemies-grid, .logos-trio, .relics-grid, .cast-grid, .engine-proofs-grid, .a11y-pills, .portrait-card {
     grid-template-columns: minmax(0, 1fr);
   }
   .round-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
