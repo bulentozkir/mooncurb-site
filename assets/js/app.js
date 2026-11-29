@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=1", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=2", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -435,11 +435,35 @@
   // Interactive 6x6 Playable Street Intersection + Live BFS Solver
   // =========================================================================
   const PLAYABLE_BOARDS = I18N.playable || [];
+  const SELECTOR_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let activeBoardIdx = 1; // Default bakery-01 (Easy Round 1, Par 3)
   let liveVehicles = [];
   let moveHistory = [];
+  let redoHistory = [];
+  let selectorMap = new Map(); // keyChar -> vehId
+  let badgeByVehId = new Map(); // vehId -> keyChar
   let selectedVehId = "courier";
   let isBoardSolved = false;
+
+  function computeSelectorMaps(def) {
+    selectorMap = new Map();
+    badgeByVehId = new Map();
+    const initial = def.vehicles.map(([id, axis, len, row, col]) => ({ id, axis, len, row, col }));
+    initial.sort((a, b) => {
+      const aT = a.id === def.target ? 1 : 0;
+      const bT = b.id === def.target ? 1 : 0;
+      if (aT !== bT) return bT - aT;
+      if (a.row !== b.row) return a.row - b.row;
+      if (a.col !== b.col) return a.col - b.col;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    initial.forEach((v, i) => {
+      if (i >= SELECTOR_ALPHABET.length) return;
+      const ch = SELECTOR_ALPHABET[i];
+      selectorMap.set(ch, v.id);
+      badgeByVehId.set(v.id, ch);
+    });
+  }
 
   function vehiclePalette(id, len, isTarget) {
     if (isTarget) return ["#dc2c42", "#ffffff"];
@@ -539,14 +563,16 @@
     if (!PLAYABLE_BOARDS.length) return;
     activeBoardIdx = (index + PLAYABLE_BOARDS.length) % PLAYABLE_BOARDS.length;
     const def = PLAYABLE_BOARDS[activeBoardIdx];
+    computeSelectorMaps(def);
     liveVehicles = def.vehicles.map(([id, axis, len, row, col]) => ({ id, axis, len, row, col }));
     moveHistory = [];
+    redoHistory = [];
     selectedVehId = def.target;
     isBoardSolved = false;
     renderPlayableBoard();
   }
 
-  function applyPlayableMove(vehId, delta) {
+  function applyPlayableMove(vehId, delta, preserveRedo) {
     if (isBoardSolved || !delta) return;
     const v = liveVehicles.find((x) => x.id === vehId);
     if (!v) return;
@@ -554,6 +580,7 @@
     if (delta < bounds.min || delta > bounds.max) return;
 
     moveHistory.push({ id: vehId, delta });
+    if (!preserveRedo) redoHistory = [];
     if (v.axis === "H") v.col += delta;
     else v.row += delta;
 
@@ -588,7 +615,10 @@
     const statusEl = document.getElementById("playable-status-val");
     const quoteBox = document.getElementById("playable-quote-box");
     const undoBtn = document.getElementById("btn-playable-undo");
+    const redoBtn = document.getElementById("btn-playable-redo");
     const stepBtn = document.getElementById("btn-step-witness");
+    const stripEl = document.getElementById("selector-strip");
+    const selBadge = badgeByVehId.get(selectedVehId) || "0";
 
     if (badgeId) badgeId.textContent = `${def.id}${def.twin ? ` · Twin of ${def.twin}` : ""}`;
     if (badgeTier) badgeTier.textContent = def.difficulty;
@@ -608,9 +638,10 @@
     if (statusEl) {
       statusEl.textContent = isBoardSolved
         ? `Cleared in ${moveHistory.length} (Par ${def.par})`
-        : `Selected: ${selectedVehId}`;
+        : `Car [${selBadge}] (${selectedVehId})`;
     }
     if (undoBtn) undoBtn.disabled = moveHistory.length === 0 || isBoardSolved;
+    if (redoBtn) redoBtn.disabled = redoHistory.length === 0 || isBoardSolved;
     if (stepBtn) stepBtn.disabled = isBoardSolved;
 
     if (quoteBox) {
@@ -619,12 +650,35 @@
       } else {
         const bounds = getSlideBounds(liveVehicles, selectedVehId);
         const spanMoves = bounds.max - bounds.min;
-        quoteBox.innerHTML = `<strong>Single-axis X / Z clamping</strong><span>${
+        quoteBox.innerHTML = `<strong>0–9 &amp; A–Z Easy Car Selector</strong><span>${
           spanMoves > 0
-            ? `Click a highlighted lane cell to slide "${selectedVehId}", or select another vehicle.`
-            : `"${selectedVehId}" is boxed in right now—select a blocking car or bus to clear its lane.`
+            ? `Click a highlighted lane cell to slide [${selBadge}] (${selectedVehId}), or press 0–9 / A–Z to switch cars.`
+            : `[${selBadge}] (${selectedVehId}) is boxed in—select a blocking car via 0–9 / A–Z or the Select car strip.`
         }</span>`;
       }
+    }
+
+    if (stripEl) {
+      stripEl.replaceChildren();
+      const lbl = document.createElement("span");
+      lbl.className = "selector-strip-label";
+      lbl.textContent = t("select_car_label");
+      stripEl.appendChild(lbl);
+      selectorMap.forEach((vid, ch) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "selector-pill";
+        if (ch === "0") pill.classList.add("is-hero");
+        pill.textContent = ch;
+        pill.disabled = isBoardSolved;
+        pill.setAttribute("aria-pressed", String(vid === selectedVehId));
+        pill.setAttribute("aria-label", `Select car ${ch} (${vid})`);
+        pill.addEventListener("click", () => {
+          selectedVehId = vid;
+          renderPlayableBoard();
+        });
+        stripEl.appendChild(pill);
+      });
     }
 
     gridEl.replaceChildren();
@@ -676,8 +730,9 @@
       btn.style.setProperty("--veh-fg", fg);
       btn.style.gridRow = v.axis === "V" ? `${v.row + 1} / span ${v.len}` : String(v.row + 1);
       btn.style.gridColumn = v.axis === "H" ? `${v.col + 1} / span ${v.len}` : String(v.col + 1);
-      btn.textContent = isTarget ? "HERO →" : v.axis === "H" ? `↔ ${v.len}` : `↕ ${v.len}`;
-      btn.setAttribute("aria-label", `${v.id} (${v.axis === "H" ? "horizontal" : "vertical"}, length ${v.len})`);
+      const badge = badgeByVehId.get(v.id) || "?";
+      btn.textContent = isTarget ? `[${badge}] →` : v.axis === "H" ? `[${badge}] ↔` : `[${badge}] ↕`;
+      btn.setAttribute("aria-label", `Car ${badge}: ${v.id} (${v.axis === "H" ? "horizontal" : "vertical"}, length ${v.len})`);
       btn.setAttribute("aria-pressed", String(v.id === selectedVehId));
       btn.addEventListener("click", () => {
         selectedVehId = v.id;
@@ -704,6 +759,7 @@
     document.getElementById("btn-playable-undo")?.addEventListener("click", () => {
       if (!moveHistory.length || isBoardSolved) return;
       const last = moveHistory.pop();
+      redoHistory.push(last);
       const v = liveVehicles.find((x) => x.id === last.id);
       if (v) {
         if (v.axis === "H") v.col -= last.delta;
@@ -711,6 +767,22 @@
       }
       selectedVehId = last.id;
       renderPlayableBoard();
+    });
+
+    document.getElementById("btn-playable-redo")?.addEventListener("click", () => {
+      if (!redoHistory.length || isBoardSolved) return;
+      const next = redoHistory.pop();
+      applyPlayableMove(next.id, next.delta, true);
+    });
+
+    document.getElementById("playable")?.addEventListener("keydown", (ev) => {
+      if (isBoardSolved || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const ch = ev.key.length === 1 ? ev.key.toUpperCase() : "";
+      if (ch && selectorMap.has(ch)) {
+        ev.preventDefault();
+        selectedVehId = selectorMap.get(ch);
+        renderPlayableBoard();
+      }
     });
 
     document.getElementById("btn-playable-reset")?.addEventListener("click", () => {
@@ -804,24 +876,24 @@
     },
     {
       page: "02 / 05",
-      part: "THE INTERSECTION",
-      title: "Sliding Along X & Z Lanes",
+      part: "0–9 & A–Z SELECTOR",
+      title: "Easy Car Selector & Tactile Dragging",
       plate: "assets/help/help-intersection.png",
       items: [
-        ["Single-axis clamping", "Horizontal vehicles move along X (columns) and vertical vehicles move along Z (rows), clamped cleanly at curbs and neighboring bumpers."],
-        ["Multi-cell slides count as 1 move", "Sliding a car or 3-cell bus across two, three, or four open tiles in one motion counts as a single move—matching optimal BFS par."],
-        ["Personal Best & Unassisted Best", "Undo (Z) and Hint (H) are unlimited on every round, while Unassisted Best rewards pure clears without hints or undos."],
+        ["0–9 & A–Z roof badges", "Key 0 always selects the crimson hero sports car [0]; keys 1–9 and A–Z follow top-to-bottom, left-to-right reading order and match the bottom Select car strip."],
+        ["Spring drag, detent ticks & horn", "Dragging along X or Z emits 432 Hz cell-boundary detent ticks and snaps magnetically; bumping a blocker triggers rubber-band resistance, a dual-tone horn, and names the blocker badge."],
+        ["Undo (Z / Ctrl+Z) & Redo (Ctrl+Y)", "Multi-cell slides count as 1 move. Step backward and forward freely with Undo and Redo while tracking Personal Best and Unassisted Best."],
       ],
     },
     {
       page: "03 / 05",
-      part: "PRACTICE COURT",
-      title: "4-Step Isolated Tutorial",
+      part: "2.5D <-> 2D CAMERA",
+      title: "On-Demand 2D Top-Down & Anti-Occlusion",
       plate: "assets/help/help-tutorial.png",
       items: [
-        ["Separate from campaign saves", "Open Help from any screen to practice selecting, sliding, undoing, and clearing tutorial-01 without touching campaign records."],
-        ["Pointer and keyboard parity", "Drag along a lane or click any open stop with the mouse, or press Tab, preview with Arrows, and confirm with Enter."],
-        ["View toggle (V)", "Press V at any time to switch between the 16-bit 2.5D high-angle isometric view and a crisp 2D top-down schematic."],
+        ["Smooth 2.5D <-> 2D switch (V)", "Press V or click the top-bar 2.5D / 2D button to interpolate the orthographic camera between 57° isometric diorama and 89.85° overhead schematic in 0.26s."],
+        ["Mathematical anti-occlusion", "Three-cell buses are capped at 0.56u height so 64% of rear asphalt tiles and 100% of 0.42u cars behind them stay visible in 2.5D."],
+        ["Isolated 4-step practice court", "Open Help at any time to practice selecting, sliding, undoing, and clearing tutorial-01 without altering campaign saves."],
       ],
     },
     {

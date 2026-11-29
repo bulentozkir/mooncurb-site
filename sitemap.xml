@@ -29,6 +29,9 @@
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/03-Gameplay-Medium-Crossings.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/04-Gameplay-TopDown-2D.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/05-Gameplay-Extreme-Gridlock.webp</image:loc>
     </image:image>
     <image:image>
@@ -50,7 +53,7 @@
     <video:video>
       <video:thumbnail_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer-poster.webp</video:thumbnail_loc>
       <video:title>MoonCurb Gameplay Trailer — Parking Rush</video:title>
-      <video:description>Watch the 60-second MoonCurb gameplay trailer, from 16-bit isometric street gridlocks to Juniper Street Bakery and Master Sun Tzu's night dispatch.</video:description>
+      <video:description>Watch the 60-second MoonCurb · Parking Rush trailer showcasing 2.5D / 2D camera switching, 0–9 &amp; A–Z car select, and Juniper Street Bakery.</video:description>
       <video:content_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer.mp4</video:content_loc>
       <video:duration>60</video:duration>
       <video:publication_date>2026-11-29</video:publication_date>

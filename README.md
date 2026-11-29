@@ -1,12 +1,12 @@
 # MoonCurb · Parking Rush — Official GitHub Pages Website
 
-Official static GitHub Pages showcase for **MoonCurb · Parking Rush** — an offline 16-bit isometric sliding-block street puzzle for Windows (`396` solver-verified `6×6` intersections across `Easy`, `Medium`, `Hard`, and `Extreme` tracks, `Jam Twins`, Juniper Street Bakery celebrations, spoken Sun Tzu quotes, and an original `432 Hz` score).
+Official static GitHub Pages showcase for **MoonCurb · Parking Rush** — an offline 2.5D tactile street diorama sliding-block puzzle for Windows (`x64` & `ARM64`, `396` solver-verified `6×6` intersections across `Easy`, `Medium`, `Hard`, and `Extreme`, `0–9` & `A–Z` Easy Car Selector, smooth on-demand `2.5D / 2D` camera switching, Juniper Street Bakery celebrations, spoken Sun Tzu quotes, and an original `432 Hz` score).
 
 ## Structure
 
-- `index.html` — Main showcase with an in-game 16-bit isometric hero still, dated game development notes, on-demand 1080p gameplay trailer and shortest-witness walkthroughs, original 432 Hz soundtrack player, interactive 396-round campaign atlas, playable 6×6 browser intersection with live BFS solver, downtown fleet showcase, Juniper Street Bakery unlit-to-lit diorama, interactive *How to Play* manual, accessibility guide, and gallery.
+- `index.html` — Main showcase with an in-game 2.5D tactile street diorama hero still, dated v0.0.1 development notes, on-demand 1080p gameplay trailer and shortest-witness walkthroughs, original 432 Hz soundtrack player, interactive 396-round campaign atlas, playable 6×6 browser intersection with `0–9` / `A–Z` car selector, Undo/Redo, and live BFS solver, 2.5D vs 2D camera comparison, Juniper Street Bakery unlit-to-lit diorama, interactive *How to Play* manual, accessibility guide, and gallery.
 - `trailer.html` — Dedicated English gameplay trailer watch page with native playback and `VideoObject` structured data.
-- `support.html` — Player Support, Windows system requirements, local save file locations (`%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush`), keyboard/mouse controls, `Esc` / `F11` window shortcuts, and FAQ.
+- `support.html` — Player Support, Windows `x64` & `ARM64` system requirements, local save file locations (`%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush`), `0–9` & `A–Z` car selector, `V` (`2.5D / 2D`), `Esc` / `F11` window shortcuts, and FAQ.
 - `privacy.html` — Privacy Policy (100% offline play, zero telemetry, zero accounts, local-only saves).
 - `copyright.html` — Copyright, clean-room provenance, public-domain Sun Tzu attribution, Unslop CC BY 4.0 credit, and MIT licences for Godot Engine and .NET.
 - `robots.txt` and `sitemap.xml` — Crawl guidance and canonical public URLs with image and video entries.

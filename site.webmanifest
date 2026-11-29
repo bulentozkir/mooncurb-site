@@ -1,7 +1,7 @@
 {
-  "name": "MoonCurb — Parking Rush · 16-Bit Isometric Puzzle for Windows",
+  "name": "MoonCurb — Parking Rush · 2.5D Street Diorama Puzzle for Windows",
   "short_name": "MoonCurb",
-  "description": "Clear 396 solver-verified 6x6 city intersections across Easy, Medium, Hard, and Extreme tracks in MoonCurb, an offline 16-bit isometric puzzle game for Windows.",
+  "description": "Clear 396 solver-verified 6x6 street intersections across Easy, Medium, Hard, and Extreme tracks in MoonCurb, an offline 2.5D tactile street puzzle for Windows (x64 & ARM64).",
   "id": "/mooncurb-site/",
   "start_url": "./",
   "scope": "./",

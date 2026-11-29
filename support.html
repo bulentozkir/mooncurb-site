@@ -76,7 +76,7 @@
             "name": "What are the Windows system requirements for MoonCurb · Parking Rush?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MoonCurb runs natively on 64-bit Windows 11 and Windows 10 (version 1903 / build 18362 or newer) with Direct3D 12 or OpenGL compatibility rendering. No internet connection is required."
+              "text": "MoonCurb runs natively on Windows 11 and Windows 10 (version 1903 / build 18362 or newer) with native x64 and ARM64 packages (MSIX bundle and per-user MSI installers). No internet connection is required."
             }
           },
           {
@@ -89,10 +89,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does MoonCurb require an internet connection, account, or move limit?",
+            "name": "How does the 0–9 and A–Z Easy Car Selector work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. MoonCurb runs 100% offline with zero accounts, zero telemetry, zero ads, no timers, and no move caps. All four 99-round difficulty tracks are unlocked from the start."
+              "text": "Pressing 0 always selects the crimson hero sports car [0] on every round. Keys 1–9 and A–Z select blocking cars and buses in deterministic top-to-bottom, left-to-right reading order, matching both the 3D roof badges and the bottom Select car strip."
             }
           },
           {
@@ -100,15 +100,15 @@
             "name": "How do Full screen, Windows Maximized, and 2.5D / 2D view modes work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MoonCurb launches in Full screen by default. Pressing Esc when no overlay or move preview is open switches cleanly to a Windows Maximized window, and pressing F11 returns to Full screen. Pressing V switches between the 16-bit 2.5D isometric street view and a 2D top-down schematic."
+              "text": "MoonCurb launches in Full screen by default. Pressing Esc when no overlay or move preview is open switches cleanly to a Windows Maximized window, and pressing F11 returns to Full screen. Pressing V (or clicking the top-bar 2.5D / 2D button) smoothly switches between the 57° 2.5D diorama and a 2D top-down view."
             }
           },
           {
             "@type": "Question",
-            "name": "Does using Undo or Hint block clearing a round or advancing in a track?",
+            "name": "Does using Undo, Redo, or Hint block clearing a round or advancing in a track?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Never. Unlimited Undo (Z) and optimal BFS Hint (H) are available on every round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo or Hint) separately."
+              "text": "Never. Unlimited Undo (Z or Ctrl+Z), Redo (Ctrl+Y), and optimal BFS Hint (H) are available on every round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo or Hint) separately."
             }
           }
         ]
@@ -121,7 +121,7 @@
   <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 </head>
 <body data-page="support">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -197,9 +197,9 @@
           <article class="temple-frame doc-card" id="installation">
             <h2>Windows requirements and installation</h2>
             <ul>
-              <li><strong>Operating System:</strong> Windows 11 or Windows 10 (64-bit, version 1903 / build 18362 or newer).</li>
-              <li><strong>Architecture:</strong> Native <code>x64</code> Windows desktop &amp; MSIX Store package (<code>BulentOzkir.MoonCurb-ParkingRush</code>).</li>
-              <li><strong>Graphics:</strong> Direct3D 12 or OpenGL Compatibility renderer (integer-scaled <code>640×360</code> pixel SubViewport + high-DPI UI).</li>
+              <li><strong>Operating System:</strong> Windows 11 or Windows 10 (version 1903 / build 18362 or newer).</li>
+              <li><strong>Architectures:</strong> Native <code>x64</code> and <code>ARM64</code> packages (Microsoft Store <code>.msixbundle</code> for <code>BulentOzkir.MoonCurb-ParkingRush</code> and per-user WiX 5 <code>.msi</code> installers under <code>%LOCALAPPDATA%\Programs\MoonCurb</code>).</li>
+              <li><strong>Graphics:</strong> Direct3D 12 or OpenGL Compatibility renderer (orthographic <code>4× MSAA</code> 3D diorama SubViewport + high-DPI UI).</li>
               <li><strong>Network:</strong> None required — MoonCurb runs 100% offline.</li>
             </ul>
             <p><a href="./#get-mooncurb">Find MoonCurb on the Microsoft Store</a> or <a href="trailer.html">watch the 60-second gameplay trailer</a>.</p>
@@ -221,13 +221,14 @@
           </article>
 
           <article class="temple-frame doc-card" id="accessibility-help">
-            <h2>Accessibility, window modes, and keyboard shortcuts</h2>
+            <h2>0–9 &amp; A–Z car selector, camera modes, and shortcuts</h2>
             <ul>
+              <li><kbd>0</kbd> — Immediately selects the crimson hero sports car (<code>[0]</code>) on every round across all four tracks and the tutorial.</li>
+              <li><kbd>1–9</kbd> &amp; <kbd>A–Z</kbd> — Direct Easy Car Selector matching each vehicle's 3D roof badge and the bottom <strong>Select car</strong> pill bar (assigned deterministically top-to-bottom, left-to-right).</li>
+              <li><kbd>V</kbd> (or the top-bar <strong>2.5D / 2D</strong> button) — Smoothly switches the board between the <code>57°</code> <strong>2.5D tactile street diorama</strong> and an overhead <strong>2D top-down</strong> schematic.</li>
               <li><kbd>Esc</kbd> — Closes an open overlay (<em>Help</em>, <em>Settings</em>, or <em>Restart</em> confirmation) or cancels an uncommitted move preview; otherwise switches from Full screen to a <strong>Windows Maximized</strong> window.</li>
               <li><kbd>F11</kbd> — Returns to <strong>Full screen</strong> mode from any screen (also available under <strong>Settings → Display &amp; accessibility</strong>).</li>
-              <li><kbd>V</kbd> — Switches the live intersection between the 16-bit <strong>2.5D high-angle isometric</strong> view and a <strong>2D top-down</strong> schematic.</li>
-              <li><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> — Cycles through vehicles on the board; <kbd>Arrow</kbd> keys preview legal stops along the vehicle's lane and <kbd>Enter</kbd> commits the slide.</li>
-              <li><kbd>Z</kbd>, <kbd>R</kbd>, <kbd>H</kbd> — Default bindings for <strong>Undo</strong>, <strong>Restart round</strong>, and <strong>Show hint</strong> (rebindable under <strong>Settings → Keyboard shortcuts</strong>).</li>
+              <li><kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>R</kbd>, <kbd>H</kbd> — <strong>Undo</strong>, <strong>Redo</strong>, <strong>Restart round</strong>, and <strong>Show hint</strong> (rebindable under <strong>Settings → Keyboard shortcuts</strong>).</li>
               <li><strong>Display &amp; accessibility:</strong> Toggle <strong>High contrast</strong>, <strong>Reduced motion</strong>, <strong>Larger text (1.25×)</strong>, and <strong>Lane &amp; grid guides</strong>, or switch instantly between <strong>English</strong> and <strong>Türkçe</strong>.</li>
             </ul>
           </article>
@@ -270,23 +271,23 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>What are the Windows system requirements for MoonCurb · Parking Rush?</summary>
-              <p>MoonCurb runs natively on 64-bit Windows 11 and Windows 10 (version 1903 / build 18362 or newer) with Direct3D 12 or OpenGL compatibility rendering. No internet connection is required.</p>
+              <p>MoonCurb runs natively on Windows 11 and Windows 10 (version 1903 / build 18362 or newer) with native <code>x64</code> and <code>ARM64</code> packages (MSIX bundle and per-user MSI installers). No internet connection is required.</p>
             </details>
             <details class="faq-item">
               <summary>Where are MoonCurb save files and settings stored on Windows?</summary>
               <p>MoonCurb stores your progress, best records, key bindings, and accessibility settings locally inside <code>%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush</code> as <code>save.json</code>, paired with an automatic crash-safe backup <code>save.json.bak</code> and an HMAC-SHA256 checksum.</p>
             </details>
             <details class="faq-item">
-              <summary>Does MoonCurb require an internet connection, account, or move limit?</summary>
-              <p>No. MoonCurb runs 100% offline with zero accounts, zero telemetry, zero ads, no timers, and no move caps. All four 99-round difficulty tracks are unlocked from the start.</p>
+              <summary>How does the 0–9 and A–Z Easy Car Selector work?</summary>
+              <p>Pressing <kbd>0</kbd> always selects the crimson hero sports car <code>[0]</code> on every round. Keys <kbd>1–9</kbd> and <kbd>A–Z</kbd> select blocking cars and buses in deterministic top-to-bottom, left-to-right reading order, matching both the 3D roof badges and the bottom <strong>Select car</strong> strip.</p>
             </details>
             <details class="faq-item">
               <summary>How do Full screen, Windows Maximized, and 2.5D / 2D view modes work?</summary>
-              <p>MoonCurb launches in Full screen by default. Pressing <kbd>Esc</kbd> when no overlay or move preview is open switches cleanly to a Windows Maximized window, and pressing <kbd>F11</kbd> returns to Full screen. Pressing <kbd>V</kbd> switches between the 16-bit 2.5D isometric street view and a 2D top-down schematic.</p>
+              <p>MoonCurb launches in Full screen by default. Pressing <kbd>Esc</kbd> when no overlay or move preview is open switches cleanly to a Windows Maximized window, and pressing <kbd>F11</kbd> returns to Full screen. Pressing <kbd>V</kbd> (or clicking the top-bar <strong>2.5D / 2D</strong> button) smoothly switches between the <code>57°</code> 2.5D diorama and a 2D top-down view.</p>
             </details>
             <details class="faq-item">
-              <summary>Does using Undo or Hint block clearing a round or advancing in a track?</summary>
-              <p>Never. Unlimited Undo (<kbd>Z</kbd>) and optimal BFS Hint (<kbd>H</kbd>) are available on every round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo or Hint) separately.</p>
+              <summary>Does using Undo, Redo, or Hint block clearing a round or advancing in a track?</summary>
+              <p>Never. Unlimited Undo (<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Z</kbd>), Redo (<kbd>Ctrl</kbd>+<kbd>Y</kbd>), and optimal BFS Hint (<kbd>H</kbd>) are available on every round. MoonCurb records both Personal Best (any valid clear) and Unassisted Best (cleared without Undo or Hint) separately.</p>
             </details>
           </div>
         </article>
@@ -300,7 +301,7 @@
         <img src="assets/logos/MoonCurb-Logo-44x44.png" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
         <span class="brand-wordmark">
           <span>MoonCurb</span>
-          <span class="brand-sub" data-i18n="subtitle_game">MoonCurb — a 16-bit nocturnal street puzzle by Habvil Studios.</span>
+          <span class="brand-sub" data-i18n="subtitle_game">MoonCurb — a 2.5D nocturnal street puzzle by Habvil Studios.</span>
         </span>
       </a>
       <div class="footer-links">
@@ -311,12 +312,12 @@
       </div>
       <div class="footer-note">
         <span>© 2026 Bulent Ozkir · Habvil Studios · MoonCurb</span>
-        <span>Windows 11 &amp; Windows 10 (x64) · 100% Offline</span>
+        <span>Windows 11 &amp; Windows 10 (x64 &amp; ARM64) · 100% Offline</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=1" defer></script>
-  <script src="assets/js/app.js?v=1" defer></script>
+  <script src="assets/js/i18n-data.js?v=2" defer></script>
+  <script src="assets/js/app.js?v=2" defer></script>
 </body>
 </html>
