@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=2", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=3", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -681,6 +681,7 @@
       });
     }
 
+    const hadFocusInPlayable = document.getElementById("playable")?.contains(document.activeElement);
     gridEl.replaceChildren();
     const selVeh = liveVehicles.find((v) => v.id === selectedVehId);
     const selBounds = !isBoardSolved && selVeh ? getSlideBounds(liveVehicles, selectedVehId) : { min: 0, max: 0 };
@@ -740,6 +741,10 @@
       });
       gridEl.appendChild(btn);
     });
+
+    if (hadFocusInPlayable && !isBoardSolved) {
+      gridEl.querySelector(".street-vehicle.is-selected")?.focus({ preventScroll: true });
+    }
   }
 
   function initPlayableSandbox() {
@@ -782,6 +787,21 @@
         ev.preventDefault();
         selectedVehId = selectorMap.get(ch);
         renderPlayableBoard();
+        return;
+      }
+      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(ev.key)) {
+        const cur = liveVehicles.find((v) => v.id === selectedVehId);
+        if (!cur) return;
+        if (cur.axis === "H" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
+          ev.preventDefault();
+          applyPlayableMove(cur.id, ev.key === "ArrowLeft" ? -1 : 1);
+          return;
+        }
+        if (cur.axis === "V" && (ev.key === "ArrowUp" || ev.key === "ArrowDown")) {
+          ev.preventDefault();
+          applyPlayableMove(cur.id, ev.key === "ArrowUp" ? -1 : 1);
+          return;
+        }
       }
     });
 
@@ -869,42 +889,42 @@
       title: "Choosing a 99-Round Track",
       plate: "assets/help/help-startup.png",
       items: [
-        ["Four open tracks from launch", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all unlocked immediately with independent saved progress."],
+        ["Quiet nocturnal header & four open tracks", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all unlocked immediately with independent saved progress."],
         ["Isometric miniature previews", "Each track card previews your active or next 6×6 intersection and switches automatically between Play, Resume, and Replay."],
-        ["Instant language toggle", "Switch between English and Türkçe from the top bar at any time without losing board state or UI focus."],
+        ["Instant language toggle", "Switch between English and Türkçe from the right-aligned utility bar without losing board state or UI focus."],
       ],
     },
     {
       page: "02 / 05",
-      part: "0–9 & A–Z SELECTOR",
-      title: "Easy Car Selector & Tactile Dragging",
+      part: "0–9 & IMMEDIATE SLIDE",
+      title: "Easy Car Selector & Instant Arrow Sliding",
       plate: "assets/help/help-intersection.png",
       items: [
         ["0–9 & A–Z roof badges", "Key 0 always selects the crimson hero sports car [0]; keys 1–9 and A–Z follow top-to-bottom, left-to-right reading order and match the bottom Select car strip."],
-        ["Spring drag, detent ticks & horn", "Dragging along X or Z emits 432 Hz cell-boundary detent ticks and snaps magnetically; bumping a blocker triggers rubber-band resistance, a dual-tone horn, and names the blocker badge."],
+        ["Instant Arrow sliding & spring drag", "Pressing an Arrow key along a selected car's lane slides it immediately without waiting for Enter; mouse dragging emits 432 Hz cell-boundary detent ticks and dual-tone blocker horns."],
         ["Undo (Z / Ctrl+Z) & Redo (Ctrl+Y)", "Multi-cell slides count as 1 move. Step backward and forward freely with Undo and Redo while tracking Personal Best and Unassisted Best."],
       ],
     },
     {
       page: "03 / 05",
       part: "2.5D <-> 2D CAMERA",
-      title: "On-Demand 2D Top-Down & Anti-Occlusion",
+      title: "On-Demand 2D Top-Down & Living Diorama",
       plate: "assets/help/help-tutorial.png",
       items: [
         ["Smooth 2.5D <-> 2D switch (V)", "Press V or click the top-bar 2.5D / 2D button to interpolate the orthographic camera between 57° isometric diorama and 89.85° overhead schematic in 0.26s."],
-        ["Mathematical anti-occlusion", "Three-cell buses are capped at 0.56u height so 64% of rear asphalt tiles and 100% of 0.42u cars behind them stay visible in 2.5D."],
-        ["Isolated 4-step practice court", "Open Help at any time to practice selecting, sliding, undoing, and clearing tutorial-01 without altering campaign saves."],
+        ["Anti-occlusion height budget", "Three-cell buses stay capped at 0.56u (D_occ = 0.36u) inside their occupied cells so empty-cell centers, grid seams, and capped drivers never hide."],
+        ["Drivers, shadows & waving pedestrians", "Role-capped drivers lean on bonk, soft contact shadows seat every chassis, and hatted sidewalk pedestrians turn and wave when the lane clears."],
       ],
     },
     {
       page: "04 / 05",
-      part: "NIGHT DISPATCH",
-      title: "Juniper Street Bakery & Sun Tzu",
+      part: "TWO-SHOT ARRIVAL",
+      title: "Departure to Bakery & Formant Sun Tzu Voice",
       plate: "assets/help/help-celebration.png",
       items: [
-        ["Unlit to Lit street panorama", "Rolling out the east curb crossfades to one of four midnight bakery corners warming up with tungsten window light."],
-        ["Adaptive comic speech balloon", "Master Sun Tzu delivers a curated quote from The Art of War with syllable blips—or appears immediately when Reduced Motion is active."],
-        ["Held-Enter skip protection", "Holding Enter on the winning slide never skips the celebration accidentally; a fresh press advances to Next round."],
+        ["Two-shot continuity departure & arrival", "Clearing (2, 4) saves immediately while HUD chrome drops away so [0] drives out the east EXIT arch, then enters left-to-right to park at Juniper Street Bakery as the lights warm on."],
+        ["Formant-synthesized speech & verified quotes", "Master Sun Tzu speaks verified Best, Medium, and Low Art of War quotes fitted to the speech balloon, voiced with 8 formant-shaped 432 Hz baritone syllables."],
+        ["★–★★★ par rating & held-Enter guard", "Reduced Motion cuts straight to the parked shot, and held Enter on the winning slide never skips the celebration accidentally."],
       ],
     },
     {

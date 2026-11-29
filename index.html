@@ -154,7 +154,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -282,14 +282,14 @@
             <figcaption class="gallery-caption" lang="en" dir="ltr">Extreme · Round 99 of 99 (Par 36) · 2.5D Tactile Diorama</figcaption>
           </figure>
           <div class="update-copy" lang="en" dir="ltr">
-            <p>MoonCurb now renders its <code>int[6, 6]</code> street grid as a stylized 3D tabletop diorama (<code>57°</code> orthographic camera with <code>4× MSAA</code> and mathematical anti-occlusion) that interpolates smoothly into an overhead 2D schematic on demand.</p>
+            <p>MoonCurb renders its <code>int[6, 6]</code> street grid as a stylized 3D die-cast street diorama (<code>57°</code> orthographic camera with <code>4× MSAA</code> and anti-occlusion height budgets) that interpolates smoothly into an overhead 2D schematic on demand.</p>
             <ul>
-              <li><strong><code>0–9</code> &amp; <code>A–Z</code> Easy Car Selector:</strong> Press <kbd>0</kbd> on any round to select the crimson hero sports car, or <kbd>1–9</kbd> and <kbd>A–Z</kbd> matching each vehicle's roof badge and bottom <strong>Select car</strong> strip.</li>
-              <li><strong>On-demand <code>2.5D / 2D</code> camera (<kbd>V</kbd>):</strong> Switch smoothly in <code>0.26s</code> between <code>57°</code> isometric diorama and <code>89.85°</code> 2D top-down from the top HUD button, <kbd>V</kbd>, or <strong>Settings</strong>.</li>
-              <li><strong>Tactile vehicle feel &amp; Redo:</strong> Spring-damped raycast dragging with <code>432 Hz</code> cell-boundary detent ticks, wheel spin, suspension pitch, dual-tone blocker horn, retractable brass bollards, and <kbd>Ctrl</kbd> + <kbd>Y</kbd> Redo alongside <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Z</kbd> Undo.</li>
-              <li><strong>Native <code>x64</code> &amp; <code>ARM64</code> Windows packages:</strong> Packaged as a multi-architecture Store <code>.msixbundle</code> and per-user <code>x64</code> / <code>ARM64</code> Windows installers.</li>
+              <li><strong><code>0–9</code> &amp; <code>A–Z</code> selector + instant Arrow sliding:</strong> Press <kbd>0</kbd> for the crimson hero car or <kbd>1–9</kbd> / <kbd>A–Z</kbd> for any blocker, then press <kbd>Arrow</kbd> keys along its lane to slide immediately—no <kbd>Enter</kbd> confirmation required.</li>
+              <li><strong>Two-shot departure &amp; bakery arrival:</strong> Clearing <code>(2, 4)</code> saves immediately while HUD controls drop away so <code>[0]</code> drives out the east <code>EXIT</code> arch past waving pedestrians, then arrives left-to-right at Juniper Street Bakery as the lights warm on.</li>
+              <li><strong>Formant Sun Tzu voice &amp; verified quotes:</strong> Master Sun Tzu speaks verified <em>Best</em>, <em>Medium</em>, and <em>Low</em> quotes from <em>The Art of War</em> fitted to the speech balloon, voiced with 8 formant-shaped <code>432 Hz</code> baritone syllables.</li>
+              <li><strong>Living diorama &amp; native <code>x64</code> / <code>ARM64</code>:</strong> Role-capped drivers, contact shadows, hatted pedestrians, <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo, and multi-architecture Store <code>.msixbundle</code> + WiX 5 <code>.msi</code> installers.</li>
             </ul>
-            <a href="support.html#accessibility-help">Car selector, camera modes, and Windows packages</a>
+            <a href="support.html#accessibility-help">Car selector, instant Arrow slide, and Windows packages</a>
           </div>
         </div>
       </div>
@@ -333,8 +333,8 @@
 
         <div class="temple-frame trailer-stage">
           <video id="trailer-video" class="trailer-video" controls playsinline preload="none" muted
-            poster="assets/media/trailer-poster.webp?v=2" width="960" height="540" aria-label="MoonCurb gameplay trailer">
-            <source src="assets/media/trailer.mp4?v=2" type="video/mp4">
+            poster="assets/media/trailer-poster.webp?v=3" width="960" height="540" aria-label="MoonCurb gameplay trailer">
+            <source src="assets/media/trailer.mp4?v=3" type="video/mp4">
             <a href="assets/media/trailer.mp4" data-i18n="watch_trailer">Watch trailer</a>
           </video>
           <p class="media-error" id="trailer-error" role="status" hidden>Could not play the trailer. <a href="trailer.html">Open the gameplay trailer page</a>.</p>
@@ -346,7 +346,7 @@
               </div>
             </div>
             <div class="audio-deck-controls">
-              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=1" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
+              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=3" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
             </div>
             <p class="media-error" id="soundtrack-error" role="status" hidden>Could not play the soundtrack.</p>
           </div>
@@ -899,7 +899,7 @@
           <article class="proof-card">
             <span class="proof-tag">Diorama &amp; anti-occlusion</span>
             <h3>57° Orthographic Camera + 2D</h3>
-            <p>Capping 3-cell buses at <code>0.56u</code> leaves <code>64%</code> of rear tiles and <code>100%</code> of <code>0.42u</code> cars visible in 2.5D, with a smooth <code>0.26s</code> tween into 2D top-down (<kbd>V</kbd>).</p>
+            <p>Capping 3-cell buses at <code>0.56u</code> (<code>D_occ = 0.36u</code>) keeps empty-cell centers and cars visible in 2.5D, with a smooth <code>0.26s</code> tween into 2D top-down (<kbd>V</kbd>).</p>
           </article>
 
           <article class="proof-card">
@@ -915,9 +915,9 @@
           </article>
 
           <article class="proof-card">
-            <span class="proof-tag">Tactile feel &amp; audio</span>
-            <h3>432 Hz Score, Detents &amp; Horn</h3>
-            <p>Pairs a looping stereo <code>432 Hz</code> score with cell-crossing detent ticks, wheel spin, suspension pitch, dual-tone blocker horns, and retractable bollards.</p>
+            <span class="proof-tag">Formant voice &amp; 432 Hz</span>
+            <h3>Score, Detents &amp; Sage Syllables</h3>
+            <p>Pairs a looping stereo <code>432 Hz</code> score with cell-crossing detent ticks, dual-tone blocker horns, and 8 formant-shaped baritone speech syllables for Sun Tzu.</p>
           </article>
         </div>
       </div>
@@ -980,7 +980,7 @@
               <tr>
                 <td>Slide along X / Z lane</td>
                 <td>Spring-drag car or click open stop</td>
-                <td><kbd>Arrows</kbd> to preview, <kbd>Enter</kbd> to slide</td>
+                <td><kbd>Arrows</kbd> slide immediately along lane</td>
               </tr>
               <tr>
                 <td>Undo / Redo move</td>
@@ -1105,7 +1105,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=2" defer></script>
-  <script src="assets/js/app.js?v=2" defer></script>
+  <script src="assets/js/i18n-data.js?v=3" defer></script>
+  <script src="assets/js/app.js?v=3" defer></script>
 </body>
 </html>
