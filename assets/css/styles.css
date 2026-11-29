@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 :root {
   color-scheme: dark;
   --base: #0b0d14;
@@ -157,7 +159,7 @@ audio { display: block; }
   border-color: var(--text);
 }
 
-button[aria-pressed="true"]:not(.btn-primary) {
+button[aria-pressed="true"]:not(.btn-primary, .street-vehicle, .selector-pill) {
   border-color: var(--accent);
   background: var(--raised);
   color: var(--accent);
@@ -749,66 +751,161 @@ a[data-lightbox-title]:hover {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
   aspect-ratio: 1;
-  inline-size: min(100%, 420px);
+  inline-size: min(100%, 428px);
   margin-inline: auto;
-  padding: 8px;
-  gap: 4px;
-  border: 2px solid var(--control-line);
-  border-radius: var(--radius);
-  background: #141824;
+  padding: 10px;
+  gap: 5px;
+  border: 2px solid #7d869c;
+  border-radius: 10px;
+  background: #171c29;
+  box-shadow: inset 0 2px 8px #0009;
   direction: ltr;
 }
 .street-cell {
+  position: relative;
   min-inline-size: 0;
   min-block-size: 0;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid #2b3348;
   border-radius: 4px;
-  background: #0d1018;
+  background: #0e121b;
+}
+.street-cell.is-exit-lane::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #7bd1be59;
+  font: 700 1.125rem/1 var(--mono);
+  pointer-events: none;
+  content: "\203A";
 }
 .street-cell.is-stop {
-  border-color: var(--astral);
-  background: #172b28;
+  border-color: var(--accent);
+  background: #232018;
 }
 .street-cell.is-stop:hover {
-  background: #21403b;
+  background: #332c1d;
 }
 .street-vehicle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: grid;
+  place-items: center;
   min-inline-size: 0;
   min-block-size: 0;
   padding: 2px;
-  border: 2px solid #090b10;
-  border-radius: 6px;
+  border: 1.5px solid #080a10;
+  border-radius: 7px;
   background: var(--veh-bg, #3b73bd);
   color: var(--veh-fg, #0b0d14);
-  font: 700 .75rem/1 var(--mono);
-  letter-spacing: -.02em;
+  box-shadow: inset 0 1px 0 #ffffff42, inset 0 -2px 0 #00000055, 0 2px 4px #0008;
   z-index: 1;
+  transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
 }
-.street-vehicle.is-selected {
-  outline: 2px solid var(--text);
-  outline-offset: 1px;
+.street-vehicle:hover {
+  transform: translateY(-1px);
+}
+.street-vehicle.axis-h::before {
+  position: absolute;
+  inset-block: 4px;
+  right: 5px;
+  inline-size: 5px;
+  border-radius: 2px;
+  background: #182338cc;
+  content: "";
+}
+.street-vehicle.axis-v::before {
+  position: absolute;
+  inset-inline: 4px;
+  bottom: 5px;
+  block-size: 5px;
+  border-radius: 2px;
+  background: #182338cc;
+  content: "";
 }
 .street-vehicle.is-target {
-  border-color: #fff8;
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(50% - 4px),
+    #f7f4eed9 calc(50% - 4px),
+    #f7f4eed9 calc(50% - 1.5px),
+    transparent calc(50% - 1.5px),
+    transparent calc(50% + 1.5px),
+    #f7f4eed9 calc(50% + 1.5px),
+    #f7f4eed9 calc(50% + 4px),
+    transparent calc(50% + 4px)
+  );
+}
+.veh-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 22px;
+  min-block-size: 22px;
+  padding-inline: 4px;
+  border: 1.5px solid #eef0f5bf;
+  border-radius: 5px;
+  background: #090b12e6;
+  color: #eef0f5;
+  font: 700 .75rem/1 var(--mono);
+}
+.street-vehicle.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.street-vehicle.is-selected .veh-badge {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .curb-exit-gate {
+  align-self: start;
+  margin-block-start: clamp(114px, 34.5%, 154px);
   display: grid;
-  place-items: center;
-  writing-mode: vertical-rl;
-  padding: 12px 6px;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: #152520;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: #131c1a;
+  color: var(--muted);
+  font: 600 .6875rem/1.1 var(--mono);
+  letter-spacing: .06em;
+  text-align: center;
+}
+.exit-bollards {
+  display: flex;
+  gap: 6px;
+}
+.exit-bollard {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 180ms var(--ease), opacity 180ms var(--ease);
+}
+.curb-exit-gate.is-lane-open {
+  border-color: var(--astral);
+  background: #162b26;
+  color: var(--astral);
+}
+.curb-exit-gate.is-lane-open .exit-bollard,
+.playable-solved .curb-exit-gate .exit-bollard {
+  transform: scale(.35);
+  opacity: .25;
+}
+.exit-chevrons {
   color: var(--accent);
-  font: 600 .75rem/1 var(--mono);
-  letter-spacing: .08em;
+  font-size: .875rem;
+  letter-spacing: -.05em;
 }
 .playable-solved .curb-exit-gate {
+  border-color: var(--accent);
   background: var(--accent);
+  color: var(--on-accent);
+}
+.playable-solved .exit-chevrons {
   color: var(--on-accent);
 }
 .playable-meters {
@@ -892,7 +989,7 @@ a.enemy-portrait-wrap {
 .enemy-body p, .relic-card p, .cast-card p, .proof-card p, .voice-card p { color: var(--secondary); font-size: .9375rem; }
 .enemy-chips { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .enemy-chip { color: var(--muted); font-size: .8125rem; }
-.enemy-chip::before { color: var(--accent); content: "· "; }
+.enemy-chip::before { color: var(--accent); content: "\00B7 "; }
 
 /* Celebration Unlit -> Lit Diorama */
 .astral-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-block-end: 16px; }

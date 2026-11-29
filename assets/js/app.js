@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=3", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=4", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -620,6 +620,23 @@
     const stripEl = document.getElementById("selector-strip");
     const selBadge = badgeByVehId.get(selectedVehId) || "0";
 
+    const occ = buildOccupancy(liveVehicles);
+    const targetVeh = liveVehicles.find((v) => v.id === def.target);
+    let isRow3Open = Boolean(targetVeh);
+    if (targetVeh) {
+      for (let c = targetVeh.col + targetVeh.len; c < 6; c++) {
+        if (occ[2][c] !== -1) {
+          isRow3Open = false;
+          break;
+        }
+      }
+    }
+    const exitGateEl = document.getElementById("curb-exit-gate");
+    exitGateEl?.classList.toggle("is-lane-open", isRow3Open || isBoardSolved);
+
+    const movesCount = moveHistory.length;
+    const stars = movesCount <= def.par ? "★★★" : movesCount <= def.par + 3 ? "★★☆" : "★☆☆";
+
     if (badgeId) badgeId.textContent = `${def.id}${def.twin ? ` · Twin of ${def.twin}` : ""}`;
     if (badgeTier) badgeTier.textContent = def.difficulty;
     if (badgeHash) badgeHash.textContent = `SHA-256 ${def.hash}…`;
@@ -632,12 +649,12 @@
       };
       titleEl.textContent = `${def.id} → ${t(sceneMap[def.scene] || "scene_0")}`;
     }
-    if (movesEl) movesEl.textContent = String(moveHistory.length);
-    if (parEl) parEl.textContent = String(def.par);
+    if (movesEl) movesEl.textContent = String(movesCount);
+    if (parEl) parEl.textContent = `${def.par} ${stars}`;
     if (vehEl) vehEl.textContent = String(liveVehicles.length);
     if (statusEl) {
       statusEl.textContent = isBoardSolved
-        ? `Cleared in ${moveHistory.length} (Par ${def.par})`
+        ? `${stars} Cleared in ${movesCount} (Par ${def.par})`
         : `Car [${selBadge}] (${selectedVehId})`;
     }
     if (undoBtn) undoBtn.disabled = moveHistory.length === 0 || isBoardSolved;
@@ -711,7 +728,7 @@
           cell.setAttribute("aria-label", `Slide ${selectedVehId} by ${stopDelta > 0 ? `+${stopDelta}` : stopDelta} to row ${r + 1}, column ${c + 1}`);
           cell.addEventListener("click", () => applyPlayableMove(selectedVehId, stopDelta));
         } else {
-          cell.className = "street-cell";
+          cell.className = r === 2 && c >= 4 ? "street-cell is-exit-lane" : "street-cell";
         }
         cell.style.gridRow = String(r + 1);
         cell.style.gridColumn = String(c + 1);
@@ -724,7 +741,7 @@
       const [bg, fg] = vehiclePalette(v.id, v.len, isTarget);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "street-vehicle";
+      btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
       if (isTarget) btn.classList.add("is-target");
       if (v.id === selectedVehId) btn.classList.add("is-selected");
       btn.style.setProperty("--veh-bg", bg);
@@ -732,7 +749,10 @@
       btn.style.gridRow = v.axis === "V" ? `${v.row + 1} / span ${v.len}` : String(v.row + 1);
       btn.style.gridColumn = v.axis === "H" ? `${v.col + 1} / span ${v.len}` : String(v.col + 1);
       const badge = badgeByVehId.get(v.id) || "?";
-      btn.textContent = isTarget ? `[${badge}] →` : v.axis === "H" ? `[${badge}] ↔` : `[${badge}] ↕`;
+      const badgeEl = document.createElement("span");
+      badgeEl.className = "veh-badge";
+      badgeEl.textContent = badge;
+      btn.appendChild(badgeEl);
       btn.setAttribute("aria-label", `Car ${badge}: ${v.id} (${v.axis === "H" ? "horizontal" : "vertical"}, length ${v.len})`);
       btn.setAttribute("aria-pressed", String(v.id === selectedVehId));
       btn.addEventListener("click", () => {
@@ -782,7 +802,7 @@
 
     document.getElementById("playable")?.addEventListener("keydown", (ev) => {
       if (isBoardSolved || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-      const ch = ev.key.length === 1 ? ev.key.toUpperCase() : "";
+      const ch = !ev.shiftKey && ev.key.length === 1 ? ev.key.toUpperCase() : "";
       if (ch && selectorMap.has(ch)) {
         ev.preventDefault();
         selectedVehId = selectorMap.get(ch);
@@ -792,14 +812,17 @@
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(ev.key)) {
         const cur = liveVehicles.find((v) => v.id === selectedVehId);
         if (!cur) return;
+        const bounds = getSlideBounds(liveVehicles, cur.id);
         if (cur.axis === "H" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) {
           ev.preventDefault();
-          applyPlayableMove(cur.id, ev.key === "ArrowLeft" ? -1 : 1);
+          const step = ev.key === "ArrowLeft" ? (ev.shiftKey ? bounds.min : -1) : (ev.shiftKey ? bounds.max : 1);
+          applyPlayableMove(cur.id, step);
           return;
         }
         if (cur.axis === "V" && (ev.key === "ArrowUp" || ev.key === "ArrowDown")) {
           ev.preventDefault();
-          applyPlayableMove(cur.id, ev.key === "ArrowUp" ? -1 : 1);
+          const step = ev.key === "ArrowUp" ? (ev.shiftKey ? bounds.min : -1) : (ev.shiftKey ? bounds.max : 1);
+          applyPlayableMove(cur.id, step);
           return;
         }
       }
@@ -896,46 +919,46 @@
     },
     {
       page: "02 / 05",
-      part: "0–9 & IMMEDIATE SLIDE",
-      title: "Easy Car Selector & Instant Arrow Sliding",
+      part: "0–9 & SHIFT+ARROW",
+      title: "Easy Car Selector, Hover Lift & Full-Lane Slide",
       plate: "assets/help/help-intersection.png",
       items: [
         ["0–9 & A–Z roof badges", "Key 0 always selects the crimson hero sports car [0]; keys 1–9 and A–Z follow top-to-bottom, left-to-right reading order and match the bottom Select car strip."],
-        ["Instant Arrow sliding & spring drag", "Pressing an Arrow key along a selected car's lane slides it immediately without waiting for Enter; mouse dragging emits 432 Hz cell-boundary detent ticks and dual-tone blocker horns."],
-        ["Undo (Z / Ctrl+Z) & Redo (Ctrl+Y)", "Multi-cell slides count as 1 move. Step backward and forward freely with Undo and Redo while tracking Personal Best and Unassisted Best."],
+        ["Instant Arrow & Shift+Arrow full-lane slide", "Arrow keys move the selected car immediately on press, while Shift + Arrow slides all the way to the farthest open cell in one move; hovering lifts the chassis with a drag cursor."],
+        ["Live ★–★★★ Par stars, Undo & Redo", "Track your live Par star rating in the HUD while stepping freely through Undo (Z / Ctrl+Z) and Redo (Ctrl+Y)."],
       ],
     },
     {
       page: "03 / 05",
-      part: "2.5D <-> 2D CAMERA",
-      title: "On-Demand 2D Top-Down & Living Diorama",
+      part: "2.5D <-> 2D & HELP",
+      title: "On-Demand 2D View, 4-Step Pips & Living Street",
       plate: "assets/help/help-tutorial.png",
       items: [
         ["Smooth 2.5D <-> 2D switch (V)", "Press V or click the top-bar 2.5D / 2D button to interpolate the orthographic camera between 57° isometric diorama and 89.85° overhead schematic in 0.26s."],
-        ["Anti-occlusion height budget", "Three-cell buses stay capped at 0.56u (D_occ = 0.36u) inside their occupied cells so empty-cell centers, grid seams, and capped drivers never hide."],
-        ["Drivers, shadows & waving pedestrians", "Role-capped drivers lean on bonk, soft contact shadows seat every chassis, and hatted sidewalk pedestrians turn and wave when the lane clears."],
+        ["4-step tutorial pips & anti-occlusion", "The Help overlay guides select → slide → undo → exit with 4 progress pips and a recessed compact diorama where 0.56u buses never hide neighboring cars."],
+        ["Articulated pedestrians & expressive drivers", "Drivers turn their heads when steering and shake on blocked honks; hatted sidewalk pedestrians walk with articulated legs and wave both arms on clear."],
       ],
     },
     {
       page: "04 / 05",
       part: "TWO-SHOT ARRIVAL",
-      title: "Departure to Bakery & Formant Sun Tzu Voice",
+      title: "Sparkle Departure, Bakery Arrival & Sun Tzu Voice",
       plate: "assets/help/help-celebration.png",
       items: [
-        ["Two-shot continuity departure & arrival", "Clearing (2, 4) saves immediately while HUD chrome drops away so [0] drives out the east EXIT arch, then enters left-to-right to park at Juniper Street Bakery as the lights warm on."],
-        ["Formant-synthesized speech & verified quotes", "Master Sun Tzu speaks verified Best, Medium, and Low Art of War quotes fitted to the speech balloon, voiced with 8 formant-shaped 432 Hz baritone syllables."],
-        ["★–★★★ par rating & held-Enter guard", "Reduced Motion cuts straight to the parked shot, and held Enter on the winning slide never skips the celebration accidentally."],
+        ["EXIT sparkle burst & left-to-right arrival", "Clearing (2, 4) triggers a golden-emerald EXIT arch sparkle burst as [0] departs, then cuts to [0] braking with a double headlight blink outside Juniper Street Bakery."],
+        ["4-state vowel-synced Sun Tzu & lively bakery", "Master Sun Tzu speaks verified Best, Medium, and Low Art of War quotes with 8 formant baritone syllables, blinking, head nods, and scroll gestures beside a waving baker and striped tabby cat."],
+        ["Mastered 432 Hz score & held-Enter guard", "Accompanied by a -19.6 LUFS seamless-loop 432 Hz score; Reduced Motion cuts straight to the parked shot and held Enter never skips the celebration."],
       ],
     },
     {
       page: "05 / 05",
-      part: "SETTINGS & WINDOW",
-      title: "Live Difficulty, Audio & Window Modes",
+      part: "INK SETTINGS CARDS",
+      title: "Nested Settings Cards, Amber Sliders & Window Modes",
       plate: "assets/help/help-settings.png",
       items: [
-        ["Switch difficulty mid-session", "Jump between Easy, Medium, Hard, and Extreme inside Settings while keeping your exact mid-board attempt saved on the previous track."],
+        ["Live Difficulty & Board View cards", "Switch between Easy, Medium, Hard, and Extreme or toggle 2.5D Isometric / 2D Top-down inside structured Ink section cards while preserving mid-board saves."],
+        ["Bespoke curb-amber audio sliders", "Independent Music and Sound effects sliders with circular ringed knobs control the 432 Hz score and procedural SFX."],
         ["Full screen, Esc & F11", "Launches in Full screen; pressing Esc with no modal open drops cleanly to a Windows Maximized window, and F11 returns to Full screen."],
-        ["Accessibility & custom bindings", "Enable High Contrast, Reduced Motion, Larger Text (1.25×), or Lane Guides, and rebind gameplay keys with automatic swap detection."],
       ],
     },
   ];

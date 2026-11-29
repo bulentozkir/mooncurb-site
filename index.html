@@ -154,7 +154,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -284,12 +284,12 @@
           <div class="update-copy" lang="en" dir="ltr">
             <p>MoonCurb renders its <code>int[6, 6]</code> street grid as a stylized 3D die-cast street diorama (<code>57°</code> orthographic camera with <code>4× MSAA</code> and anti-occlusion height budgets) that interpolates smoothly into an overhead 2D schematic on demand.</p>
             <ul>
-              <li><strong><code>0–9</code> &amp; <code>A–Z</code> selector + instant Arrow sliding:</strong> Press <kbd>0</kbd> for the crimson hero car or <kbd>1–9</kbd> / <kbd>A–Z</kbd> for any blocker, then press <kbd>Arrow</kbd> keys along its lane to slide immediately—no <kbd>Enter</kbd> confirmation required.</li>
-              <li><strong>Two-shot departure &amp; bakery arrival:</strong> Clearing <code>(2, 4)</code> saves immediately while HUD controls drop away so <code>[0]</code> drives out the east <code>EXIT</code> arch past waving pedestrians, then arrives left-to-right at Juniper Street Bakery as the lights warm on.</li>
-              <li><strong>Formant Sun Tzu voice &amp; verified quotes:</strong> Master Sun Tzu speaks verified <em>Best</em>, <em>Medium</em>, and <em>Low</em> quotes from <em>The Art of War</em> fitted to the speech balloon, voiced with 8 formant-shaped <code>432 Hz</code> baritone syllables.</li>
-              <li><strong>Living diorama &amp; native <code>x64</code> / <code>ARM64</code>:</strong> Role-capped drivers, contact shadows, hatted pedestrians, <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo, and multi-architecture Store <code>.msixbundle</code> + WiX 5 <code>.msi</code> installers.</li>
+              <li><strong><code>0–9</code> / <code>A–Z</code> selector + <code>Shift+Arrow</code> full-lane slide:</strong> Press <kbd>0</kbd> for the crimson hero car or <kbd>1–9</kbd> / <kbd>A–Z</kbd> for any blocker; <kbd>Arrows</kbd> slide immediately on press, <kbd>Shift</kbd>+<kbd>Arrows</kbd> slide the full open lane, and live <code>★★★</code> Par stars update in the HUD.</li>
+              <li><strong>Sparkle departure &amp; bakery arrival:</strong> Clearing <code>(2, 4)</code> triggers an <code>EXIT</code> arch sparkle burst past waving articulated pedestrians, then cuts to <code>[0]</code> braking with a headlight double-blink outside Juniper Street Bakery beside a waving baker and striped tabby cat.</li>
+              <li><strong>Vowel-synced Sun Tzu &amp; <code>-19.6 LUFS</code> 432 Hz master:</strong> Master Sun Tzu speaks verified <em>Best</em>, <em>Medium</em>, and <em>Low</em> quotes with 4-state vowel mouth sync, blinking, head nods, and 8 formant baritone syllables over a seamless-loop <code>432 Hz</code> master.</li>
+              <li><strong>Redesigned Help, Settings &amp; native <code>x64</code> / <code>ARM64</code>:</strong> 4-step Help progress pips, nested Ink Settings cards with curb-amber sliders, <kbd>Ctrl</kbd>+<kbd>Y</kbd> Redo, and multi-architecture Store <code>.msixbundle</code> + WiX 5 <code>.msi</code> installers.</li>
             </ul>
-            <a href="support.html#accessibility-help">Car selector, instant Arrow slide, and Windows packages</a>
+            <a href="support.html#accessibility-help">Car selector, Shift+Arrow slide, and Windows packages</a>
           </div>
         </div>
       </div>
@@ -333,8 +333,8 @@
 
         <div class="temple-frame trailer-stage">
           <video id="trailer-video" class="trailer-video" controls playsinline preload="none" muted
-            poster="assets/media/trailer-poster.webp?v=3" width="960" height="540" aria-label="MoonCurb gameplay trailer">
-            <source src="assets/media/trailer.mp4?v=3" type="video/mp4">
+            poster="assets/media/trailer-poster.webp?v=4" width="960" height="540" aria-label="MoonCurb gameplay trailer">
+            <source src="assets/media/trailer.mp4?v=4" type="video/mp4">
             <a href="assets/media/trailer.mp4" data-i18n="watch_trailer">Watch trailer</a>
           </video>
           <p class="media-error" id="trailer-error" role="status" hidden>Could not play the trailer. <a href="trailer.html">Open the gameplay trailer page</a>.</p>
@@ -342,11 +342,11 @@
             <div class="audio-deck-heading">
               <div>
                 <h3 data-i18n="soundtrack_label">Original 432 Hz soundtrack</h3>
-                <span class="audio-deck-meta">Habvil Studios · MoonCurb OST (Stereo · Looping)</span>
+                <span class="audio-deck-meta">Habvil Studios · MoonCurb OST (-19.6 LUFS Master · Seamless Loop)</span>
               </div>
             </div>
             <div class="audio-deck-controls">
-              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=3" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
+              <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=4" preload="none" aria-label="MoonCurb 432 Hz soundtrack"></audio>
             </div>
             <p class="media-error" id="soundtrack-error" role="status" hidden>Could not play the soundtrack.</p>
           </div>
@@ -497,7 +497,11 @@
           <div class="playable-board-col">
             <div class="playable-board-wrap" id="playable-board-wrap">
               <div class="street-grid" id="street-grid" role="group" aria-label="6 by 6 street puzzle grid"></div>
-              <div class="curb-exit-gate" aria-hidden="true">EAST EXIT</div>
+              <div class="curb-exit-gate" id="curb-exit-gate" aria-hidden="true">
+                <span class="exit-bollards"><span class="exit-bollard"></span><span class="exit-bollard"></span></span>
+                <span class="exit-chevrons">&rsaquo;&rsaquo;&rsaquo;</span>
+                <span>EXIT</span>
+              </div>
             </div>
             <div class="selector-strip" id="selector-strip" role="group" aria-label="0–9 and A–Z Easy Car Selector"></div>
           </div>
@@ -980,7 +984,7 @@
               <tr>
                 <td>Slide along X / Z lane</td>
                 <td>Spring-drag car or click open stop</td>
-                <td><kbd>Arrows</kbd> slide immediately along lane</td>
+                <td><kbd>Arrows</kbd> (1 cell) or <kbd>Shift</kbd>+<kbd>Arrows</kbd> (full lane)</td>
               </tr>
               <tr>
                 <td>Undo / Redo move</td>
@@ -1105,7 +1109,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=3" defer></script>
-  <script src="assets/js/app.js?v=3" defer></script>
+  <script src="assets/js/i18n-data.js?v=4" defer></script>
+  <script src="assets/js/app.js?v=4" defer></script>
 </body>
 </html>
