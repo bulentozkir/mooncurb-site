@@ -74,6 +74,7 @@ window.MOONCURB_TRANSLATIONS = {
     "help_sub": "0–9 ve A–Z ile anında araç seçmekten 2.5B izometrik ve 2B kuşbakışı görünüm arasında akıcı geçişe kadar her işlem fare veya klavyeyle çalışır.",
     "a11y_title": "0–9 Araç Seçici, 2.5B / 2B Görünüm ve Yüksek Kontrast",
     "btn_clear_view": "Net Görünümü Aç/Kapat (F9)",
+    "btn_grayscale_proof": "Gri tonlama testi (G)",
     "controls": "Kontroller",
     "msstore_banner_title": "Windows için MoonCurb · Parking Rush",
     "msstore_banner_sub": "Windows 11 ve Windows 10 (x64 ve ARM64) · %100 Çevrimdışı Tek Oyunculu · Sıfır Telemetri, Süre Sınırı veya Reklam",
