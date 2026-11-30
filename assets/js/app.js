@@ -1,8 +1,16 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=18", document.currentScript.src);
+  const localeDirectory = new URL("locales/", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
+  const TRANSLATABLE_ATTRIBUTES = {
+    "aria-label": "aria-label",
+    alt: "alt",
+    title: "title",
+    "lightbox-title": "data-lightbox-title",
+  };
+  const tokenPattern = /\{([a-z][a-z0-9_]*)\}/g;
+  const pendingTranslations = new Map();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   function getInitialLang() {
@@ -22,49 +30,54 @@
   const preferredLang = getInitialLang();
   let currentLang = "en";
   const languagePicker = document.getElementById("site-language");
-  let translations;
   let languageRequest = 0;
   let languageError;
 
-  function t(key, fallback) {
-    const table = I18N.strings[currentLang] || I18N.strings.en || {};
-    return table[key] || I18N.strings.en?.[key] || fallback || key;
+  function t(key, values) {
+    const text = I18N.strings[currentLang]?.[key] ?? I18N.strings.en?.[key] ?? key;
+    return values ? text.replace(tokenPattern, (token, name) => values[name] ?? token) : text;
   }
 
-  function loadTranslations() {
-    if (!translations) {
-      translations = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = translationsUrl.href;
-        script.onload = () => {
-          const strings = window.MOONCURB_TRANSLATIONS;
-          if (!strings || !I18N.languages.every(({ code }) => code === "en" || Object.hasOwn(strings, code))) {
-            script.remove();
-            reject(new Error("Missing MoonCurb translation data"));
-            return;
-          }
-          Object.assign(I18N.strings, strings);
-          resolve();
-        };
-        script.onerror = () => {
-          script.remove();
-          reject(new Error(`Could not load ${translationsUrl.pathname}`));
-        };
-        document.head.append(script);
-      }).catch((error) => {
-        translations = undefined;
-        throw error;
-      });
+  function loadTranslations(code) {
+    if (!pendingTranslations.has(code)) {
+      const url = new URL(`${code}.json?v=19`, localeDirectory);
+      const request = fetch(url).then(async (response) => {
+        if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
+        const table = await response.json();
+        if (!table || !Object.keys(I18N.strings.en).every((key) => Object.hasOwn(table, key) && typeof table[key] === "string" && table[key].trim())) {
+          throw new Error(`Incomplete MoonCurb translations for ${code}`);
+        }
+        I18N.strings[code] = table;
+      }).finally(() => pendingTranslations.delete(code));
+      pendingTranslations.set(code, request);
     }
-    return translations;
+    return pendingTranslations.get(code);
+  }
+
+  function localizeText(element, text) {
+    const slots = new Map([...element.children]
+      .filter((child) => child.dataset.i18nSlot)
+      .map((child) => [child.dataset.i18nSlot, child]));
+    if (!slots.size) {
+      element.textContent = text;
+      return;
+    }
+    // Keep the original links and keyboard markup when a translation reorders them.
+    element.replaceChildren(...text.split(tokenPattern).map((part, index) =>
+      index % 2 ? slots.get(part) ?? `{${part}}` : part
+    ));
   }
 
   async function chooseLanguage(code, updateUrl) {
+    if (!I18N.languages.some((language) => language.code === code)) {
+      console.warn("Unsupported MoonCurb site language:", code);
+      return;
+    }
     const request = ++languageRequest;
     if (languageError) languageError.hidden = true;
-    if (code !== "en" && !Object.hasOwn(I18N.strings, code)) {
+    if (!Object.hasOwn(I18N.strings, code)) {
       try {
-        await loadTranslations();
+        await loadTranslations(code);
       } catch (error) {
         console.warn("MoonCurb language could not load:", error);
         if (request !== languageRequest) return;
@@ -91,7 +104,9 @@
         if (code === "en") url.searchParams.delete("lang");
         else url.searchParams.set("lang", code);
         window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-      } catch (_) {}
+      } catch (error) {
+        console.warn("The language URL could not be updated.", error);
+      }
     }
 
     const meta = I18N.languages.find((l) => l.code === code) || {
@@ -106,14 +121,17 @@
 
     if (languagePicker) languagePicker.value = code;
 
-    const table = I18N.strings[code] || {};
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
-      el.textContent = t(key, el.textContent.trim());
-      const localized = Boolean(table[key]);
-      if (code !== "en" && !localized) el.lang = "en";
-      else el.removeAttribute("lang");
+      if (I18N.strings.en?.[key]) localizeText(el, t(key));
     });
+    for (const [suffix, attribute] of Object.entries(TRANSLATABLE_ATTRIBUTES)) {
+      const marker = `data-i18n-${suffix}`;
+      document.querySelectorAll(`[${marker}]`).forEach((el) => {
+        const key = el.getAttribute(marker);
+        if (I18N.strings.en?.[key]) el.setAttribute(attribute, t(key));
+      });
+    }
 
     syncCurbDioramaState();
     renderQuoteLine(quoteIndex);
@@ -121,6 +139,7 @@
     inspectRound(selectedRoundIdx);
     renderPlayableBoard();
     renderActiveHelpPage();
+    renderVisualStyle();
   }
 
   function initToolbarSize() {
@@ -148,7 +167,8 @@
       languageError.className = "language-error";
       languageError.hidden = true;
       languageError.setAttribute("role", "status");
-      languageError.textContent = "Could not load this language. Choose it again to retry.";
+      languageError.dataset.i18n = "language_load_error";
+      languageError.textContent = t("language_load_error");
       languagePicker.closest(".toolbar-actions").append(languageError);
       languagePicker.addEventListener("change", () => chooseLanguage(languagePicker.value, true));
     }
@@ -291,31 +311,40 @@
     if (idx > 0) {
       return [fullQuote.slice(0, idx), `— ${fullQuote.slice(idx + 3)}`];
     }
-    return [fullQuote, "— Sun Tzu, The Art of War"];
+    return [fullQuote, ""];
+  }
+
+  function textElement(tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  }
+
+  function renderCitedLine(container, text, attribution) {
+    if (attribution) container.replaceChildren(`${text} `, textElement("cite", attribution));
+    else container.textContent = text;
   }
 
   function renderQuoteLine(index, animateDialogue = false) {
     clearBanterTimers();
     quoteIndex = (index + QUOTE_COUNT) % QUOTE_COUNT;
     const fullQuote = t(`quote_${quoteIndex}`);
-    const replyTxt = t(`reply_${quoteIndex}`, "");
-    const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
+    const replyTxt = t(`reply_${quoteIndex}`);
+    const citeTxt = t("baker_cite");
     const pageStr = `${String(quoteIndex + 1).padStart(2, "0")} / ${QUOTE_COUNT}`;
 
     if (quoteTextEl) quoteTextEl.textContent = fullQuote;
-    if (bakerReplyEl) {
-      bakerReplyEl.innerHTML = replyTxt ? `“${replyTxt}” <cite>${citeTxt}</cite>` : "";
-    }
+    if (bakerReplyEl) renderCitedLine(bakerReplyEl, `“${replyTxt}”`, citeTxt);
     if (quotePageEl) quotePageEl.textContent = pageStr;
     if (banterIndexEl) banterIndexEl.textContent = pageStr;
 
     if (chatSunTzuEl && chatBakerEl) {
       const [qBody, qCite] = splitQuoteAttribution(fullQuote);
-      chatSunTzuEl.innerHTML = `${qBody}<cite>${qCite}</cite>`;
+      renderCitedLine(chatSunTzuEl, qBody, qCite);
 
       const showBakerReply = () => {
         chatBakerEl.classList.remove("is-waiting");
-        chatBakerEl.innerHTML = `“${replyTxt}”<cite>${citeTxt}</cite>`;
+        renderCitedLine(chatBakerEl, `“${replyTxt}”`, citeTxt);
         if (animateDialogue) {
           speakerSunTzuEl?.classList.remove("is-speaking");
           speakerBakerEl?.classList.add("is-speaking");
@@ -328,7 +357,7 @@
         speakerSunTzuEl?.classList.add("is-speaking");
         playMurmurVoice(false, 5);
         chatBakerEl.classList.add("is-waiting");
-        chatBakerEl.textContent = t("banter_waiting", "Baking a reply…");
+        chatBakerEl.textContent = t("banter_waiting");
         banterTimers.push(setTimeout(showBakerReply, 850));
       } else {
         showBakerReply();
@@ -383,11 +412,12 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=16", meta: "Gameplay music" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", meta: "Opening theme" },
+      { src: "assets/media/mooncurb.mp3?v=16", label: "gameplay_music" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", label: "opening_theme" },
     ];
     let track = 0;
     audio.volume = 0.75;
+    if (metaLabel) metaLabel.dataset.i18n = tracks[track].label;
 
     const reportAudioError = (reason) => {
       if (reason?.name === "AbortError") return;
@@ -399,7 +429,10 @@
       track = (index + tracks.length) % tracks.length;
       if (error) error.hidden = true;
       if (picker) picker.value = String(track);
-      if (metaLabel) metaLabel.textContent = tracks[track].meta;
+      if (metaLabel) {
+        metaLabel.dataset.i18n = tracks[track].label;
+        metaLabel.textContent = t(tracks[track].label);
+      }
       audio.src = tracks[track].src;
       if (play) audio.play().catch(reportAudioError);
     };
@@ -450,6 +483,16 @@
   const batchPicker = document.getElementById("atlas-batch-select");
   const atlasHover = matchMedia("(min-width: 1120px) and (hover: hover) and (pointer: fine)");
 
+  function atlasRoundTitle(index, isTwin) {
+    const title = t("tier_round", { tier: t(`tier_${activeTier}`), number: index + 1 });
+    return isTwin ? `${title} · ${t("jam_twin")}` : title;
+  }
+
+  function labelRoundCell(button, index, entry) {
+    const [, par, , , , isTwin] = entry;
+    button.setAttribute("aria-label", `${atlasRoundTitle(index, isTwin)} · ${t("moves_to_solve", { count: par })}`);
+  }
+
   function updateAtlasLocalizedNames() {
     document.querySelectorAll("[data-tier-tab]").forEach((btn) => {
       const tk = btn.dataset.tierTab;
@@ -460,6 +503,8 @@
       const nameEl = btn.querySelector(".region-name");
       if (nameEl) nameEl.textContent = t(`scene_${sIdx}`);
     });
+    const list = I18N.atlas[activeTier] || [];
+    document.querySelectorAll(".round-cell").forEach((btn, index) => labelRoundCell(btn, index, list[index]));
   }
 
   function syncBatchVisibility() {
@@ -493,8 +538,8 @@
     document.querySelector(`.round-cell[data-index="${selectedRoundIdx}"]`)?.setAttribute("aria-pressed", "true");
 
     numEl.textContent = String(selectedRoundIdx + 1).padStart(2, "0");
-    titleEl.textContent = `${t(`tier_${activeTier}`)} · Round ${selectedRoundIdx + 1}${isTwin ? " · Jam Twin" : ""}`;
-    metaEl.textContent = `${par} moves to solve · ${vehCount} vehicles · ${t(`scene_${sceneIdx}`)}`;
+    titleEl.textContent = atlasRoundTitle(selectedRoundIdx, isTwin);
+    metaEl.textContent = `${t("moves_to_solve", { count: par })} · ${t("vehicle_count", { count: vehCount })} · ${t(`scene_${sceneIdx}`)}`;
   }
 
   function buildRoundCells() {
@@ -515,7 +560,7 @@
       btn.dataset.scene = String(sceneIdx);
       btn.style.setProperty("--cell-color", sc.color);
       btn.setAttribute("aria-pressed", String(idx === selectedRoundIdx));
-      btn.setAttribute("aria-label", `${activeTier} Round ${idx + 1}, ${par} moves to solve${isTwin ? ", Jam Twin" : ""}`);
+      labelRoundCell(btn, idx, entry);
 
       const numSpan = document.createElement("bdi");
       numSpan.textContent = String(idx + 1).padStart(2, "0");
@@ -624,8 +669,12 @@
   let activeHintMove = null;
   let solutionPlaybackTimer = null;
 
-  function getSampleRoundName(board) {
-    return board.difficulty === "Tutorial" ? "Practice board" : `Round ${Number(board.id.split("-").pop())}`;
+  function getSampleRoundName(board, includeTier = false) {
+    if (board.difficulty === "Tutorial") return t("practice_board");
+    const number = Number(board.id.split("-").pop());
+    return includeTier
+      ? t("tier_round", { tier: t(`tier_${board.difficulty}`), number })
+      : t("round_number", { number });
   }
 
   function cancelSolutionPlayback() {
@@ -808,7 +857,10 @@
     const def = PLAYABLE_BOARDS[activeBoardIdx];
 
     document.querySelectorAll(".board-tab").forEach((btn, idx) => {
+      const board = PLAYABLE_BOARDS[idx];
       btn.setAttribute("aria-pressed", String(idx === activeBoardIdx));
+      btn.firstElementChild.textContent = getSampleRoundName(board, true);
+      btn.lastElementChild.textContent = t("moves_to_solve", { count: board.par });
     });
 
     const wrap = document.getElementById("playable-board-wrap");
@@ -847,7 +899,7 @@
     const stars = movesCount <= def.par ? "★★★" : movesCount <= def.par + 3 ? "★★☆" : "★☆☆";
 
     if (badgeId) badgeId.textContent = getSampleRoundName(def);
-    if (badgeTier) badgeTier.textContent = def.difficulty;
+    if (badgeTier) badgeTier.textContent = t(`tier_${def.difficulty}`);
     if (titleEl) {
       const sceneMap = {
         "juniper-bakery": "scene_0",
@@ -857,13 +909,13 @@
       };
       titleEl.textContent = t(sceneMap[def.scene] || "scene_0");
     }
-    if (movesEl) movesEl.textContent = isAssistedAttempt ? `${movesCount} · assisted` : String(movesCount);
+    if (movesEl) movesEl.textContent = isAssistedAttempt ? t("board_assisted", { count: movesCount }) : String(movesCount);
     if (parEl) parEl.textContent = `${def.par} ${stars}`;
     if (vehEl) vehEl.textContent = String(liveVehicles.length);
     if (statusEl) {
       statusEl.textContent = isBoardSolved
-        ? `Solved in ${movesCount} moves`
-        : selBadge === "0" ? "Red car" : `Car ${selBadge}`;
+        ? t("board_solved", { count: movesCount })
+        : selBadge === "0" ? t("board_red_car") : t("board_car", { car: selBadge });
     }
     if (undoBtn) undoBtn.disabled = moveHistory.length === 0 || isBoardSolved;
     if (redoBtn) redoBtn.disabled = redoHistory.length === 0 || isBoardSolved;
@@ -881,29 +933,31 @@
     if (quoteBox) {
       if (isBoardSolved) {
         const qIdx = activeBoardIdx % QUOTE_COUNT;
-        const replyTxt = t(`reply_${qIdx}`, "");
-        const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
-        quoteBox.innerHTML = `<strong>Delivery complete</strong><span>${t(`quote_${qIdx}`)}</span>${
-          replyTxt ? `<span class="baker-reply-line">“${replyTxt}” <cite>${citeTxt}</cite></span>` : ""
-        }`;
+        const reply = document.createElement("span");
+        reply.className = "baker-reply-line";
+        renderCitedLine(reply, `“${t(`reply_${qIdx}`)}”`, t("baker_cite"));
+        quoteBox.replaceChildren(textElement("strong", t("board_delivered")), textElement("span", t(`quote_${qIdx}`)), reply);
       } else if (solutionPlaybackTimer !== null && moveHistory.length > 0) {
-        quoteBox.innerHTML = `<strong>Solution: move ${movesCount} of ${def.witness.length}</strong><span>Next move in 3 seconds…</span>`;
+        quoteBox.replaceChildren(
+          textElement("strong", t("board_solution_step", { step: movesCount, total: def.witness.length })),
+          textElement("span", t("board_solution_wait"))
+        );
       } else if (activeHintMove) {
         const hBadge = badgeByVehId.get(activeHintMove.id) || "?";
         const vehicle = liveVehicles.find((v) => v.id === activeHintMove.id);
         const direction = vehicle?.axis === "H"
           ? (activeHintMove.delta > 0 ? "right" : "left")
           : (activeHintMove.delta > 0 ? "down" : "up");
-        const length = Math.abs(activeHintMove.delta);
-        quoteBox.innerHTML = `<strong>Hint: move car ${hBadge}</strong><span>Slide it ${direction} ${length} ${length === 1 ? "space" : "spaces"} to the highlighted spot.</span>`;
+        quoteBox.replaceChildren(
+          textElement("strong", t("board_hint_move", { car: hBadge })),
+          textElement("span", t("board_hint_slide", { direction: t(`direction_${direction}`), count: Math.abs(activeHintMove.delta) }))
+        );
       } else {
         const bounds = getSlideBounds(liveVehicles, selectedVehId);
-        const spanMoves = bounds.max - bounds.min;
-        quoteBox.innerHTML = `<strong>Clear a path to the exit</strong><span>${
-          spanMoves > 0
-            ? `Drag car ${selBadge} or click an open spot in its lane.`
-            : `Car ${selBadge} is blocked. Try moving another car first.`
-        }</span>`;
+        quoteBox.replaceChildren(
+          textElement("strong", t("board_exit_goal")),
+          textElement("span", t(bounds.max > bounds.min ? "board_slide_instruction" : "board_blocked", { car: selBadge }))
+        );
       }
     }
 
@@ -925,7 +979,7 @@
         pill.textContent = isHero ? "\u26050" : ch;
         pill.disabled = isBoardSolved;
         pill.setAttribute("aria-pressed", String(vid === selectedVehId));
-        pill.setAttribute("aria-label", isHero ? "Select the red car (0)" : `Select car ${ch}`);
+        pill.setAttribute("aria-label", isHero ? t("board_select_red") : t("board_select_car", { car: ch }));
         pill.addEventListener("click", () => {
           selectedVehId = vid;
           renderPlayableBoard();
@@ -964,7 +1018,7 @@
           if (activeHintMove && activeHintMove.id === selectedVehId && activeHintMove.delta === stopDelta) {
             cell.classList.add("is-hint-target");
           }
-          cell.setAttribute("aria-label", `Slide car ${selBadge} to row ${r + 1}, column ${c + 1}`);
+          cell.setAttribute("aria-label", t("board_move_to", { car: selBadge, row: r + 1, column: c + 1 }));
           cell.addEventListener("click", () => {
             cancelSolutionPlayback();
             applyPlayableMove(selectedVehId, stopDelta);
@@ -1005,7 +1059,11 @@
       badgeEl.className = "veh-badge";
       badgeEl.textContent = isTarget ? `\u2605${badge}` : badge;
       btn.append(cStart, badgeEl, cEnd);
-      btn.setAttribute("aria-label", `${v.id === def.target ? "Red car (0)" : `Car ${badge}`}, ${v.axis === "H" ? "horizontal" : "vertical"}, ${v.len} spaces long`);
+      btn.setAttribute("aria-label", t("board_car_details", {
+        car: isTarget ? `${t("board_red_car")} (0)` : t("board_car", { car: badge }),
+        axis: t(v.axis === "H" ? "board_car_horizontal" : "board_car_vertical"),
+        length: v.len,
+      }));
       btn.setAttribute("aria-pressed", String(v.id === selectedVehId));
 
       let dragStart = null;
@@ -1073,12 +1131,13 @@
     if (!rail || !PLAYABLE_BOARDS.length) return;
 
     rail.replaceChildren();
-    PLAYABLE_BOARDS.forEach((b, idx) => {
+    PLAYABLE_BOARDS.forEach((_, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "board-tab";
-      const label = b.difficulty === "Tutorial" ? getSampleRoundName(b) : `${b.difficulty} ${getSampleRoundName(b)}`;
-      btn.innerHTML = `<strong>${label}</strong><span class="board-tab-par">${b.par} moves to solve</span>`;
+      const par = document.createElement("span");
+      par.className = "board-tab-par";
+      btn.append(document.createElement("strong"), par);
       btn.addEventListener("click", () => loadPlayableBoard(idx));
       rail.appendChild(btn);
     });
@@ -1253,10 +1312,10 @@
     const sBakery = document.getElementById("state-bakery-sign");
     const sSunTzu = document.getElementById("state-suntzu");
     const sGuard = document.getElementById("state-next-guard");
-    if (sBoard) sBoard.textContent = isBakeryLit ? "The red car reaches the exit" : "Slide cars out of the way";
-    if (sBakery) sBakery.textContent = isBakeryLit ? "The windows light up" : "Visit after the round";
-    if (sSunTzu) sSunTzu.textContent = isBakeryLit ? "A quote and a reply" : "Waiting at the bakery";
-    if (sGuard) sGuard.textContent = isBakeryLit ? "See how many moves you took" : "Keep track of your moves";
+    if (sBoard) sBoard.textContent = t(isBakeryLit ? "curb_board_solved" : "curb_board_active");
+    if (sBakery) sBakery.textContent = t(isBakeryLit ? "curb_bakery_solved" : "curb_bakery_active");
+    if (sSunTzu) sSunTzu.textContent = t(isBakeryLit ? "curb_chat_solved" : "curb_chat_active");
+    if (sGuard) sGuard.textContent = t(isBakeryLit ? "curb_summary_solved" : "curb_summary_active");
   }
 
   curbToggleBtn?.addEventListener("click", () => {
@@ -1268,61 +1327,11 @@
   // How to Play Interactive Tabs
   // =========================================================================
   const HELP_CHAPTERS = [
-    {
-      page: "01 / 05",
-      part: "Start",
-      title: "Choose a difficulty",
-      capture: "08-Startup-Four-Tracks",
-      alt: "Difficulty screen with Easy, Medium, Hard, and Extreme",
-      items: [
-        ["Pick a language", "Choose English or Türkçe on the welcome screen, then press Start."],
-        ["Start anywhere", "Choose any of the four difficulties. Select Continue to return to a board you've already started."],
-      ],
-    },
-    {
-      page: "02 / 05",
-      part: "Controls",
-      title: "Slide the cars",
-      capture: "01-Gameplay-Easy-Bakery01",
-      alt: "A puzzle with a clear view of the car markings and the exit",
-      items: [
-        ["Move along a lane", "Drag a car, or press the key on its roof and use the arrow keys."],
-        ["Clear the exit", "Get the red car past the other vehicles. A slide counts as one move, even if it crosses several spaces."],
-      ],
-    },
-    {
-      page: "03 / 05",
-      part: "Help",
-      title: "Practice and hints",
-      capture: "09-Help-Practice-Tutorial",
-      alt: "The practice board beside the in-game guide",
-      items: [
-        ["Practice in Help", "Try moves on a separate board without changing your progress."],
-        ["Get unstuck", "Choose Hint for a suggested move. If you're still stuck, the lightbulb will eventually let you watch the solution."],
-      ],
-    },
-    {
-      page: "04 / 05",
-      part: "Bakery",
-      title: "After a round",
-      capture: "06-Celebration-Juniper-Bakery",
-      alt: "Sun Tzu and the Bakery Lady talk outside the bakery",
-      items: [
-        ["Stop at the bakery", "After the red car gets out, Sun Tzu offers a quote and the Bakery Lady replies."],
-        ["Check your moves", "See how many moves you took, then choose the next round when you're ready."],
-      ],
-    },
-    {
-      page: "05 / 05",
-      part: "Settings",
-      title: "Change the view and settings",
-      capture: "10-Settings-Accessibility",
-      alt: "Game settings for board views, accessibility, and audio",
-      items: [
-        ["Switch views", "Press V for an angled or overhead view, or choose 2D-Simple for wooden blocks."],
-        ["Make the board easier to read", "Try High Contrast, Larger Text, or Reduced Motion in Settings."],
-      ],
-    },
+    { page: "01 / 05", id: "start", part: "guide_start_part", title: "guide_start_title", capture: "08-Startup-Four-Tracks" },
+    { page: "02 / 05", id: "controls", part: "controls", title: "guide_controls_title", capture: "01-Gameplay-Easy-Bakery01" },
+    { page: "03 / 05", id: "help", part: "guide_help_part", title: "guide_help_title", capture: "09-Help-Practice-Tutorial" },
+    { page: "04 / 05", id: "bakery", part: "filter_bakery", title: "fleet_after_a_round", capture: "06-Celebration-Juniper-Bakery" },
+    { page: "05 / 05", id: "settings", part: "guide_settings_part", title: "guide_settings_title", capture: "10-Settings-Accessibility" },
   ];
   let activeHelpIdx = 0;
 
@@ -1341,27 +1350,26 @@
       b.setAttribute("aria-pressed", String(idx === activeHelpIdx));
     });
 
-    if (badgePage) badgePage.textContent = `Guide ${ch.page}`;
-    if (badgePart) badgePart.textContent = ch.part;
-    if (stageTitle) stageTitle.textContent = ch.title;
+    if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
+    if (badgePart) badgePart.textContent = t(ch.part);
+    if (stageTitle) stageTitle.textContent = t(ch.title);
     plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=18`;
-    plateImg.alt = ch.alt;
+    plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
       plateBtn.href = `assets/screenshots/${ch.capture}.png?v=18`;
-      plateBtn.dataset.lightboxTitle = ch.title;
+      plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
     calloutsWrap.replaceChildren();
-    ch.items.forEach(([heading, body]) => {
+    for (const index of [1, 2]) {
       const box = document.createElement("div");
       box.className = "help-callout-item";
-      const h4 = document.createElement("h4");
-      h4.textContent = heading;
-      const p = document.createElement("p");
-      p.textContent = body;
-      box.append(h4, p);
+      box.append(
+        textElement("h4", t(`guide_${ch.id}_heading_${index}`)),
+        textElement("p", t(`guide_${ch.id}_body_${index}`))
+      );
       calloutsWrap.appendChild(box);
-    });
+    }
   }
 
   function initHelpExplorer() {
@@ -1372,7 +1380,11 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "help-tab-btn";
-      btn.innerHTML = `<span class="help-tab-page">${ch.page}</span><span>${ch.title}</span>`;
+      const page = textElement("span", ch.page);
+      page.className = "help-tab-page";
+      const title = textElement("span", t(ch.title));
+      title.dataset.i18n = ch.title;
+      btn.append(page, title);
       btn.addEventListener("click", () => {
         activeHelpIdx = idx;
         renderActiveHelpPage();
@@ -1482,65 +1494,46 @@
     });
   }
 
-  function initVisualStyleShowcase() {
-    const STYLE_MODES = {
-      simple: {
-        badge: "Board view",
-        title: "2D-Simple",
-        desc: "Large wooden blocks replace detailed cars. The puzzle and controls stay the same.",
-        asset: "18-Gameplay-Simple-2D",
-        alt: "Overhead board with large wooden blocks in place of cars",
-      },
-      illustrated: {
-        badge: "Visual style",
-        title: "Illustrated 2.5D",
-        desc: "Painted cars and street tiles replace the sculpted pieces.",
-        asset: "14-Style-Illustrated-25D",
-        alt: "Painted cars on the Illustrated 2.5D board",
-      },
-      hybrid: {
-        badge: "Visual style",
-        title: "Hybrid",
-        desc: "Play on the sculpted street board, then visit an illustrated bakery.",
-        asset: "03-Gameplay-Medium-Crossings",
-        alt: "Numbered 3D cars on the gray street board",
-      },
-      sculpted: {
-        badge: "Visual style",
-        title: "Sculpted 3D",
-        desc: "The cars, streets, and bakery are shown in 3D.",
-        asset: "13-Style-Sculpted-3D",
-        alt: "Sculpted 3D visual style on Medium Round 15",
-      },
-      topdown: {
-        badge: "Board view",
-        title: "Overhead 2D",
-        desc: "Look straight down at the board to see every lane.",
-        asset: "04-Gameplay-TopDown-2D",
-        alt: "Hard Round 25 viewed from above",
-      },
-    };
+  const STYLE_CAPTURES = {
+    simple: "18-Gameplay-Simple-2D",
+    topdown: "04-Gameplay-TopDown-2D",
+    hybrid: "03-Gameplay-Medium-Crossings",
+    sculpted: "13-Style-Sculpted-3D",
+    illustrated: "14-Style-Illustrated-25D",
+  };
+  let activeStyle = "simple";
 
-    const btns = document.querySelectorAll("[data-style-mode]");
+  function renderVisualStyle() {
     const img = document.getElementById("style-showcase-img");
     const link = document.getElementById("style-showcase-link");
+    if (!img || !link) return;
     const badge = document.getElementById("style-showcase-badge");
     const title = document.getElementById("style-showcase-title");
     const desc = document.getElementById("style-showcase-desc");
-    if (!btns.length || !img || !link) return;
+    const asset = STYLE_CAPTURES[activeStyle];
+    const modeTitle = t(`style_${activeStyle}_title`);
+    const boardView = activeStyle === "simple" || activeStyle === "topdown";
+    img.src = `assets/thumbnails/${asset}.webp?v=18`;
+    img.alt = t(`style_${activeStyle}_alt`);
+    link.href = `assets/screenshots/${asset}.png?v=18`;
+    link.dataset.lightboxTitle = modeTitle;
+    if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
+    if (title) title.textContent = modeTitle;
+    if (desc) desc.textContent = t(`style_${activeStyle}_desc`);
+  }
 
+  function initVisualStyleShowcase() {
+    const btns = document.querySelectorAll("[data-style-mode]");
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const mode = STYLE_MODES[btn.dataset.styleMode];
-        if (!mode) return;
+        const mode = btn.dataset.styleMode;
+        if (!Object.hasOwn(STYLE_CAPTURES, mode)) {
+          console.warn("Unsupported MoonCurb board style:", mode);
+          return;
+        }
+        activeStyle = mode;
         btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        img.src = `assets/thumbnails/${mode.asset}.webp?v=18`;
-        img.alt = mode.alt;
-        link.href = `assets/screenshots/${mode.asset}.png?v=18`;
-        link.dataset.lightboxTitle = mode.title;
-        if (badge) badge.textContent = mode.badge;
-        if (title) title.textContent = mode.title;
-        if (desc) desc.textContent = mode.desc;
+        renderVisualStyle();
       });
     });
   }

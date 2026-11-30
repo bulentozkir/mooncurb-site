@@ -20,13 +20,15 @@ The site uses shared CSS and vanilla JavaScript with no build step. Serve the re
 
 Gameplay videos use seekable, fast-start inline MP4s with `preload="none"`. Gallery links open full-resolution PNGs directly when JavaScript is unavailable and open an accessible `<dialog>` lightbox viewer when JavaScript is active. Heavier plates display responsive WebP thumbnails from `assets/thumbnails/`.
 
-The game supports `English` and `Türkçe` in-game. The website starts with English in `assets/js/i18n-data.js` and lazy-loads `assets/js/i18n-translations.js` when another language is chosen or restored. Untranslated content retains `lang="en"`.
+The website's language selector mirrors the 30 locale codes, native labels, order, and reading directions in the Windows game's `LocaleService.SupportedLocales`, including English and Türkçe. English is the default when no preference has been set. A supported `?lang=tr` (or any other locale code) overrides the saved choice. English strings are in [i18n-data.js](./assets/js/i18n-data.js); each other language has a JSON catalog in [locales](./assets/js/locales/) that loads only when selected.
+
+When changing text, keep each catalog's keys and `{placeholders}` in sync with English. Run `python tests/test_locales.py` to check catalog and page references.
 
 Player-facing copy avoids build numbers and implementation details. All seven pages share a labeled Contrast toggle, controls at least 48px tall, strong keyboard focus, and underlined current-page indicators. The header wraps on narrow screens and uses its measured height for anchor offsets. Mobile quick links keep a visible scrollbar, and section highlighting only scrolls that rail horizontally.
 
 The gallery includes the game's welcome screen and art, the 2D-Simple wooden board, gameplay, menus, Help, Settings, and bakery scenes. Capture screenshots in an isolated game copy with separate save data. Full screenshots are 1920×1080, with 768×432 gallery thumbnails and smaller versions of the hero image for narrow screens.
 
-The browser's solution playback starts with an immediate move, then waits three seconds between moves, including under reduced motion. The FAQ works without JavaScript and includes English and Turkish answers. Other languages fall back to English for untranslated answers.
+The browser's solution playback starts with an immediate move, then waits three seconds between moves, including under reduced motion. Without JavaScript, the site still shows its English pages and FAQ. Screenshot text, existing media, and original license notices are not changed by the selector.
 
 This design follows [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under CC BY 4.0.
 
