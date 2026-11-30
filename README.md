@@ -1,14 +1,15 @@
 # MoonCurb · Parking Rush — Website
 
-Static GitHub Pages site for **MoonCurb · Parking Rush**, an offline sliding-block street puzzle for Windows (`x64` and `ARM64`).
+Static GitHub Pages site for **MoonCurb · Parking Rush**, an offline sliding-block street puzzle for Windows.
 
 ## Structure
 
-- `index.html` — Main overview with a gameplay hero still, dated v0.0.2 build notes, 60-second 1080p gameplay trailer and walkthroughs, 432 Hz soundtrack player (`mooncurb.mp3` and `mooncurb-arcade-432hz.mp3`), interactive 396-round atlas, playable 6×6 browser board (mouse drag, keyboard `0–9` / `A–Z`, `1` free hint, solution playback, and grayscale proof), visual style switcher (`Hybrid`, `Sculpted 3D`, `Illustrated 2.5D`, `2D`), Juniper Street Bakery overview, *How to Play* manual, accessibility controls, and gallery.
+- `index.html` — Game overview, recent updates, playable board, guide, and gallery. The board preview includes the new 2D-Simple wooden view.
 - `trailer.html` — Dedicated gameplay trailer watch page with `VideoObject` structured data.
-- `support.html` — Windows requirements, v0.0.2 MSI SHA-256 checksums, save file locations (`%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush`), keyboard shortcuts, hint and Solution Bulb rules, and FAQ.
+- `support.html` — Installation, saved progress, controls, accessibility, and troubleshooting.
+- `faq.html` — A separate page for frequently asked questions, linked from the navigation and Support.
 - `privacy.html` — Offline-only privacy policy (no telemetry, accounts, or ads).
-- `copyright.html` — Copyright, clean-room `fogleman/rush`-inspired generator notice, `[NCS 8BIT] DEAF KEV - Invincible 8bit` (432 Hz) music credit, public-domain Sun Tzu quotes, Unslop CC BY 4.0 credit, trademark notice, and MIT licences for Godot Engine and .NET 8.
+- `copyright.html` — Credits, music and art attributions, and open-source license notices.
 - `robots.txt` and `sitemap.xml` — Crawl guidance and canonical URLs with image and video entries.
 - `site.webmanifest` and `404.html` — Web app manifest and custom `noindex, follow` 404 recovery page.
 - `.nojekyll` — Static GitHub Pages marker.
@@ -19,9 +20,15 @@ The site uses shared CSS and vanilla JavaScript with no build step. Serve the re
 
 Gameplay videos use seekable, fast-start inline MP4s with `preload="none"`. Gallery links open full-resolution PNGs directly when JavaScript is unavailable and open an accessible `<dialog>` lightbox viewer when JavaScript is active. Heavier plates display responsive WebP thumbnails from `assets/thumbnails/`.
 
-The game supports `English` and `Türkçe` in-game; the website starts immediately with English in `assets/js/i18n-data.js` and lazy-loads `assets/js/i18n-translations.js` only when a visitor chooses or previously saved another language. Untranslated technical passages retain `lang="en"`.
+The game supports `English` and `Türkçe` in-game. The website starts with English in `assets/js/i18n-data.js` and lazy-loads `assets/js/i18n-translations.js` when another language is chosen or restored. Untranslated content retains `lang="en"`.
 
-This design pass follows [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under CC BY 4.0.
+Player-facing copy avoids build numbers and implementation details. All seven pages share a labeled Contrast toggle, controls at least 48px tall, strong keyboard focus, and underlined current-page indicators. The header wraps on narrow screens and uses its measured height for anchor offsets. Mobile quick links keep a visible scrollbar, and section highlighting only scrolls that rail horizontally.
+
+The gallery includes the game's welcome screen and art, the 2D-Simple wooden board, gameplay, menus, Help, Settings, and bakery scenes. Capture screenshots in an isolated game copy with separate save data. Full screenshots are 1920×1080, with 768×432 gallery thumbnails and smaller versions of the hero image for narrow screens.
+
+The browser's solution playback starts with an immediate move, then waits three seconds between moves, including under reduced motion. The FAQ works without JavaScript and includes English and Turkish answers. Other languages fall back to English for untranslated answers.
+
+This design follows [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed under CC BY 4.0.
 
 ## Search indexing
 

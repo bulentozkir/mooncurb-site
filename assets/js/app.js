@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=16", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=18", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -13,7 +13,9 @@
     try {
       const saved = localStorage.getItem(STORAGE_LANG);
       if (supported(saved)) return saved;
-    } catch (_) {}
+    } catch (error) {
+      console.warn("The saved language preference could not be loaded.", error);
+    }
     return "en";
   }
 
@@ -79,7 +81,9 @@
     currentLang = code;
     try {
       localStorage.setItem(STORAGE_LANG, code);
-    } catch (_) {}
+    } catch (error) {
+      console.warn("The language preference could not be saved.", error);
+    }
 
     if (updateUrl && window.history && typeof window.history.replaceState === "function") {
       try {
@@ -117,6 +121,18 @@
     inspectRound(selectedRoundIdx);
     renderPlayableBoard();
     renderActiveHelpPage();
+  }
+
+  function initToolbarSize() {
+    const toolbar = document.querySelector(".top-toolbar");
+    if (!toolbar) return;
+    const update = () => {
+      const offset = Math.ceil(toolbar.getBoundingClientRect().height) + 16;
+      document.documentElement.style.setProperty("--toolbar-offset", `${offset}px`);
+    };
+    update();
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(toolbar);
+    else window.addEventListener("resize", update);
   }
 
   function initNavigation() {
@@ -174,7 +190,9 @@
     document.body.classList.toggle("clear-view", enabled);
     try {
       localStorage.setItem(STORAGE_CLEAR, enabled ? "1" : "0");
-    } catch (_) {}
+    } catch (error) {
+      console.warn("The contrast preference could not be saved.", error);
+    }
     document.querySelectorAll("[data-clear-view-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", enabled ? "true" : "false");
       btn.classList.toggle("active", enabled);
@@ -183,7 +201,9 @@
 
   try {
     if (localStorage.getItem(STORAGE_CLEAR) === "1") setClearView(true);
-  } catch (_) {}
+  } catch (error) {
+    console.warn("The contrast preference could not be loaded.", error);
+  }
 
   document.querySelectorAll("[data-clear-view-toggle]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -363,8 +383,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=16", meta: "01 / Gameplay · DEAF KEV — Invincible 8bit (432 Hz)" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", meta: "02 / Opening Menu · Retro Arcade (432 Hz)" },
+      { src: "assets/media/mooncurb.mp3?v=16", meta: "Gameplay music" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", meta: "Opening theme" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -455,7 +475,7 @@
     const list = I18N.atlas[activeTier] || [];
     if (!list.length) return;
     selectedRoundIdx = Math.max(0, Math.min(list.length - 1, idx));
-    const [id, par, vehCount, sceneIdx, hash8, isTwin] = list[selectedRoundIdx];
+    const [, par, vehCount, sceneIdx, , isTwin] = list[selectedRoundIdx];
 
     const numEl = document.getElementById("inspector-num");
     const titleEl = document.getElementById("inspector-title");
@@ -473,9 +493,8 @@
     document.querySelector(`.round-cell[data-index="${selectedRoundIdx}"]`)?.setAttribute("aria-pressed", "true");
 
     numEl.textContent = String(selectedRoundIdx + 1).padStart(2, "0");
-    const twinBadge = isTwin ? " · Jam Twin (shifted blocker)" : "";
-    titleEl.textContent = `${t(`tier_${activeTier}`)} · Round ${selectedRoundIdx + 1} / 99 (${id})${twinBadge}`;
-    metaEl.textContent = `BFS Par ${par} moves · ${vehCount} vehicles · Destination: ${t(`scene_${sceneIdx}`)} · SHA-256 ${hash8}…`;
+    titleEl.textContent = `${t(`tier_${activeTier}`)} · Round ${selectedRoundIdx + 1}${isTwin ? " · Jam Twin" : ""}`;
+    metaEl.textContent = `${par} moves to solve · ${vehCount} vehicles · ${t(`scene_${sceneIdx}`)}`;
   }
 
   function buildRoundCells() {
@@ -485,7 +504,7 @@
     grid.replaceChildren();
 
     list.forEach((entry, idx) => {
-      const [id, par, , sceneIdx, , isTwin] = entry;
+      const [, par, , sceneIdx, , isTwin] = entry;
       const sc = SCENES[sceneIdx] || SCENES[0];
       const btn = document.createElement("button");
       btn.type = "button";
@@ -496,7 +515,7 @@
       btn.dataset.scene = String(sceneIdx);
       btn.style.setProperty("--cell-color", sc.color);
       btn.setAttribute("aria-pressed", String(idx === selectedRoundIdx));
-      btn.setAttribute("aria-label", `${activeTier} Round ${idx + 1} (${id}), Par ${par}${isTwin ? ", Jam Twin" : ""}`);
+      btn.setAttribute("aria-label", `${activeTier} Round ${idx + 1}, ${par} moves to solve${isTwin ? ", Jam Twin" : ""}`);
 
       const numSpan = document.createElement("bdi");
       numSpan.textContent = String(idx + 1).padStart(2, "0");
@@ -604,6 +623,10 @@
   let isAssistedAttempt = false;
   let activeHintMove = null;
   let solutionPlaybackTimer = null;
+
+  function getSampleRoundName(board) {
+    return board.difficulty === "Tutorial" ? "Practice board" : `Round ${Number(board.id.split("-").pop())}`;
+  }
 
   function cancelSolutionPlayback() {
     if (solutionPlaybackTimer !== null) {
@@ -793,7 +816,6 @@
 
     const badgeId = document.getElementById("playable-badge-id");
     const badgeTier = document.getElementById("playable-badge-tier");
-    const badgeHash = document.getElementById("playable-badge-hash");
     const titleEl = document.getElementById("playable-stage-title");
     const movesEl = document.getElementById("playable-moves-val");
     const parEl = document.getElementById("playable-par-val");
@@ -824,9 +846,8 @@
     const movesCount = moveHistory.length;
     const stars = movesCount <= def.par ? "★★★" : movesCount <= def.par + 3 ? "★★☆" : "★☆☆";
 
-    if (badgeId) badgeId.textContent = `${def.id}${def.twin ? ` · Twin of ${def.twin}` : ""}`;
+    if (badgeId) badgeId.textContent = getSampleRoundName(def);
     if (badgeTier) badgeTier.textContent = def.difficulty;
-    if (badgeHash) badgeHash.textContent = `SHA-256 ${def.hash}…`;
     if (titleEl) {
       const sceneMap = {
         "juniper-bakery": "scene_0",
@@ -834,15 +855,15 @@
         "lantern-apothecary": "scene_2",
         "starlight-florist": "scene_3",
       };
-      titleEl.textContent = `${def.id} → ${t(sceneMap[def.scene] || "scene_0")}`;
+      titleEl.textContent = t(sceneMap[def.scene] || "scene_0");
     }
-    if (movesEl) movesEl.textContent = isAssistedAttempt ? `${movesCount} · ast` : String(movesCount);
+    if (movesEl) movesEl.textContent = isAssistedAttempt ? `${movesCount} · assisted` : String(movesCount);
     if (parEl) parEl.textContent = `${def.par} ${stars}`;
     if (vehEl) vehEl.textContent = String(liveVehicles.length);
     if (statusEl) {
       statusEl.textContent = isBoardSolved
-        ? `${stars} Cleared in ${movesCount} (Par ${def.par})`
-        : `Car [${selBadge}] (${selectedVehId})`;
+        ? `Solved in ${movesCount} moves`
+        : selBadge === "0" ? "Red car" : `Car ${selBadge}`;
     }
     if (undoBtn) undoBtn.disabled = moveHistory.length === 0 || isBoardSolved;
     if (redoBtn) redoBtn.disabled = redoHistory.length === 0 || isBoardSolved;
@@ -862,25 +883,26 @@
         const qIdx = activeBoardIdx % QUOTE_COUNT;
         const replyTxt = t(`reply_${qIdx}`, "");
         const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
-        quoteBox.innerHTML = `<strong>Delivery complete · Juniper Street Bakery lit</strong><span>${t(`quote_${qIdx}`)}</span>${
+        quoteBox.innerHTML = `<strong>Delivery complete</strong><span>${t(`quote_${qIdx}`)}</span>${
           replyTxt ? `<span class="baker-reply-line">“${replyTxt}” <cite>${citeTxt}</cite></span>` : ""
         }`;
       } else if (solutionPlaybackTimer !== null && moveHistory.length > 0) {
-        const last = moveHistory[moveHistory.length - 1];
-        const lBadge = badgeByVehId.get(last.id) || "?";
-        const lDelta = last.delta > 0 ? `+${last.delta}` : String(last.delta);
-        quoteBox.innerHTML = `<strong>Watching solution · Move ${moveHistory.length} / ${def.witness.length}</strong><span>Slid [${lBadge}] (${last.id}) ${lDelta}. Next move in 3 seconds…</span>`;
+        quoteBox.innerHTML = `<strong>Solution: move ${movesCount} of ${def.witness.length}</strong><span>Next move in 3 seconds…</span>`;
       } else if (activeHintMove) {
         const hBadge = badgeByVehId.get(activeHintMove.id) || "?";
-        const dirDelta = activeHintMove.delta > 0 ? `+${activeHintMove.delta}` : String(activeHintMove.delta);
-        quoteBox.innerHTML = `<strong>1 Free Hint · Next move: [${hBadge}] (${activeHintMove.id}) ${dirDelta}</strong><span>Click the glowing amber lane cell or press Arrow / Shift+Arrow to slide [${hBadge}].</span>`;
+        const vehicle = liveVehicles.find((v) => v.id === activeHintMove.id);
+        const direction = vehicle?.axis === "H"
+          ? (activeHintMove.delta > 0 ? "right" : "left")
+          : (activeHintMove.delta > 0 ? "down" : "up");
+        const length = Math.abs(activeHintMove.delta);
+        quoteBox.innerHTML = `<strong>Hint: move car ${hBadge}</strong><span>Slide it ${direction} ${length} ${length === 1 ? "space" : "spaces"} to the highlighted spot.</span>`;
       } else {
         const bounds = getSlideBounds(liveVehicles, selectedVehId);
         const spanMoves = bounds.max - bounds.min;
-        quoteBox.innerHTML = `<strong>0–9 &amp; A–Z Easy Car Selector &amp; Drag</strong><span>${
+        quoteBox.innerHTML = `<strong>Clear a path to the exit</strong><span>${
           spanMoves > 0
-            ? `Drag [${selBadge}] (${selectedVehId}) along its lane, click an open stop, press H for 1 free hint, or R to reset.`
-            : `[${selBadge}] (${selectedVehId}) is boxed in—drag or select a blocking car via 0–9 / A–Z, or press H for 1 free hint.`
+            ? `Drag car ${selBadge} or click an open spot in its lane.`
+            : `Car ${selBadge} is blocked. Try moving another car first.`
         }</span>`;
       }
     }
@@ -903,7 +925,7 @@
         pill.textContent = isHero ? "\u26050" : ch;
         pill.disabled = isBoardSolved;
         pill.setAttribute("aria-pressed", String(vid === selectedVehId));
-        pill.setAttribute("aria-label", `Select car ${ch} (${vid})`);
+        pill.setAttribute("aria-label", isHero ? "Select the red car (0)" : `Select car ${ch}`);
         pill.addEventListener("click", () => {
           selectedVehId = vid;
           renderPlayableBoard();
@@ -942,7 +964,7 @@
           if (activeHintMove && activeHintMove.id === selectedVehId && activeHintMove.delta === stopDelta) {
             cell.classList.add("is-hint-target");
           }
-          cell.setAttribute("aria-label", `Slide ${selectedVehId} by ${stopDelta > 0 ? `+${stopDelta}` : stopDelta} to row ${r + 1}, column ${c + 1}`);
+          cell.setAttribute("aria-label", `Slide car ${selBadge} to row ${r + 1}, column ${c + 1}`);
           cell.addEventListener("click", () => {
             cancelSolutionPlayback();
             applyPlayableMove(selectedVehId, stopDelta);
@@ -983,7 +1005,7 @@
       badgeEl.className = "veh-badge";
       badgeEl.textContent = isTarget ? `\u2605${badge}` : badge;
       btn.append(cStart, badgeEl, cEnd);
-      btn.setAttribute("aria-label", `Car ${badge}: ${v.id} (${v.axis === "H" ? "horizontal" : "vertical"}, length ${v.len})`);
+      btn.setAttribute("aria-label", `${v.id === def.target ? "Red car (0)" : `Car ${badge}`}, ${v.axis === "H" ? "horizontal" : "vertical"}, ${v.len} spaces long`);
       btn.setAttribute("aria-pressed", String(v.id === selectedVehId));
 
       let dragStart = null;
@@ -1055,7 +1077,8 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "board-tab";
-      btn.innerHTML = `<strong>${b.id}</strong><span class="board-tab-par">${b.difficulty} · Par ${b.par}</span>`;
+      const label = b.difficulty === "Tutorial" ? getSampleRoundName(b) : `${b.difficulty} ${getSampleRoundName(b)}`;
+      btn.innerHTML = `<strong>${label}</strong><span class="board-tab-par">${b.par} moves to solve</span>`;
       btn.addEventListener("click", () => loadPlayableBoard(idx));
       rail.appendChild(btn);
     });
@@ -1230,10 +1253,10 @@
     const sBakery = document.getElementById("state-bakery-sign");
     const sSunTzu = document.getElementById("state-suntzu");
     const sGuard = document.getElementById("state-next-guard");
-    if (sBoard) sBoard.textContent = isBakeryLit ? "Cleared · Red car exits east" : "Active 6×6 board only";
-    if (sBakery) sBakery.textContent = isBakeryLit ? "Windows lit · Open" : "Hidden while solving";
-    if (sSunTzu) sSunTzu.textContent = isBakeryLit ? "Two-balloon exchange" : "Waiting on the sidewalk";
-    if (sGuard) sGuard.textContent = isBakeryLit ? "Held Enter will not skip" : "1 free hint · Solution Bulb";
+    if (sBoard) sBoard.textContent = isBakeryLit ? "The red car reaches the exit" : "Slide cars out of the way";
+    if (sBakery) sBakery.textContent = isBakeryLit ? "The windows light up" : "Visit after the round";
+    if (sSunTzu) sSunTzu.textContent = isBakeryLit ? "A quote and a reply" : "Waiting at the bakery";
+    if (sGuard) sGuard.textContent = isBakeryLit ? "See how many moves you took" : "Keep track of your moves";
   }
 
   curbToggleBtn?.addEventListener("click", () => {
@@ -1247,57 +1270,57 @@
   const HELP_CHAPTERS = [
     {
       page: "01 / 05",
-      part: "START SCREEN",
-      title: "Four open 99-round tracks",
-      plate: "assets/help/help-startup.png?v=16",
+      part: "Start",
+      title: "Choose a difficulty",
+      capture: "08-Startup-Four-Tracks",
+      alt: "Difficulty screen with Easy, Medium, Hard, and Extreme",
       items: [
-        ["Start on any difficulty", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all open from the first launch, with a Continue button and live save summary."],
-        ["Quick toggles and gamepad play", "Adjust Audio, Contrast, and Text 1.25× right on the Start screen, or navigate with D-Pad / Stick, A (Play), B (Close), X (Help), and Y (Settings)."],
-        ["Top bar shortcuts", "Help, Settings, Copyrights, and the English / Türkçe switch sit in the top bar, with tooltips on every button."],
+        ["Pick a language", "Choose English or Türkçe on the welcome screen, then press Start."],
+        ["Start anywhere", "Choose any of the four difficulties. Select Continue to return to a board you've already started."],
       ],
     },
     {
       page: "02 / 05",
-      part: "CAR CONTROLS",
-      title: "Selecting and sliding vehicles",
-      plate: "assets/help/help-intersection.png?v=16",
+      part: "Controls",
+      title: "Slide the cars",
+      capture: "01-Gameplay-Easy-Bakery01",
+      alt: "A puzzle with a clear view of the car markings and the exit",
       items: [
-        ["Direct 0–9 and A–Z selection", "Press 0 for the red sports car (★0) or 1–9 and A–Z for blocking vehicles, matching the roof badges and bottom Select car bar."],
-        ["Mouse drag or keyboard arrows", "Drag any vehicle along its lane, click an open stop, press Arrows to move 1 cell, or hold Shift + Arrows to slide to the farthest open stop."],
-        ["Hints, Solution Bulb, and Ctrl+R", "Press H for one free single-move hint per round and Ctrl+R to reset immediately. The top-bar Solution Bulb unlocks at 29, 99, 199, or 299 moves."],
+        ["Move along a lane", "Drag a car, or press the key on its roof and use the arrow keys."],
+        ["Clear the exit", "Get the red car past the other vehicles. A slide counts as one move, even if it crosses several spaces."],
       ],
     },
     {
       page: "03 / 05",
-      part: "2D & 2.5D VIEW",
-      title: "2D default camera and 2-column Help guide",
-      plate: "assets/help/help-tutorial.png?v=16",
+      part: "Help",
+      title: "Practice and hints",
+      capture: "09-Help-Practice-Tutorial",
+      alt: "The practice board beside the in-game guide",
       items: [
-        ["2D default, 2.5D on demand (V / LB / RB)", "Boards open in overhead 2D Top-Down by default for clear sightlines; press V or gamepad LB/RB anytime to switch to angled 2.5D without moving any car."],
-        ["Two-column Help guide and practice board", "The Help overlay pairs an isolated 4-step practice board with a side-by-side reference for mouse, touch, keyboard, gamepad, hints, and bakery dialogue."],
-        ["Clear sightlines", "Three-cell buses stay low enough in 2.5D that empty tiles and smaller cars behind them remain visible and clickable."],
+        ["Practice in Help", "Try moves on a separate board without changing your progress."],
+        ["Get unstuck", "Choose Hint for a suggested move. If you're still stuck, the lightbulb will eventually let you watch the solution."],
       ],
     },
     {
       page: "04 / 05",
-      part: "BAKERY SCENE",
-      title: "Juniper Street Bakery and EN/TR dialogue",
-      plate: "assets/help/help-celebration.png?v=16",
+      part: "Bakery",
+      title: "After a round",
+      capture: "06-Celebration-Juniper-Bakery",
+      alt: "Sun Tzu and the Bakery Lady talk outside the bakery",
       items: [
-        ["Clearing the east exit", "Moving the red sports car out of Row 3 transitions straight to Juniper Street Bakery as the car pulls up to the curb."],
-        ["398 EN/TR Sun Tzu and Bakery Lady exchanges", "Sun Tzu speaks a quote from The Art of War and the Bakery Lady answers 3 seconds later (click or press A to reveal early), translated in both English and Türkçe with murmur voices."],
-        ["Held-Enter protection", "Holding Enter at the end of a round will not accidentally skip the celebration or your move summary."],
+        ["Stop at the bakery", "After the red car gets out, Sun Tzu offers a quote and the Bakery Lady replies."],
+        ["Check your moves", "See how many moves you took, then choose the next round when you're ready."],
       ],
     },
     {
       page: "05 / 05",
-      part: "SETTINGS",
-      title: "Visual styles, language, and live save summary",
-      plate: "assets/help/help-settings.png?v=16",
+      part: "Settings",
+      title: "Change the view and settings",
+      capture: "10-Settings-Accessibility",
+      alt: "Game settings for board views, accessibility, and audio",
       items: [
-        ["Three visual styles and Language", "Choose Hybrid (default), Sculpted 3D, or Illustrated 2.5D and switch English / Türkçe directly in Settings without resetting your board."],
-        ["Per-track progress and audio sliders", "See cleared counts on every track button, adjust Music and SFX separately, and toggle High Contrast, Reduced Motion, or Larger Text (1.25×)."],
-        ["Full screen, Esc, and F11", "The game opens in Full screen. Press Esc with no modal open to switch to a maximized window, and F11 to return to Full screen."],
+        ["Switch views", "Press V for an angled or overhead view, or choose 2D-Simple for wooden blocks."],
+        ["Make the board easier to read", "Try High Contrast, Larger Text, or Reduced Motion in Settings."],
       ],
     },
   ];
@@ -1321,11 +1344,11 @@
     if (badgePage) badgePage.textContent = `Guide ${ch.page}`;
     if (badgePart) badgePart.textContent = ch.part;
     if (stageTitle) stageTitle.textContent = ch.title;
-    plateImg.src = ch.plate;
-    plateImg.alt = `${ch.title} — MoonCurb How to Play Plate`;
+    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=18`;
+    plateImg.alt = ch.alt;
     if (plateBtn) {
-      plateBtn.href = ch.plate;
-      plateBtn.dataset.lightboxTitle = `How to Play (${ch.page}) — ${ch.title}`;
+      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=18`;
+      plateBtn.dataset.lightboxTitle = ch.title;
     }
 
     calloutsWrap.replaceChildren();
@@ -1336,7 +1359,6 @@
       h4.textContent = heading;
       const p = document.createElement("p");
       p.textContent = body;
-      if (currentLang !== "en") box.lang = "en";
       box.append(h4, p);
       calloutsWrap.appendChild(box);
     });
@@ -1462,37 +1484,40 @@
 
   function initVisualStyleShowcase() {
     const STYLE_MODES = {
+      simple: {
+        badge: "Board view",
+        title: "2D-Simple",
+        desc: "Large wooden blocks replace detailed cars. The puzzle and controls stay the same.",
+        asset: "18-Gameplay-Simple-2D",
+        alt: "Overhead board with large wooden blocks in place of cars",
+      },
       illustrated: {
-        badge: "Style 03 · Illustrated 2.5D",
-        title: "Illustrated 2.5D: painted pieces and tiles",
-        desc: "Replaces the 3D car bodies with painted fastback, sedan, van, and bus artwork over painted asphalt tiles while keeping the same controls and markings.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=16",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=16",
-        alt: "Illustrated 2.5D visual style showing painted vehicles over painted asphalt tiles",
+        badge: "Visual style",
+        title: "Illustrated 2.5D",
+        desc: "Painted cars and street tiles replace the sculpted pieces.",
+        asset: "14-Style-Illustrated-25D",
+        alt: "Painted cars on the Illustrated 2.5D board",
       },
       hybrid: {
-        badge: "Style 01 · Hybrid (Default)",
-        title: "Hybrid: sculpted board and illustrated scenes",
-        desc: "The default style. Combines the sculpted 3D street board during play with illustrated Start and Juniper Street Bakery scenes.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=16",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=16",
-        alt: "Hybrid visual style showing numbered 3D vehicles on the matte gray intersection",
+        badge: "Visual style",
+        title: "Hybrid",
+        desc: "Play on the sculpted street board, then visit an illustrated bakery.",
+        asset: "03-Gameplay-Medium-Crossings",
+        alt: "Numbered 3D cars on the gray street board",
       },
       sculpted: {
-        badge: "Style 02 · Sculpted 3D",
-        title: "Sculpted 3D: procedural scenes throughout",
-        desc: "Uses the sculpted 3D street board along with procedural 3D framing for the Start and Bakery screens.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=16",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=16",
+        badge: "Visual style",
+        title: "Sculpted 3D",
+        desc: "The cars, streets, and bakery are shown in 3D.",
+        asset: "13-Style-Sculpted-3D",
         alt: "Sculpted 3D visual style on Medium Round 15",
       },
       topdown: {
-        badge: "Camera · 2D Top-Down (Default)",
-        title: "2D overhead view (default)",
-        desc: "MoonCurb opens boards in 2D Top-Down by default for instant lane reading. Press V or gamepad LB/RB anytime to switch to angled 2.5D without moving a piece.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=16",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=16",
-        alt: "Default overhead 2D board view on Hard Round 25",
+        badge: "Board view",
+        title: "Overhead 2D",
+        desc: "Look straight down at the board to see every lane.",
+        asset: "04-Gameplay-TopDown-2D",
+        alt: "Hard Round 25 viewed from above",
       },
     };
 
@@ -1509,9 +1534,9 @@
         const mode = STYLE_MODES[btn.dataset.styleMode];
         if (!mode) return;
         btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        img.src = mode.thumb;
+        img.src = `assets/thumbnails/${mode.asset}.webp?v=18`;
         img.alt = mode.alt;
-        link.href = mode.full;
+        link.href = `assets/screenshots/${mode.asset}.png?v=18`;
         link.dataset.lightboxTitle = mode.title;
         if (badge) badge.textContent = mode.badge;
         if (title) title.textContent = mode.title;
@@ -1532,7 +1557,7 @@
       syncBackBtn();
     }
 
-    if (!navLinks.length || !("IntersectionObserver" in window)) return;
+    if (!navLinks.length) return;
     const sectionIds = [...new Set(navLinks.map((a) => a.dataset.navSection))];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length) return;
@@ -1546,7 +1571,11 @@
         if (match) {
           link.setAttribute("aria-current", "location");
           if (link.classList.contains("quick-nav-link") && link.offsetParent !== null) {
-            link.scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+            const rail = link.parentElement;
+            const itemBounds = link.getBoundingClientRect();
+            const railBounds = rail.getBoundingClientRect();
+            if (itemBounds.left < railBounds.left) rail.scrollLeft += itemBounds.left - railBounds.left;
+            else if (itemBounds.right > railBounds.right) rail.scrollLeft += itemBounds.right - railBounds.right;
           }
         } else {
           link.removeAttribute("aria-current");
@@ -1554,18 +1583,28 @@
       });
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.4] }
-    );
-    sections.forEach((sec) => observer.observe(sec));
+    let queued = false;
+    const updateActive = () => {
+      queued = false;
+      const toolbar = document.querySelector(".top-toolbar");
+      const readingLine = (toolbar?.getBoundingClientRect().bottom || 0) + 48;
+      const current = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= readingLine && bounds.bottom > readingLine;
+      });
+      setActive(current?.id || "");
+    };
+    const scheduleUpdate = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(updateActive);
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    updateActive();
   }
 
+  initToolbarSize();
   initNavigation();
   initScrollSpyAndBackToTop();
   initStoreHighlight();
