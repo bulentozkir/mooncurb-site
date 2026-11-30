@@ -1,16 +1,16 @@
-# MoonCurb · Parking Rush — Official GitHub Pages Website
+# MoonCurb · Parking Rush — Website
 
-Official static GitHub Pages showcase for **MoonCurb · Parking Rush** — an offline 2.5D tactile street diorama sliding-block puzzle for Windows (`x64` & `ARM64`, `396` solver-verified `6×6` intersections across `Easy`, `Medium`, `Hard`, and `Extreme`, `0–9` & `A–Z` Easy Car Selector, smooth on-demand `2.5D / 2D` camera switching, Juniper Street Bakery celebrations, spoken Sun Tzu quotes, and an original `432 Hz` score).
+Static GitHub Pages site for **MoonCurb · Parking Rush**, an offline sliding-block street puzzle for Windows (`x64` and `ARM64`).
 
 ## Structure
 
-- `index.html` — Main showcase with an in-game Hybrid matte mid-gray (`#7A8089`) hero still, dated v0.0.2 development notes with Golden Solution Bulb (`29 / 99 / 199 / 299` moves) thresholds, two-voice Sun Tzu & Bakery Lady Night Dispatch ticker, on-demand 1080p gameplay trailer and shortest-witness walkthroughs, dual 432 Hz soundtrack player (`mooncurb.mp3` & `mooncurb-arcade-432hz.mp3`), interactive 396-round campaign atlas, playable 6×6 browser intersection with spatial graph-colored CVD-verified Okabe-Ito palette, `0–9` / `A–Z` car selector, `Shift+Arrow` full-lane sliding, `1` free optimal BFS Hint (`H`), step-by-step Solution Bulb playback, live Grayscale Proof (`G`), Undo/Redo, and instant Reset (`R`), interactive 4-mode visual style & camera switcher (`Hybrid`, `Sculpted 3D`, `Illustrated 2.5D`, `2D Top-Down`), Juniper Street Bakery dialogue cast medallions, interactive *How to Play* manual, accessibility guide, and 18-plate gallery.
-- `trailer.html` — Dedicated English gameplay trailer watch page with native playback and `VideoObject` structured data.
-- `support.html` — Player Support, Windows `x64` & `ARM64` system requirements, local save file locations (`%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush`), `1` free Hint (`H`) & Golden Solution Bulb (`29 / 99 / 199 / 299` moves) rules, `Ctrl+R` instant reset, `0–9` & `A–Z` car selector, `V` (`2.5D / 2D`), `Esc` / `F11` window shortcuts, and FAQ.
-- `privacy.html` — Privacy Policy (100% offline play, zero telemetry, zero accounts, local-only saves).
-- `copyright.html` — Original work (`© 2026 Bulent Ozkir`), clean-room `fogleman/rush`-inspired C# puzzle generator provenance, `[NCS 8BIT] DEAF KEV - Invincible 8bit` (`432 Hz`) gameplay music attribution, `398` curated public-domain Sun Tzu quotes, Unslop CC BY 4.0 credit, independent trademark disclaimer, and MIT licences for Godot Engine and .NET 8.
-- `robots.txt` and `sitemap.xml` — Crawl guidance and canonical public URLs with image and video entries.
-- `site.webmanifest` and `404.html` — Web app manifest (icons, screenshots, theme metadata) and custom `noindex, follow` 404 recovery page for GitHub Pages.
+- `index.html` — Main overview with a gameplay hero still, dated v0.0.2 build notes, 60-second 1080p gameplay trailer and walkthroughs, 432 Hz soundtrack player (`mooncurb.mp3` and `mooncurb-arcade-432hz.mp3`), interactive 396-round atlas, playable 6×6 browser board (mouse drag, keyboard `0–9` / `A–Z`, `1` free hint, solution playback, and grayscale proof), visual style switcher (`Hybrid`, `Sculpted 3D`, `Illustrated 2.5D`, `2D`), Juniper Street Bakery overview, *How to Play* manual, accessibility controls, and gallery.
+- `trailer.html` — Dedicated gameplay trailer watch page with `VideoObject` structured data.
+- `support.html` — Windows requirements, v0.0.2 MSI SHA-256 checksums, save file locations (`%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush`), keyboard shortcuts, hint and Solution Bulb rules, and FAQ.
+- `privacy.html` — Offline-only privacy policy (no telemetry, accounts, or ads).
+- `copyright.html` — Copyright, clean-room `fogleman/rush`-inspired generator notice, `[NCS 8BIT] DEAF KEV - Invincible 8bit` (432 Hz) music credit, public-domain Sun Tzu quotes, Unslop CC BY 4.0 credit, trademark notice, and MIT licences for Godot Engine and .NET 8.
+- `robots.txt` and `sitemap.xml` — Crawl guidance and canonical URLs with image and video entries.
+- `site.webmanifest` and `404.html` — Web app manifest and custom `noindex, follow` 404 recovery page.
 - `.nojekyll` — Static GitHub Pages marker.
 
 ## Site presentation

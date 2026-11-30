@@ -124,12 +124,12 @@
     ]
   }
   </script>
-  <link rel="icon" type="image/png" sizes="44x44" href="assets/logos/MoonCurb-Logo-44x44.png?v=12">
-  <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=12">
-  <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=12">
-  <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=12">
+  <link rel="icon" type="image/png" sizes="44x44" href="assets/logos/MoonCurb-Logo-44x44.png?v=13">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=13">
+  <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=13">
+  <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=13">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=12">
+  <link rel="stylesheet" href="assets/css/styles.css?v=13">
 </head>
 <body data-page="support">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -137,7 +137,7 @@
   <header class="top-toolbar" role="banner">
     <div class="toolbar-inner">
       <a href="./" class="brand-link" aria-label="MoonCurb Home">
-        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=12" alt="" class="brand-crest" width="32" height="32">
+        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=13" alt="" class="brand-crest" width="32" height="32">
         <span>MoonCurb</span>
       </a>
 
@@ -172,7 +172,7 @@
     </div>
   </header>
 
-  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=12" preload="none"></audio>
+  <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=13" preload="none"></audio>
 
   <main id="main-content">
     <section class="doc-hero">
@@ -215,47 +215,46 @@
               <div>3012ba5434db4c87eb0591e6c18a5277f563182839f6dc771116e95147a14191  MoonCurb-0.0.2-x64.msi</div>
               <div>9010802ecc4ab76d076aa000ab38029de8e3139248ebc3095e6ed90703801646  MoonCurb-0.0.2-arm64.msi</div>
             </div>
-            <p style="margin-block-start:12px"><a href="./#get-mooncurb">Find MoonCurb on the Microsoft Store</a> or <a href="trailer.html">watch the 60-second gameplay trailer</a>.</p>
+            <p class="doc-after-list"><a href="./#get-mooncurb">Find MoonCurb on the Microsoft Store</a> or <a href="trailer.html">watch the 60-second gameplay trailer</a>.</p>
           </article>
 
           <article class="temple-frame doc-card" id="save-files">
-            <h2>MoonCurb save files and crash-safe recovery</h2>
+            <h2>Save files and local backups</h2>
             <p>
-              MoonCurb writes all progress, personal best records, active board states, language choices, and settings locally on your PC using a write-through atomic protocol (<code>.tmp</code> → <code>save.json.bak</code> → <code>save.json</code>) verified by HMAC-SHA256:
+              MoonCurb saves your progress, best move counts, active boards, language, and settings locally on your PC, keeping a backup copy in case of power loss:
             </p>
             <ul>
               <li><strong>Folder:</strong> <code>%APPDATA%\Godot\app_userdata\MoonCurb - Parking Rush</code></li>
-              <li><strong>Primary Save:</strong> <code>save.json</code></li>
-              <li><strong>Crash-Safe Backup:</strong> <code>save.json.bak</code> (automatically restored if <code>save.json</code> is ever interrupted during power loss)</li>
+              <li><strong>Primary save:</strong> <code>save.json</code></li>
+              <li><strong>Backup:</strong> <code>save.json.bak</code> (restored automatically if <code>save.json</code> is damaged)</li>
             </ul>
             <p>
-              Progress is tracked independently across <strong>Easy</strong>, <strong>Medium</strong>, <strong>Hard</strong>, and <strong>Extreme</strong>, so switching tracks in <strong>Settings</strong> never overwrites an unfinished round on another track.
+              Progress is saved separately for <strong>Easy</strong>, <strong>Medium</strong>, <strong>Hard</strong>, and <strong>Extreme</strong>, so switching tracks in <strong>Settings</strong> never overwrites an unfinished round.
             </p>
           </article>
 
           <article class="temple-frame doc-card" id="accessibility-help">
-            <h2>0–9 &amp; A–Z car selector, camera modes, and shortcuts</h2>
+            <h2>Controls, views, and accessibility</h2>
             <ul>
-              <li><kbd>0</kbd> — Immediately selects the crimson hero sports car (<code>★0</code>, marked with twin white racing stripes and a glowing gold roof beacon) on every round across all four tracks and the tutorial.</li>
-              <li><kbd>1–9</kbd> &amp; <kbd>A–Z</kbd> — Direct Easy Car Selector matching each vehicle's 3D roof badge and the bottom WCAG AAA <strong>Select car</strong> pill bar; pressing <kbd>Arrow</kbd> keys moves the selected car immediately by 1 cell, while <kbd>Shift</kbd> + <kbd>Arrow</kbd> slides all the way to the farthest open cell along its lane.</li>
-              <li><kbd>V</kbd> (or the top-bar <strong>2.5D / 2D</strong> button) — Smoothly switches the board between the <code>57°</code> <strong>2.5D tactile street diorama</strong> and an overhead <strong>2D top-down</strong> schematic.</li>
-              <li><kbd>Esc</kbd> — Closes an open overlay (<em>Help</em>, <em>Settings</em>, <em>Copyrights</em>, or <em>Restart</em> confirmation) or cancels an uncommitted move preview; otherwise switches from Full screen to a <strong>Windows Maximized</strong> window.</li>
-              <li><kbd>F11</kbd> — Returns to <strong>Full screen</strong> mode from any screen (also available under <strong>Settings → Display &amp; accessibility</strong>).</li>
-              <li><kbd>Ctrl</kbd>+<kbd>R</kbd> — Resets the active round <strong>immediately</strong> to its starting position (Move <code>0</code>) at any time without a confirmation prompt, while plain <kbd>R</kbd> opens a confirmation dialog if moves &gt; 0.</li>
-              <li><kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>, <kbd>H</kbd> — Unlimited <strong>Undo</strong> and <strong>Redo</strong>, plus <strong>1 free single-move Hint per round</strong> (rebindable under <strong>Settings → Keyboard shortcuts</strong>).</li>
-              <li><strong>Spatial graph-colored Okabe-Ito design, Visual styles &amp; universal tooltips:</strong> Switch in <strong>Settings → Display &amp; accessibility → Visual style</strong> between <strong>Hybrid</strong> (default sculpted 3D board + illustrated Startup/Bakery), <strong>Sculpted 3D</strong>, and <strong>Illustrated 2.5D</strong> (painted fastback, sedan, van, and bus pieces over painted asphalt tiles) without moving a piece. On the neutral matte mid-gray board (<code>#7A8089</code>, High Contrast <code>#6C727C</code>), deterministic spatial graph-coloring assigns 8 luminance-staggered Okabe-Ito fills (WCAG <code>&ge; 3:1</code> vs <code>#111318</code>) and 7 non-hero geometric patterns so adjacent or same-lane vehicles never collide.</li>
+              <li><kbd>0</kbd> selects the red sports car (<code>★0</code>) on any round or tutorial board.</li>
+              <li><kbd>1–9</kbd> and <kbd>A–Z</kbd> select blocking vehicles to match each roof badge and the bottom <strong>Select car</strong> bar. <kbd>Arrow</kbd> keys move 1 cell immediately; <kbd>Shift</kbd> + <kbd>Arrow</kbd> slides to the farthest open cell in that lane.</li>
+              <li><kbd>V</kbd> (or the top-bar <strong>2.5D / 2D</strong> button) switches between the angled 2.5D view and an overhead 2D view without moving any car.</li>
+              <li><kbd>Esc</kbd> closes an open modal (<em>Help</em>, <em>Settings</em>, <em>Copyrights</em>, or <em>Restart</em>) or drops from Full screen to a maximized Windows window. <kbd>F11</kbd> returns to Full screen.</li>
+              <li><kbd>Ctrl</kbd> + <kbd>R</kbd> resets the current round straight to Move 0. Plain <kbd>R</kbd> asks for confirmation once you have made a move.</li>
+              <li><kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes, <kbd>Ctrl</kbd> + <kbd>Y</kbd> redoes, and <kbd>H</kbd> shows your free single-move hint. All gameplay keys can be rebound in <strong>Settings → Keyboard shortcuts</strong>.</li>
+              <li><strong>Settings → Display &amp; accessibility:</strong> Switch visual styles (Hybrid, Sculpted 3D, or Illustrated 2.5D), turn on High Contrast, Reduced Motion, or Larger Text (1.25×), or switch between English and Türkçe. Every vehicle uses colorblind-safe Okabe-Ito colors, distinct surface patterns, dark borders, and directional arrows.</li>
             </ul>
           </article>
 
           <article class="temple-frame doc-card" id="hint-help">
-            <h2>1 Free Hint, Golden Solution Bulb &amp; Jam Twins</h2>
-            <p>All <strong>396 campaign intersections</strong> (<code>4 × 99</code> across Easy, Medium, Hard, and Extreme, plus <code>1</code> standalone Help practice board) have their verified optimal breadth-first search solutions recorded in <code>mooncurb-solutions.json</code>. Every round gives you <strong>1 free single-move Hint</strong> (<kbd>H</kbd>), and a <strong>Show Me Solution</strong> golden lightbulb icon unlocks in the top menu bar once you reach that round’s move threshold:</p>
-            <div class="bulb-thresholds" aria-label="Show Me Solution lightbulb unlock thresholds">
+            <h2>Hints, Golden Solution Bulb, and Jam Twins</h2>
+            <p>All 396 campaign rounds (99 each in Easy, Medium, Hard, and Extreme) plus the standalone Help practice board have their shortest solutions stored in <code>mooncurb-solutions.json</code>. Each round includes one free single-move hint (<kbd>H</kbd>), and the <strong>Show Me Solution</strong> lightbulb unlocks in the top bar once you reach that track's move count:</p>
+            <div class="bulb-thresholds" aria-label="Show Me Solution unlock thresholds">
               <div class="bulb-head">
                 <svg class="bulb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M9 18h6m-5 3h4M12 2a7 7 0 0 0-4 12.75c.64.46 1 1.19 1 1.98V18h6v-1.27c0-.79.36-1.52 1-1.98A7 7 0 0 0 12 2Z"/>
                 </svg>
-                <span>Show Me Solution Unlock Thresholds (cumulative moves on that round)</span>
+                <span>Show Me Solution unlocks per round at</span>
               </div>
               <div class="bulb-grid">
                 <div class="bulb-pill"><strong>29 moves</strong><span>Easy</span></div>
@@ -265,23 +264,23 @@
               </div>
             </div>
             <ul>
-              <li><strong>1 Free Hint (<kbd>H</kbd>):</strong> Computes and highlights <code>1</code> optimal BFS slide from your live board state once per round.</li>
-              <li><strong>Golden Solution Bulb:</strong> Strictly hidden until you reach <code>29 / 99 / 199 / 299</code> moves on that specific round (persisted in <code>save.json</code>); clicking it resets to Move <code>0</code> and plays back the recorded optimal solution step-by-step.</li>
-              <li><strong>Multi-cell slides &amp; Jam Twins:</strong> Any uninterrupted slide along an <code>X</code> or <code>Z</code> lane counts as <strong>1 move</strong>; <strong>Jam Twins</strong> shift one non-goal blocker by <code>1</code> cell to rewrite the route.</li>
-              <li><strong>Assisted vs. Unassisted Best:</strong> Using <strong>Undo</strong>, <strong>Hint</strong>, or <strong>Show Me Solution</strong> marks the attempt <em>assisted</em> for <strong>Unassisted Best</strong> tracking, while never blocking progress or celebrations.</li>
+              <li>Press <kbd>H</kbd> or click <strong>Hint</strong> to highlight one optimal next move from your current board position (once per round).</li>
+              <li>Once unlocked, clicking the top-bar lightbulb resets the board to Move 0 and plays back the recorded shortest solution step by step.</li>
+              <li>Sliding a car several cells along the same lane counts as 1 move. Jam Twin rounds reuse the same vehicles with one blocker shifted by a single cell.</li>
+              <li>Using Undo, Hint, or Show Me Solution marks that clear as <em>assisted</em> for Unassisted Best tracking, without blocking progress.</li>
             </ul>
-            <p><a href="./#playable">Try a live 6×6 intersection, 1 Free Hint, and Solution playback on the home page</a>.</p>
+            <p><a href="./#playable">Try a 6×6 board, Hint, and Solution playback on the home page</a>.</p>
           </article>
 
           <article class="temple-frame doc-card" id="troubleshooting">
             <h2>Troubleshooting and contact</h2>
-            <h3>Returning to desktop window controls</h3>
+            <h3>Switching back to a normal window</h3>
             <p>
-              MoonCurb starts in borderless Full screen so the nocturnal skyline and intersection fill your display cleanly. Press <kbd>Esc</kbd> on the startup or puzzle screen to switch immediately to a standard Windows Maximized window with title-bar buttons, or press <kbd>F11</kbd> to return to Full screen.
+              MoonCurb opens in Full screen. Press <kbd>Esc</kbd> on the start or puzzle screen to drop to a maximized Windows window with standard title-bar controls, and press <kbd>F11</kbd> to return to Full screen.
             </p>
             <h3>Audio muted or quiet</h3>
             <p>
-              Open <strong>Settings → Audio</strong> to verify that neither <strong>Mute music</strong> nor <strong>Mute sound effects</strong> is checked and adjust the independent volume sliders for the 432 Hz soundtrack and procedural sound effects.
+              Open <strong>Settings → Audio</strong> to check that <strong>Mute music</strong> and <strong>Mute sound effects</strong> are off, and adjust the volume sliders.
             </p>
             <h3>Contact the Developer &amp; Report Issues</h3>
             <p>
@@ -331,7 +330,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="./" class="brand-link">
-        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=12" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
+        <img src="assets/logos/MoonCurb-Logo-44x44.png?v=13" alt="MoonCurb Icon" class="brand-crest" width="34" height="34" loading="lazy" decoding="async">
         <span class="brand-wordmark">
           <span>MoonCurb</span>
           <span class="brand-sub" data-i18n="subtitle_game">MoonCurb — a 2.5D nocturnal street puzzle by Habvil Studios.</span>
@@ -350,7 +349,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=12" defer></script>
-  <script src="assets/js/app.js?v=12" defer></script>
+  <script src="assets/js/i18n-data.js?v=13" defer></script>
+  <script src="assets/js/app.js?v=13" defer></script>
 </body>
 </html>

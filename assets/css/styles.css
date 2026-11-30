@@ -470,13 +470,13 @@ select {
 .update-copy ul { margin-block: 12px; padding-inline-start: 20px; }
 .update-copy li + li { margin-block-start: 8px; }
 
-/* Golden Solution Bulb Thresholds & Hint Strip */
+/* Golden Solution Bulb thresholds strip (flat, border-divided) */
 .bulb-thresholds {
-  margin-block: 14px;
+  margin-block: 16px;
   padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 44%, var(--line));
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--deep)), var(--deep));
+  background: var(--deep);
 }
 .bulb-head {
   display: flex;
@@ -485,32 +485,28 @@ select {
   margin-block-end: 10px;
   color: var(--text);
   font-size: .875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .bulb-icon {
-  flex: 0 0 18px;
-  inline-size: 18px;
-  block-size: 18px;
+  flex: 0 0 16px;
+  inline-size: 16px;
+  block-size: 16px;
   color: var(--accent);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 48%, transparent));
 }
 .bulb-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
 }
 .bulb-pill {
   display: grid;
   gap: 2px;
-  padding: 7px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
-  text-align: center;
+  padding: 4px 10px;
+  border-inline-start: 1px solid var(--line);
 }
+.bulb-pill:first-child { border-inline-start: 0; padding-inline-start: 0; }
 .bulb-pill strong {
-  color: var(--accent);
-  font: 700 .9375rem/1.15 var(--mono);
+  color: var(--text);
+  font: 600 .9375rem/1.2 var(--mono);
   font-variant-numeric: tabular-nums;
 }
 .bulb-pill span {
@@ -968,7 +964,8 @@ body.clear-view .street-vehicle {
   color: var(--on-accent);
 }
 .street-vehicle.is-hinted {
-  box-shadow: 0 0 0 2px var(--accent), 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent);
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
 }
 .street-cell.is-stop.is-hint-target {
   border-color: var(--accent);
@@ -1185,25 +1182,22 @@ a.enemy-portrait-wrap {
 }
 .portrait-card {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: start;
   gap: 16px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--plate-radius);
-  background: var(--panel);
+  padding-block: 16px;
+  border-block-start: 1px solid var(--line);
 }
 .portrait-avatar {
-  inline-size: 96px;
-  block-size: 96px;
-  border: 2px solid color-mix(in srgb, var(--accent) 62%, var(--line));
-  border-radius: 50%;
+  inline-size: 88px;
+  block-size: 88px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   object-fit: cover;
   background: var(--deep);
-  box-shadow: 0 6px 16px #0009;
 }
 .portrait-card h3 { font-size: 1.0625rem; margin-block: 2px 4px; }
-.portrait-card p { color: var(--secondary); font-size: .875rem; }
+.portrait-card p { color: var(--secondary); font-size: .925rem; }
 
 .relics-grid, .engine-proofs-grid, .voices-grid, .cast-grid { margin-block-start: 24px; }
 .relic-card, .proof-card, .cast-card, .voice-card {
@@ -1285,25 +1279,22 @@ body.grayscale-proof :is(#playable-board-wrap, #selector-strip, .palette-swatche
 }
 .baker-reply-line {
   margin-block-start: 10px;
-  padding: 9px 12px;
-  border: 1px solid #F2B84B80;
-  border-inline-start: 3px solid #F2B84B;
-  border-radius: 6px;
-  background: #183042;
-  color: #FFF5CC;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--astral);
+  color: var(--secondary);
   font-size: .925rem;
   line-height: 1.45;
 }
 .baker-reply-line cite {
-  color: #F5D076;
+  color: var(--muted);
   font-style: normal;
-  font-weight: 600;
 }
 body.clear-view .baker-reply-line {
-  background: #0B1B29;
-  border-color: #FFE066;
-  color: #ffffff;
+  border-inline-start-color: var(--accent);
+  color: var(--text);
 }
+.doc-figure { margin-block-start: 16px; }
+.doc-after-list { margin-block-start: 12px; }
 .sha-list {
   margin-block-start: 10px;
   padding: 10px 12px;
@@ -1530,6 +1521,8 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .bestiary-banners, .logos-trio, .diorama-track, .scene-list, .playable-meters, .bulb-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .bulb-grid { gap: 10px 0; }
+  .bulb-pill:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
   .boards-rail, .help-tabs-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .round-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .recovery-survey { inline-size: min(70%, 280px); }

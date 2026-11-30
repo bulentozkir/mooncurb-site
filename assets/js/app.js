@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=12", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=13", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -247,8 +247,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=12", meta: "01 / Gameplay Score · DEAF KEV — Invincible 8bit (432 Hz, [NCS 8BIT])" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=12", meta: "02 / Opening Menu Theme · MoonCurb Retro Arcade (432 Hz, Original)" },
+      { src: "assets/media/mooncurb.mp3?v=13", meta: "01 / Gameplay · DEAF KEV — Invincible 8bit (432 Hz)" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=13", meta: "02 / Opening Menu · Retro Arcade (432 Hz)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -1098,10 +1098,10 @@
     const sBakery = document.getElementById("state-bakery-sign");
     const sSunTzu = document.getElementById("state-suntzu");
     const sGuard = document.getElementById("state-next-guard");
-    if (sBoard) sBoard.textContent = isBakeryLit ? "Cleared · East exit roll-off" : "Active 6×6 intersection only";
-    if (sBakery) sBakery.textContent = isBakeryLit ? "Warm tungsten spill · Open" : "Hidden until round clears";
-    if (sSunTzu) sSunTzu.textContent = isBakeryLit ? "Speech balloon & lip-sync" : "Waiting on night sidewalk";
-    if (sGuard) sGuard.textContent = isBakeryLit ? "Held-Enter guard active" : "1 Free Hint · 29/99/199/299 Bulb";
+    if (sBoard) sBoard.textContent = isBakeryLit ? "Cleared · Red car exits east" : "Active 6×6 board only";
+    if (sBakery) sBakery.textContent = isBakeryLit ? "Windows lit · Open" : "Hidden while solving";
+    if (sSunTzu) sSunTzu.textContent = isBakeryLit ? "Two-balloon exchange" : "Waiting on the sidewalk";
+    if (sGuard) sGuard.textContent = isBakeryLit ? "Held Enter will not skip" : "1 free hint · Solution Bulb";
   }
 
   curbToggleBtn?.addEventListener("click", () => {
@@ -1115,57 +1115,57 @@
   const HELP_CHAPTERS = [
     {
       page: "01 / 05",
-      part: "INK GLASS STARTUP",
-      title: "Balanced 4-Track Stage & Universal Tooltips",
-      plate: "assets/help/help-startup.png?v=12",
+      part: "START SCREEN",
+      title: "Four open 99-round tracks",
+      plate: "assets/help/help-startup.png?v=13",
       items: [
-        ["Centered Ink-glass track cards & amber divider", "Four balanced 99-round track cards (Easy, Medium, Hard, Extreme) float over the twilight skyline with independent saved progress across 16:9, 16:10, and ultrawide displays."],
-        ["Isometric miniature previews & Copyrights modal", "Each card previews your active or next 6×6 intersection (Play, Resume, Replay), while Help, Settings, Copyrights, and English / Türkçe sit cleanly in the top utility bar."],
-        ["Localized tooltips on every button", "Every interactive button across Startup, Gameplay, Selector pills, Celebration, Help, Settings, and Copyrights includes localized English and Türkçe tooltips."],
+        ["Start on any difficulty", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all open from the first launch, each with separate saved progress."],
+        ["Live board previews", "Each card shows your current or next 6×6 intersection and switches between Play, Resume, and Replay automatically."],
+        ["Top bar shortcuts", "Help, Settings, Copyrights, and the English / Türkçe switch sit in the top bar, with tooltips on every button."],
       ],
     },
     {
       page: "02 / 05",
-      part: "OKABE-ITO & ★0",
-      title: "Okabe-Ito Patterns, Double Borders & Axis Chevrons",
-      plate: "assets/help/help-intersection.png?v=12",
+      part: "CAR CONTROLS",
+      title: "Selecting and sliding vehicles",
+      plate: "assets/help/help-intersection.png?v=13",
       items: [
-        ["★0 hero beacon & 8 surface patterns", "Key 0 always selects the ★0 crimson hero car; cars 1–9 and A–Z combine Okabe-Ito & Paul Tol colors with 8 geometric roof patterns, double borders, and < > axis chevrons."],
-        ["Instant Arrow, Shift+Arrow & lane drag", "Drag along X/Z lanes or press Arrows (1 cell) and Shift + Arrows (full lane) against low-glare matte asphalt and a hazard-striped EXIT gate."],
-        ["1 Free Hint (H), Solution Bulb & Ctrl+R", "Get 1 free single-move BFS hint per round, instant Ctrl+R level reset, and a top-bar Golden Solution Bulb after 29 / 99 / 199 / 299 moves."],
+        ["Direct 0–9 and A–Z selection", "Press 0 for the red sports car (★0) or 1–9 and A–Z for blocking vehicles, matching the roof badges and bottom Select car bar."],
+        ["Mouse drag or keyboard arrows", "Drag any vehicle along its lane, click an open stop, press Arrows to move 1 cell, or hold Shift + Arrows to slide to the farthest open stop."],
+        ["Hints, Solution Bulb, and Ctrl+R", "Press H for one free single-move hint per round and Ctrl+R to reset immediately. The top-bar Solution Bulb unlocks at 29, 99, 199, or 299 moves."],
       ],
     },
     {
       page: "03 / 05",
-      part: "2.5D <-> 2D & HELP",
-      title: "On-Demand 2D View, 4-Step Pips & PBR Normals",
-      plate: "assets/help/help-tutorial.png?v=12",
+      part: "2.5D & 2D VIEW",
+      title: "Camera toggle and practice tutorial",
+      plate: "assets/help/help-tutorial.png?v=13",
       items: [
-        ["Smooth 2.5D <-> 2D switch (V) & PBR normals", "Press V or click 2.5D / 2D to tween smoothly between 57° isometric diorama and overhead 2D schematic with procedural tangent-space PBR asphalt and brick normal maps."],
-        ["4-step tutorial pips & anti-occlusion", "The Help overlay guides select → slide → undo → exit with 4 progress pips and a recessed compact diorama where 0.56u buses never hide neighboring cars."],
-        ["Articulated pedestrians & expressive drivers", "Drivers turn their heads when steering and shake on blocked honks; hatted sidewalk pedestrians walk with articulated legs and wave both arms on clear."],
+        ["Switch between 2.5D and 2D (V)", "Press V or click 2.5D / 2D in the top bar to switch between the angled 2.5D street view and an overhead 2D view without moving any car."],
+        ["4-step practice board", "The Help overlay walks through selecting, sliding, undoing, and exiting on an isolated board without touching campaign saves."],
+        ["Clear sightlines", "Three-cell buses stay low enough that empty tiles and smaller cars behind them remain visible and clickable."],
       ],
     },
     {
       page: "04 / 05",
-      part: "398 SUN TZU QUOTES",
-      title: "Bakery Arrival & Auto-Fit 398-Quote Balloon",
-      plate: "assets/help/help-celebration.png?v=12",
+      part: "BAKERY SCENE",
+      title: "Juniper Street Bakery and dialogue",
+      plate: "assets/help/help-celebration.png?v=13",
       items: [
-        ["EXIT sparkle burst & left-to-right arrival", "Clearing (2, 4) triggers a golden-emerald EXIT arch sparkle burst as ★0 departs, then cuts to ★0 braking with a double headlight blink outside Juniper Street Bakery."],
-        ["398 two-voice banter exchanges", "Master Sun Tzu delivers 398 non-repeating Art of War quotes on warm parchment, answered by the Bakery Lady in a midnight-teal & cream-gold balloon (1.48× soprano voice)."],
-        ["432 Hz audio context & held-Enter guard", "Pairs the upbeat 432 Hz opening arcade theme on Startup with the 432 Hz gameplay score; held Enter never skips the celebration."],
+        ["Clearing the east exit", "Moving the red sports car out of Row 3 transitions straight to Juniper Street Bakery as the car pulls up to the curb."],
+        ["398 Sun Tzu and Bakery Lady exchanges", "Sun Tzu speaks a quote from The Art of War and the Bakery Lady answers in a second balloon, drawn from a non-repeating 398-quote deck."],
+        ["Held-Enter protection", "Holding Enter at the end of a round will not accidentally skip the celebration or your move summary."],
       ],
     },
     {
       page: "05 / 05",
-      part: "INK SETTINGS CARDS",
-      title: "Nested Settings Cards, Amber Sliders & Window Modes",
-      plate: "assets/help/help-settings.png?v=12",
+      part: "SETTINGS",
+      title: "Visual styles, audio, and window mode",
+      plate: "assets/help/help-settings.png?v=13",
       items: [
-        ["Live Difficulty & Board View cards", "Switch between Easy, Medium, Hard, and Extreme or toggle 2.5D Isometric / 2D Top-down inside structured Ink section cards while preserving mid-board saves."],
-        ["Bespoke curb-amber audio sliders", "Independent Music and Sound effects sliders with circular ringed knobs control the 432 Hz score and procedural SFX."],
-        ["Full screen, Esc & F11", "Launches in Full screen; pressing Esc with no modal open drops cleanly to a Windows Maximized window, and F11 returns to Full screen."],
+        ["Three visual styles", "Choose Hybrid (default), Sculpted 3D, or Illustrated 2.5D under Settings → Display & accessibility without resetting your board."],
+        ["Independent volume sliders", "Adjust or mute Music and Sound effects separately, and toggle High Contrast, Reduced Motion, or Larger Text (1.25×)."],
+        ["Full screen, Esc, and F11", "The game opens in Full screen. Press Esc with no modal open to switch to a maximized window, and F11 to return to Full screen."],
       ],
     },
   ];
@@ -1331,36 +1331,36 @@
   function initVisualStyleShowcase() {
     const STYLE_MODES = {
       illustrated: {
-        badge: "Visual Style 03 · Illustrated 2.5D",
-        title: "Illustrated 2.5D: Painted Pieces & Court Tiles",
-        desc: "Replaces the 3D car bodies with transparent painted fastback, sedan, van, and bus artwork enameled in the Okabe-Ito palette with 8 geometric markings, tiled over painted asphalt.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=12",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=12",
-        alt: "Illustrated 2.5D visual style showing painted fastback, sedan, van, and bus pieces over painted asphalt tiles",
+        badge: "Style 03 · Illustrated 2.5D",
+        title: "Illustrated 2.5D: painted pieces and tiles",
+        desc: "Replaces the 3D car bodies with painted fastback, sedan, van, and bus artwork over painted asphalt tiles while keeping the same controls and markings.",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=13",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=13",
+        alt: "Illustrated 2.5D visual style showing painted vehicles over painted asphalt tiles",
       },
       hybrid: {
-        badge: "Visual Style 01 · Hybrid (Default)",
-        title: "Hybrid: Sculpted 3D Street + Illustrated Scenes",
-        desc: "The default shipping balance: pairs the sculpted 3D tabletop street board during play with illustrated Startup and Juniper Street Bakery roadster-arrival & portrait scenes.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=12",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=12",
-        alt: "Hybrid visual style showing Okabe-Ito patterned sculpted 3D vehicles, normal-mapped brick corners, and color-coded selector pills",
+        badge: "Style 01 · Hybrid (Default)",
+        title: "Hybrid: sculpted board and illustrated scenes",
+        desc: "The default style. Combines the sculpted 3D street board during play with illustrated Start and Juniper Street Bakery scenes.",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=13",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=13",
+        alt: "Hybrid visual style showing numbered 3D vehicles on the matte gray intersection",
       },
       sculpted: {
-        badge: "Visual Style 02 · Sculpted 3D (PBR)",
-        title: "Sculpted 3D: Beveled ArrayMesh & Procedural Scenes",
-        desc: "Uses the sculpted beveled ArrayMesh board with tangent-space PBR normal maps for weathered asphalt and brick masonry plus procedural framing scenes across Startup and Bakery.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=12",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=12",
-        alt: "Sculpted 3D PBR visual style showing tangent-space normal-mapped brick and weathered asphalt with Okabe-Ito 3D vehicles",
+        badge: "Style 02 · Sculpted 3D",
+        title: "Sculpted 3D: procedural scenes throughout",
+        desc: "Uses the sculpted 3D street board along with procedural 3D framing for the Start and Bakery screens.",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=13",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=13",
+        alt: "Sculpted 3D visual style on Medium Round 15",
       },
       topdown: {
-        badge: "Camera Mode · 2D Top-Down (Press V)",
-        title: "Independent 2D Overhead Camera",
-        desc: "Visual style and camera are independent: press V or click 2.5D / 2D to tween smoothly from 57° isometric to 89.85° overhead without moving a single piece.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=12",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=12",
-        alt: "On-demand 2D top-down camera mode showing Okabe-Ito geometric patterns and 0-9 / A-C roof badges",
+        badge: "Camera · 2D Top-Down (Press V)",
+        title: "2D overhead view",
+        desc: "Press V or click 2.5D / 2D in the top bar to switch from the angled 2.5D camera to a flat overhead view without moving a piece.",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=13",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=13",
+        alt: "Overhead 2D board view on Hard Round 25",
       },
     };
 
