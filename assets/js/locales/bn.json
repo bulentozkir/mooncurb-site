@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "অন্য গাড়িগুলো সরিয়ে লাল গাড়িটিকে জুনিপার স্ট্রিট বেকারিতে পৌঁছানোর পথ করে দিন। MoonCurb Windows 10 ও 11-এ অফলাইনে চলে।",
   "trailer_try_a_board_in_your_browser": "ব্রাউজারে একটি বোর্ডে খেলে দেখুন",
   "trailer_browse_the_396_puzzles": "396টি ধাঁধা ঘুরে দেখুন",
-  "trailer_view_screenshots_and_artwork": "স্ক্রিনশট ও আঁকা ছবি দেখুন"
+  "trailer_view_screenshots_and_artwork": "স্ক্রিনশট ও আঁকা ছবি দেখুন",
+  "stat_languages": "ভাষা",
+  "update_replay_heading": "আনলক হওয়া রাউন্ড আবার খেলুন",
+  "update_replay_body": "খেলার সময় লেভেল বাছাইয়ের মেনু খুলে শেষ করা রাউন্ড আবার খেলুন বা পরের আনলক হওয়া রাউন্ড শুরু করুন। তার পরের রাউন্ডগুলো লক থাকে।",
+  "update_access_body": "সহায়তা ও সেটিংসে বড় ও উচ্চ-কনট্রাস্ট লেখা ব্যবহার করা হয়েছে। সেটিংসে সংগীত ও সাউন্ড এফেক্ট আলাদাভাবে সমন্বয় করুন।",
+  "update_languages_alt": "MoonCurb-এর ভাষা নির্বাচনের পর্দায় ৩০টি বিকল্পই দেখা যাচ্ছে",
+  "update_select_language": "ভাষা নির্বাচন করুন",
+  "update_languages_body": "30টি ভাষা · ইন্টারফেস, সহায়তা, সেটিংস ও জুনিপার স্ট্রিট বেকারি সংলাপ"
 }

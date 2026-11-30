@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en-US" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,8 +103,9 @@
           "value": 1
         },
         "inLanguage": [
-          "en",
-          "tr"
+          "en-US", "ja", "ko", "es-419", "pt-BR", "de", "fr-FR", "hi", "id", "ar",
+          "zh-Hant", "es-ES", "it", "ru", "tr", "vi", "th", "pl", "en-GB", "nl",
+          "zh-Hans", "fil", "ms", "uk", "sv", "fr-CA", "pt-PT", "bn", "ta", "cs"
         ],
         "author": {
           "@id": "https://bulentozkir.github.io/mooncurb-site/#author"
@@ -140,6 +141,8 @@
         ],
         "screenshot": [
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/17-Game-Introduction.png",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-language-selector.webp",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/10-Settings-Accessibility.png",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/14-Style-Illustrated-25D.png",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/15-Solution-Bulb-Unlocked.png",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/03-Gameplay-Medium-Crossings.png",
@@ -152,8 +155,9 @@
           "Angled, overhead, and simplified wooden board views",
           "Mouse, keyboard, touch, and gamepad controls",
           "One free hint per round and step-by-step solutions",
-          "High contrast, larger text, and reduced motion options",
-          "Play offline in English or Turkish"
+          "Replay completed rounds or start the next unlocked round from the level picker",
+          "High-contrast Help and Settings, larger text, and reduced motion options",
+          "Play offline in 30 languages, with English (US) as the default"
         ]
       }
     ]
@@ -163,7 +167,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=18">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=18">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=21">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link" data-i18n="missing_skip_to_main_content">Skip to main content</a>
@@ -197,8 +201,8 @@
           </nav>
         </details>
         <label class="language-picker" hidden>
-          <span class="sr-only" data-i18n="btn_lang">Language</span>
-          <select id="site-language"><option value="en">English</option></select>
+          <span data-i18n="btn_lang">Language</span>
+          <select id="site-language"><option value="en-US">English (US)</option></select>
         </label>
         <button type="button" class="hud-btn toolbar-contrast" data-clear-view-toggle aria-pressed="false" data-i18n="toolbar_contrast">Contrast</button>
         <a href="#get-mooncurb" class="section-link toolbar-store"><span class="toolbar-store-label" data-i18n="msstore_label">Microsoft Store</span></a>
@@ -229,7 +233,7 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -252,14 +256,14 @@
         </div>
 
         <figure class="hero-plate">
-          <img src="assets/screenshots/hero-intersection-768.webp?v=18"
-            srcset="assets/screenshots/hero-intersection-480.webp?v=18 480w, assets/screenshots/hero-intersection-768.webp?v=18 768w, assets/screenshots/hero-intersection-1440.webp?v=18 1440w"
+          <img src="assets/art/intro-street-768.webp"
+            srcset="assets/art/intro-street-480.webp 480w, assets/art/intro-street-768.webp 768w, assets/art/intro-street-1440.webp 1440w"
             sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 92vw, (max-width: 1344px) 53vw, 706px"
-            alt="Cars blocking the red car's path in an angled view of Medium Round 15"
-            width="768" height="432" fetchpriority="high" data-i18n-alt="alt_cars_blocking_the_red_car_s_path_in_an">
+            alt="The red car, exit gate, and bakery on Juniper Street at night"
+            width="768" height="432" fetchpriority="high" data-i18n-alt="alt_the_red_car_exit_gate_and_bakery_on">
           <figcaption>
-            <strong data-i18n="home_medium_round_15_hybrid_style">Medium Round 15 · Hybrid style</strong>
-            <span class="plate-kind" data-i18n="gameplay_still">In-game screenshot</span>
+            <strong data-i18n="scene_0">Juniper Street Bakery</strong>
+            <span class="plate-kind" data-i18n="filter_art">Artwork</span>
           </figcaption>
         </figure>
       </div>
@@ -284,8 +288,8 @@
           <div class="stat-label" data-i18n="stat_quotes">Sun Tzu quotes</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num">2</div>
-          <div class="stat-label" data-i18n="stat_tuning">Soundtracks</div>
+          <div class="stat-num">30</div>
+          <div class="stat-label" data-i18n="stat_languages">Languages</div>
         </div>
         <div class="stat-card">
           <div class="stat-num">0</div>
@@ -297,25 +301,27 @@
     <section class="section update-section" id="game-update" aria-labelledby="update-title">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow" data-i18n="update_game_update">Game update · <time datetime="2026-11-30" data-i18n-slot="november_30_2026" data-i18n="update_november_30_2026">November 30, 2026</time></p>
-          <h2 class="section-title" id="update-title" data-i18n="update_a_new_welcome_screen">A new welcome screen</h2>
+          <p class="eyebrow"><time datetime="2026-11-30" data-i18n="update_november_30_2026">November 30, 2026</time></p>
+          <h2 class="section-title" id="update-title" data-i18n="home_game_update">Game update</h2>
         </div>
         <div class="update-grid">
           <figure class="update-plate">
-            <a href="assets/screenshots/17-Game-Introduction.png?v=18" data-lightbox-title="MoonCurb welcome screen" data-i18n-lightbox-title="update_mooncurb_welcome_screen">
-              <img src="assets/screenshots/update-introduction.webp?v=18" width="960" height="540" decoding="async"
-                alt="MoonCurb welcome screen with a red Start button and English and Turkish language choices" data-i18n-alt="alt_mooncurb_welcome_screen_with_a_red">
+            <a href="assets/screenshots/game-language-selector.webp" data-lightbox-title="Select language" data-i18n-lightbox-title="update_select_language">
+              <img src="assets/thumbnails/game-language-selector.webp" width="768" height="432" loading="lazy" decoding="async"
+                alt="MoonCurb language picker showing all 30 choices" data-i18n-alt="update_languages_alt">
             </a>
-            <figcaption class="gallery-caption" data-i18n="update_choose_a_language_before_you_start">Choose a language before you start.</figcaption>
+            <figcaption class="gallery-caption" data-i18n="update_languages_body">30 languages · Interface, Help, Settings &amp; Juniper Street Bakery dialogue</figcaption>
           </figure>
           <div class="update-copy">
-            <p data-i18n="update_pick_english_or_t_rk_e_on_the_welcome">Choose a language on the welcome screen. Then choose a difficulty or continue where you left off.</p>
-            <ul>
-              <li data-i18n="update_try_2d_simple_for_large_wooden_blocks">Try 2D-Simple for large wooden blocks instead of detailed cars.</li>
-              <li data-i18n="update_the_view_button_shows_which_board_view">The view button shows which board view comes next.</li>
-              <li data-i18n="update_after_a_round_read_sun_tzu_and_the">After a round, read Sun Tzu and the Bakery Lady's exchange in your chosen language.</li>
-            </ul>
-            <a href="#gallery" data-i18n="update_see_the_new_screenshots">See the new screenshots</a>
+            <div class="update-feature">
+              <h3 data-i18n="update_replay_heading">Replay unlocked rounds</h3>
+              <p data-i18n="update_replay_body">Use the level picker while playing to revisit completed rounds or start the next unlocked one. Later rounds stay locked.</p>
+            </div>
+            <div class="update-feature">
+              <h3 data-i18n="support_controls_and_accessibility">Controls and accessibility</h3>
+              <p data-i18n="update_access_body">Help and Settings use larger, high-contrast text. Adjust music and sound effects separately in Settings.</p>
+            </div>
+            <a class="btn-secondary" href="#gallery" data-i18n="update_see_the_new_screenshots">See the new screenshots</a>
           </div>
         </div>
       </div>
@@ -359,9 +365,9 @@
 
         <div class="temple-frame trailer-stage">
           <video id="trailer-video" class="trailer-video" controls playsinline preload="none" muted
-            poster="assets/media/trailer-poster.webp?v=16" width="960" height="540" aria-label="MoonCurb gameplay trailer" data-i18n-aria-label="aria_mooncurb_gameplay_trailer">
-            <source src="assets/media/trailer.mp4?v=16" type="video/mp4">
-            <a href="assets/media/trailer.mp4?v=16" data-i18n="watch_trailer">Watch trailer</a>
+            poster="assets/media/trailer-poster.webp?v=21" width="960" height="540" aria-label="MoonCurb gameplay trailer" data-i18n-aria-label="aria_mooncurb_gameplay_trailer">
+            <source src="assets/media/trailer.mp4?v=21" type="video/mp4">
+            <a href="assets/media/trailer.mp4?v=21" data-i18n="watch_trailer">Watch trailer</a>
           </video>
           <p class="media-error" id="trailer-error" role="status" hidden data-i18n="trailer_could_not_play_the_trailer">Could not play the trailer. <a href="trailer.html" data-i18n-slot="open_the_gameplay" data-i18n="trailer_open_the_gameplay_trailer_page">Open the gameplay trailer page</a>.</p>
           <div class="audio-deck">
@@ -848,8 +854,18 @@
         </div>
 
         <div class="gallery-grid" data-viewer-group>
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/17-Game-Introduction.png?v=18" data-lightbox-title="MoonCurb welcome screen" data-i18n-lightbox-title="update_mooncurb_welcome_screen">
-            <img class="gallery-thumb" src="assets/thumbnails/17-Game-Introduction.webp?v=18" alt="MoonCurb welcome screen with the Start button and language choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_welcome_screen_with_the_start">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/game-language-selector.webp" data-lightbox-title="Select language" data-i18n-lightbox-title="update_select_language">
+            <img class="gallery-thumb" src="assets/thumbnails/game-language-selector.webp" alt="MoonCurb language picker showing all 30 choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="update_languages_alt">
+            <div class="gallery-caption"><strong data-i18n="update_select_language">Select language</strong></div>
+          </a>
+
+          <a class="gallery-item" data-category="art" href="assets/art/art-bakery-arrival.webp" data-lightbox-title="Juniper Street Bakery" data-i18n-lightbox-title="scene_0">
+            <img class="gallery-thumb" src="assets/art/art-bakery-arrival.webp" alt="Red sports car" width="708" height="296" loading="lazy" decoding="async" data-i18n-alt="fleet_red_sports_car">
+            <div class="gallery-caption"><strong data-i18n="scene_0">Juniper Street Bakery</strong><span data-i18n="filter_art">Artwork</span></div>
+          </a>
+
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/17-Game-Introduction.png?v=21" data-lightbox-title="MoonCurb welcome screen" data-i18n-lightbox-title="update_mooncurb_welcome_screen">
+            <img class="gallery-thumb" src="assets/thumbnails/17-Game-Introduction.webp?v=21" alt="MoonCurb welcome screen with the Start button and language choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_welcome_screen_with_the_start">
             <div class="gallery-caption"><strong data-i18n="gallery_welcome_screen">Welcome screen</strong></div>
           </a>
 
@@ -908,8 +924,8 @@
             <div class="gallery-caption"><strong data-i18n="gallery_high_contrast">High Contrast</strong><span data-i18n="gallery_hard_round_12">Hard Round 12</span></div>
           </a>
 
-          <a class="gallery-item" data-category="bakery" href="assets/screenshots/06-Celebration-Juniper-Bakery.png?v=18" data-lightbox-title="Juniper Street Bakery" data-i18n-lightbox-title="celebration_title">
-            <img class="gallery-thumb" src="assets/thumbnails/06-Celebration-Juniper-Bakery.webp?v=18" alt="Juniper Street Bakery at night with dialogue from Sun Tzu and the Bakery Lady" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_juniper_street_bakery_at_night_with_2">
+          <a class="gallery-item" data-category="bakery" href="assets/screenshots/06-Celebration-Juniper-Bakery.png?v=21" data-lightbox-title="Juniper Street Bakery" data-i18n-lightbox-title="celebration_title">
+            <img class="gallery-thumb" src="assets/thumbnails/06-Celebration-Juniper-Bakery.webp?v=21" alt="Juniper Street Bakery at night with dialogue from Sun Tzu and the Bakery Lady" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_juniper_street_bakery_at_night_with_2">
             <div class="gallery-caption"><strong data-i18n="celebration_title">Juniper Street Bakery</strong><span data-i18n="fleet_after_a_round">After a round</span></div>
           </a>
 
@@ -928,13 +944,13 @@
             <div class="gallery-caption"><strong data-i18n="guide_start_title">Choose a difficulty</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/09-Help-Practice-Tutorial.png?v=18" data-lightbox-title="How to play — practice board" data-i18n-lightbox-title="gallery_how_to_play_practice_board">
-            <img class="gallery-thumb" src="assets/thumbnails/09-Help-Practice-Tutorial.webp?v=18" alt="Help screen with a practice board beside the instructions" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_help_screen_with_a_practice_board">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/09-Help-Practice-Tutorial.png?v=21" data-lightbox-title="How to play — practice board" data-i18n-lightbox-title="gallery_how_to_play_practice_board">
+            <img class="gallery-thumb" src="assets/thumbnails/09-Help-Practice-Tutorial.webp?v=21" alt="Help screen with a practice board beside the instructions" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_help_screen_with_a_practice_board">
             <div class="gallery-caption"><strong data-i18n="practice_board">Practice board</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/10-Settings-Accessibility.png?v=18" data-lightbox-title="Settings — controls, audio, and accessibility" data-i18n-lightbox-title="gallery_settings_controls_audio_and">
-            <img class="gallery-thumb" src="assets/thumbnails/10-Settings-Accessibility.webp?v=18" alt="Settings with language buttons, audio sliders, and accessibility options" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_settings_with_language_buttons_audio">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/10-Settings-Accessibility.png?v=21" data-lightbox-title="Settings — controls, audio, and accessibility" data-i18n-lightbox-title="gallery_settings_controls_audio_and">
+            <img class="gallery-thumb" src="assets/thumbnails/10-Settings-Accessibility.webp?v=21" alt="Game settings for board views, accessibility, and audio" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_settings_alt">
             <div class="gallery-caption"><strong data-i18n="guide_settings_part">Settings</strong></div>
           </a>
 
@@ -1211,7 +1227,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=19" defer></script>
-  <script src="assets/js/app.js?v=19" defer></script>
+  <script src="assets/js/i18n-data.js?v=21" defer></script>
+  <script src="assets/js/app.js?v=21" defer></script>
 </body>
 </html>

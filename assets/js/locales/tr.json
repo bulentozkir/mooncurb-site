@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "Kırmızı aracın Juniper Sokağı Fırını'na ulaşması için diğer araçları kaydırıp yolu açın. MoonCurb, Windows 10 ve 11'de çevrimdışı oynanır.",
   "trailer_try_a_board_in_your_browser": "Tarayıcınızda bir tahta deneyin",
   "trailer_browse_the_396_puzzles": "396 bulmacaya göz atın",
-  "trailer_view_screenshots_and_artwork": "Ekran görüntülerini ve çizimleri görün"
+  "trailer_view_screenshots_and_artwork": "Ekran görüntülerini ve çizimleri görün",
+  "stat_languages": "Dil",
+  "update_replay_heading": "Açılan turları yeniden oynayın",
+  "update_replay_body": "Oyun sırasında seviye seçiciyi açıp tamamladığınız bir tura dönebilir veya sıradaki açık tura başlayabilirsiniz. Sonraki turlar kilitli kalır.",
+  "update_access_body": "Yardım ve Ayarlar’da daha büyük, yüksek kontrastlı yazılar kullanılır. Ayarlar’dan müziği ve ses efektlerini ayrı ayrı ayarlayabilirsiniz.",
+  "update_languages_alt": "MoonCurb’ün 30 seçeneği de gösteren dil seçicisi",
+  "update_select_language": "Dil seçin",
+  "update_languages_body": "30 dil · Arayüz, Yardım, Ayarlar ve Juniper Sokağı Fırını diyalogları"
 }

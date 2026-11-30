@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "बाकी गाड़ियों को खिसकाकर रास्ता खाली करें, ताकि लाल गाड़ी जुनिपर स्ट्रीट बेकरी तक पहुँच सके। MoonCurb Windows 10 और 11 पर बिना इंटरनेट चलता है।",
   "trailer_try_a_board_in_your_browser": "अपने ब्राउज़र में एक बोर्ड आज़माएँ",
   "trailer_browse_the_396_puzzles": "396 पहेलियाँ देखें",
-  "trailer_view_screenshots_and_artwork": "स्क्रीनशॉट और चित्र देखें"
+  "trailer_view_screenshots_and_artwork": "स्क्रीनशॉट और चित्र देखें",
+  "stat_languages": "भाषाएँ",
+  "update_replay_heading": "अनलॉक राउंड दोबारा खेलें",
+  "update_replay_body": "खेलते समय स्तर चयन खोलें और पूरे हो चुके राउंड दोबारा खेलें या अगला खुला राउंड शुरू करें। उसके बाद के राउंड लॉक रहते हैं।",
+  "update_access_body": "सहायता और सेटिंग्स में बड़े और ज़्यादा स्पष्ट अक्षर हैं। सेटिंग्स में संगीत और ध्वनि प्रभावों की आवाज़ अलग-अलग समायोजित करें।",
+  "update_languages_alt": "MoonCurb की भाषा चयन स्क्रीन, जिसमें सभी 30 विकल्प हैं",
+  "update_select_language": "भाषा चुनें",
+  "update_languages_body": "30 भाषाएं · इंटरफ़ेस, सहायता, सेटिंग्स और जूनिपर स्ट्रीट बेकरी संवाद"
 }

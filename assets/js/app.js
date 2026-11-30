@@ -1,5 +1,18 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
+  const DEFAULT_LANG = "en-US";
+  const LEGACY_LOCALES = new Map([
+    ["en", DEFAULT_LANG],
+    ["es", "es-419"],
+    ["pt", "pt-BR"],
+    ["fr", "fr-FR"],
+    ["zh", "zh-Hans"],
+    ["zh-cn", "zh-Hans"],
+    ["zh-tw", "zh-Hant"],
+    ["tl", "fil"],
+  ]);
+  const languageByCode = new Map(I18N.languages.map((language) => [language.code.toLowerCase(), language]));
+  const english = I18N.strings[DEFAULT_LANG] ?? {};
   const localeDirectory = new URL("locales/", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
@@ -13,38 +26,41 @@
   const pendingTranslations = new Map();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+  function resolveLanguage(code) {
+    const alias = LEGACY_LOCALES.get(code?.toLowerCase()) ?? code;
+    return languageByCode.get(alias?.toLowerCase())?.code;
+  }
+
   function getInitialLang() {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get("lang");
-    const supported = (code) => I18N.languages.some((language) => language.code === code);
-    if (supported(q)) return q;
+    const requested = resolveLanguage(new URLSearchParams(window.location.search).get("lang"));
+    if (requested) return requested;
     try {
-      const saved = localStorage.getItem(STORAGE_LANG);
-      if (supported(saved)) return saved;
+      const saved = resolveLanguage(localStorage.getItem(STORAGE_LANG));
+      if (saved) return saved;
     } catch (error) {
       console.warn("The saved language preference could not be loaded.", error);
     }
-    return "en";
+    return DEFAULT_LANG;
   }
 
   const preferredLang = getInitialLang();
-  let currentLang = "en";
+  let currentLang = DEFAULT_LANG;
   const languagePicker = document.getElementById("site-language");
   let languageRequest = 0;
   let languageError;
 
   function t(key, values) {
-    const text = I18N.strings[currentLang]?.[key] ?? I18N.strings.en?.[key] ?? key;
+    const text = I18N.strings[currentLang]?.[key] ?? english[key] ?? key;
     return values ? text.replace(tokenPattern, (token, name) => values[name] ?? token) : text;
   }
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=19`, localeDirectory);
+      const url = new URL(`${code}.json?v=21`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
-        if (!table || !Object.keys(I18N.strings.en).every((key) => Object.hasOwn(table, key) && typeof table[key] === "string" && table[key].trim())) {
+        if (!table || !Object.keys(english).every((key) => Object.hasOwn(table, key) && typeof table[key] === "string" && table[key].trim())) {
           throw new Error(`Incomplete MoonCurb translations for ${code}`);
         }
         I18N.strings[code] = table;
@@ -90,7 +106,6 @@
   }
 
   function applyLanguage(code, updateUrl) {
-    if (!I18N.strings[code]) code = "en";
     currentLang = code;
     try {
       localStorage.setItem(STORAGE_LANG, code);
@@ -101,7 +116,7 @@
     if (updateUrl && window.history && typeof window.history.replaceState === "function") {
       try {
         const url = new URL(window.location.href);
-        if (code === "en") url.searchParams.delete("lang");
+        if (code === DEFAULT_LANG) url.searchParams.delete("lang");
         else url.searchParams.set("lang", code);
         window.history.replaceState(null, "", url.pathname + url.search + url.hash);
       } catch (error) {
@@ -109,27 +124,20 @@
       }
     }
 
-    const meta = I18N.languages.find((l) => l.code === code) || {
-      code: "en",
-      native: "English",
-      english: "English",
-      rtl: false,
-    };
-
-    document.documentElement.lang = meta.code;
-    document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
+    document.documentElement.lang = code;
+    document.documentElement.dir = languageByCode.get(code.toLowerCase())?.rtl ? "rtl" : "ltr";
 
     if (languagePicker) languagePicker.value = code;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
-      if (I18N.strings.en?.[key]) localizeText(el, t(key));
+      if (english[key]) localizeText(el, t(key));
     });
     for (const [suffix, attribute] of Object.entries(TRANSLATABLE_ATTRIBUTES)) {
       const marker = `data-i18n-${suffix}`;
       document.querySelectorAll(`[${marker}]`).forEach((el) => {
         const key = el.getAttribute(marker);
-        if (I18N.strings.en?.[key]) el.setAttribute(attribute, t(key));
+        if (english[key]) el.setAttribute(attribute, t(key));
       });
     }
 
@@ -146,8 +154,8 @@
     const toolbar = document.querySelector(".top-toolbar");
     if (!toolbar) return;
     const update = () => {
-      const offset = Math.ceil(toolbar.getBoundingClientRect().height) + 16;
-      document.documentElement.style.setProperty("--toolbar-offset", `${offset}px`);
+      const offset = Math.ceil(toolbar.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--toolbar-offset", `${offset + 16}px`);
     };
     update();
     if ("ResizeObserver" in window) new ResizeObserver(update).observe(toolbar);
@@ -175,15 +183,32 @@
 
     const menu = document.querySelector(".site-menu");
     if (!menu) return;
+    const summary = menu.querySelector("summary");
     document.addEventListener("click", (event) => {
-      if (menu.open && (!menu.contains(event.target) || event.target.closest(".menu-panel a"))) menu.open = false;
+      if (!menu.open) return;
+      const link = event.target.closest(".menu-panel a");
+      if (!menu.contains(event.target)) menu.open = false;
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      menu.open = false;
+      const href = link.getAttribute("href");
+      if (href?.startsWith("#")) {
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+        }
+      }
     });
 
     menu.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.open) {
+        event.preventDefault();
         menu.open = false;
-        menu.querySelector("summary").focus();
+        summary.focus();
       }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
     });
   }
 
@@ -1353,10 +1378,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=18`;
+    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=21`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=18`;
+      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=21`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1563,13 +1588,6 @@
         const match = link.dataset.navSection === id;
         if (match) {
           link.setAttribute("aria-current", "location");
-          if (link.classList.contains("quick-nav-link") && link.offsetParent !== null) {
-            const rail = link.parentElement;
-            const itemBounds = link.getBoundingClientRect();
-            const railBounds = rail.getBoundingClientRect();
-            if (itemBounds.left < railBounds.left) rail.scrollLeft += itemBounds.left - railBounds.left;
-            else if (itemBounds.right > railBounds.right) rail.scrollLeft += itemBounds.right - railBounds.right;
-          }
         } else {
           link.removeAttribute("aria-current");
         }
@@ -1580,7 +1598,7 @@
     const updateActive = () => {
       queued = false;
       const toolbar = document.querySelector(".top-toolbar");
-      const readingLine = (toolbar?.getBoundingClientRect().bottom || 0) + 48;
+      const readingLine = Math.max(0, toolbar?.getBoundingClientRect().bottom ?? 0) + 48;
       const current = sections.find((section) => {
         const bounds = section.getBoundingClientRect();
         return bounds.top <= readingLine && bounds.bottom > readingLine;
@@ -1610,6 +1628,6 @@
   syncCurbDioramaState();
   initHelpExplorer();
   initLightbox();
-  if (preferredLang === "en") applyLanguage("en");
+  if (preferredLang === DEFAULT_LANG) applyLanguage(DEFAULT_LANG);
   else chooseLanguage(preferredLang, false);
 })();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en-US" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,7 +88,7 @@
             "name": "Does the game save my progress?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. MoonCurb saves automatically on your PC. Each difficulty keeps its own progress, so you can switch without losing your place."
+              "text": "Yes. MoonCurb saves automatically on your PC. Each difficulty keeps its own progress, so you can switch without losing your place. Use the level picker while playing to revisit completed rounds or start the next unlocked one. Later rounds stay locked."
             }
           },
           {
@@ -124,7 +124,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=18">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=18">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=21">
 </head>
 <body data-page="faq">
   <a href="#main-content" class="skip-link" data-i18n="missing_skip_to_main_content">Skip to main content</a>
@@ -151,8 +151,8 @@
           </nav>
         </details>
         <label class="language-picker" hidden>
-          <span class="sr-only" data-i18n="btn_lang">Language</span>
-          <select id="site-language"><option value="en">English</option></select>
+          <span data-i18n="btn_lang">Language</span>
+          <select id="site-language"><option value="en-US">English (US)</option></select>
         </label>
         <button type="button" class="hud-btn toolbar-contrast" data-clear-view-toggle aria-pressed="false" data-i18n="toolbar_contrast">Contrast</button>
         <a href="./#get-mooncurb" class="section-link toolbar-store"><span class="toolbar-store-label" data-i18n="msstore_label">Microsoft Store</span></a>
@@ -174,7 +174,7 @@
       </div>
     </nav>
   </header>
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="doc-hero" aria-labelledby="faq-title">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb" data-i18n-aria-label="aria_breadcrumb">
@@ -202,6 +202,7 @@
           <details class="faq-item">
             <summary data-i18n="faq_saves_question">Does the game save my progress?</summary>
             <p data-i18n="faq_saves_answer">Yes. MoonCurb saves automatically on your PC. Each difficulty keeps its own progress, so you can switch without losing your place.</p>
+            <p data-i18n="update_replay_body">Use the level picker while playing to revisit completed rounds or start the next unlocked one. Later rounds stay locked.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq_view_question">Can I change how the board looks?</summary>
@@ -235,7 +236,7 @@
       </div>
     </div>
   </footer>
-  <script src="assets/js/i18n-data.js?v=19" defer></script>
-  <script src="assets/js/app.js?v=19" defer></script>
+  <script src="assets/js/i18n-data.js?v=21" defer></script>
+  <script src="assets/js/app.js?v=21" defer></script>
 </body>
 </html>

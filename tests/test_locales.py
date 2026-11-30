@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "assets" / "js"
 TOKENS = re.compile(r"\{[a-z][a-z0-9_]*\}")
 HTML_KEYS = re.compile(r'\bdata-i18n(?:-alt|-title|-aria-label|-lightbox-title)?="(\w+)"')
+REQUESTED_ORDER = (
+    "en-US ja ko es-419 pt-BR de fr-FR hi id ar zh-Hant es-ES it ru tr "
+    "vi th pl en-GB nl zh-Hans fil ms uk sv fr-CA pt-PT bn ta cs"
+).split()
 
 
 def load_json(source):
@@ -26,21 +30,23 @@ class LocaleTests(unittest.TestCase):
     def setUpClass(cls):
         source = (SCRIPTS / "i18n-data.js").read_text(encoding="utf-8")
         cls.data = load_json(source.split("=", 1)[1].strip().removesuffix(";"))
-        cls.english = cls.data["strings"]["en"]
+        cls.english = cls.data["strings"]["en-US"]
+
+    def catalog(self, code):
+        if code == "en-US":
+            return self.english
+        return load_json((SCRIPTS / "locales" / f"{code}.json").read_text(encoding="utf-8"))
 
     def test_every_enabled_language_has_one_catalog(self):
         codes = [language["code"] for language in self.data["languages"]]
-        self.assertEqual(len(set(codes)), 30)
-        self.assertEqual(len(codes), 30)
-        self.assertEqual(codes[0], "en")
-        self.assertIn("tr", codes)
-        self.assertEqual({path.stem for path in (SCRIPTS / "locales").glob("*.json")}, set(codes) - {"en"})
+        self.assertEqual(codes, REQUESTED_ORDER)
+        self.assertEqual({path.stem for path in (SCRIPTS / "locales").glob("*.json")}, set(codes) - {"en-US"})
 
     def test_catalogs_translate_every_key_and_preserve_parameters(self):
         for language in self.data["languages"][1:]:
             code = language["code"]
             with self.subTest(locale=code):
-                catalog = load_json((SCRIPTS / "locales" / f"{code}.json").read_text(encoding="utf-8"))
+                catalog = self.catalog(code)
                 self.assertEqual(catalog.keys(), self.english.keys())
                 for key, source in self.english.items():
                     value = catalog[key]
@@ -49,6 +55,27 @@ class LocaleTests(unittest.TestCase):
                     if re.fullmatch(r"quote_\d+", key):
                         body, separator, attribution = value.rpartition(" — ")
                         self.assertTrue(body.strip() and separator and attribution.strip(), f"{code}: {key} is missing its attribution")
+
+    def test_regional_variants_have_localized_copy(self):
+        cases = [
+            ("en-US", "en-GB", "btn_grayscale_proof"),
+            ("es-419", "es-ES", "faq_controls_answer"),
+            ("pt-BR", "pt-PT", "gameplay_still"),
+            ("fr-FR", "fr-CA", "support_email_the_developer"),
+            ("zh-Hans", "zh-Hant", "faq_page_title"),
+        ]
+        for first, second, key in cases:
+            with self.subTest(locales=(first, second)):
+                self.assertNotEqual(self.catalog(first)[key], self.catalog(second)[key])
+
+    def test_game_metadata_lists_the_selector_languages(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        blocks = re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', page, re.S)
+        game = next(
+            item for block in blocks for item in load_json(block)["@graph"]
+            if item.get("applicationCategory") == "GameApplication"
+        )
+        self.assertEqual(game["inLanguage"], [locale["code"] for locale in self.data["languages"]])
 
     def test_annotated_html_uses_catalog_keys(self):
         for page in ROOT.glob("*.html"):

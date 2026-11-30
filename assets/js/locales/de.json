@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "Schiebe die anderen Autos zur Seite, damit der rote Wagen die Bäckerei in der Juniper Street erreicht. MoonCurb ist unter Windows 10 und 11 offline spielbar.",
   "trailer_try_a_board_in_your_browser": "Ein Spielfeld im Browser ausprobieren",
   "trailer_browse_the_396_puzzles": "Die 396 Rätsel ansehen",
-  "trailer_view_screenshots_and_artwork": "Screenshots und Illustrationen ansehen"
+  "trailer_view_screenshots_and_artwork": "Screenshots und Illustrationen ansehen",
+  "stat_languages": "Sprachen",
+  "update_replay_heading": "Freigeschaltete Runden erneut spielen",
+  "update_replay_body": "Öffne während des Spiels die Levelauswahl, um abgeschlossene Runden zu wiederholen oder die nächste freigeschaltete Runde zu starten. Weitere Runden bleiben gesperrt.",
+  "update_access_body": "Hilfe und Einstellungen sind dank größerer, kontrastreicher Schrift besser lesbar. In den Einstellungen kannst du Musik und Soundeffekte getrennt regeln.",
+  "update_languages_alt": "Sprachauswahl von MoonCurb mit allen 30 Optionen",
+  "update_select_language": "Sprache wählen",
+  "update_languages_body": "30 Sprachen · Oberfläche, Hilfe, Einstellungen & Dialoge der Bäckerei in der Juniper-Straße"
 }

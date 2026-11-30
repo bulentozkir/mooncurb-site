@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "أزح السيارات الأخرى من الطريق لتصل السيارة الحمراء إلى مخبز شارع جونيبر. تعمل MoonCurb من دون إنترنت على Windows 10 و11.",
   "trailer_try_a_board_in_your_browser": "جرّب لوحة في متصفحك",
   "trailer_browse_the_396_puzzles": "تصفّح الألغاز الـ396",
-  "trailer_view_screenshots_and_artwork": "شاهد اللقطات والرسوم"
+  "trailer_view_screenshots_and_artwork": "شاهد اللقطات والرسوم",
+  "stat_languages": "اللغات",
+  "update_replay_heading": "أعِد لعب الجولات المفتوحة",
+  "update_replay_body": "افتح قائمة اختيار المستوى أثناء اللعب لإعادة الجولات المكتملة أو بدء الجولة التالية المتاحة. تظل الجولات اللاحقة مقفلة.",
+  "update_access_body": "يعرض قسما المساعدة والإعدادات نصًا أكبر وعالي التباين. اضبط الموسيقى والمؤثرات الصوتية كلًا على حدة في الإعدادات.",
+  "update_languages_alt": "قائمة اختيار اللغة في MoonCurb تعرض الخيارات الثلاثين كلها",
+  "update_select_language": "اختر اللغة",
+  "update_languages_body": "30 لغة · الواجهة والمساعدة والإعدادات وحوار مخبز شارع جونيبر"
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en-US" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,7 +76,7 @@
   <link rel="icon" type="image/png" sizes="300x300" href="assets/logos/MoonCurb-Logo-300x300.png?v=18">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=18">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=18">
+  <link rel="stylesheet" href="assets/css/styles.css?v=21">
 </head>
 <body data-page="support">
   <a href="#main-content" class="skip-link" data-i18n="missing_skip_to_main_content">Skip to main content</a>
@@ -105,8 +105,8 @@
           </nav>
         </details>
         <label class="language-picker" hidden>
-          <span class="sr-only" data-i18n="btn_lang">Language</span>
-          <select id="site-language"><option value="en">English</option></select>
+          <span data-i18n="btn_lang">Language</span>
+          <select id="site-language"><option value="en-US">English (US)</option></select>
         </label>
         <button type="button" class="hud-btn toolbar-contrast" data-clear-view-toggle aria-pressed="false" data-i18n="toolbar_contrast">Contrast</button>
         <a href="./#get-mooncurb" class="section-link toolbar-store"><span class="toolbar-store-label" data-i18n="msstore_label">Microsoft Store</span></a>
@@ -133,7 +133,7 @@
 
   <audio id="mc-audio" src="assets/media/mooncurb.mp3?v=16" preload="none"></audio>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="doc-hero">
       <div class="container">
         <nav class="breadcrumb-nav" aria-label="Breadcrumb" data-i18n-aria-label="aria_breadcrumb">
@@ -170,6 +170,7 @@
             <p data-i18n="support_choose_to_pick_up_where_you_left_off">
               Choose <strong data-i18n-slot="continue" data-i18n="support_continue">Continue</strong> to pick up where you left off. Each difficulty saves separately, so switching difficulties won't overwrite an unfinished round.
             </p>
+            <p data-i18n="update_replay_body">Use the level picker while playing to revisit completed rounds or start the next unlocked one. Later rounds stay locked.</p>
           </article>
 
           <article class="temple-frame doc-card" id="accessibility-help">
@@ -182,6 +183,7 @@
               <li data-i18n="support_change_keyboard_shortcuts_or_turn_on"><strong data-i18n-slot="settings" data-i18n="support_settings">Settings:</strong> Change keyboard shortcuts, or turn on High Contrast, Larger Text, or Reduced Motion.</li>
             </ul>
             <p class="doc-after-list" data-i18n="support_or_open_in_the_game_to_practice"><a href="./#help" data-i18n-slot="see_the_illustrated_guide" data-i18n="support_see_the_illustrated_guide">See the illustrated guide</a> or open <strong data-i18n-slot="help" data-i18n="guide_help_part">Help</strong> in the game to practice.</p>
+            <p class="doc-after-list" data-i18n="update_access_body">Help and Settings use larger, high-contrast text. Adjust music and sound effects separately in Settings.</p>
           </article>
 
           <article class="temple-frame doc-card" id="hint-help">
@@ -253,7 +255,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=19" defer></script>
-  <script src="assets/js/app.js?v=19" defer></script>
+  <script src="assets/js/i18n-data.js?v=21" defer></script>
+  <script src="assets/js/app.js?v=21" defer></script>
 </body>
 </html>

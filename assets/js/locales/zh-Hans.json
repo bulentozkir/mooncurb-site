@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "挪开挡路的车，让红车开到杜松街面包房。MoonCurb 可在 Windows 10 和 11 上离线游玩。",
   "trailer_try_a_board_in_your_browser": "在浏览器中试玩一关",
   "trailer_browse_the_396_puzzles": "浏览 396 个关卡",
-  "trailer_view_screenshots_and_artwork": "查看截图和美术作品"
+  "trailer_view_screenshots_and_artwork": "查看截图和美术作品",
+  "stat_languages": "语言",
+  "update_replay_heading": "重玩已解锁的关卡",
+  "update_replay_body": "游玩时打开关卡选择菜单，可以重玩已通关的关卡，或开始下一个已解锁的关卡。后面的关卡仍然锁定。",
+  "update_access_body": "帮助和设置采用更大、对比度更高的文字。可在设置中分别调整音乐和音效。",
+  "update_languages_alt": "MoonCurb 的语言选择界面，显示全部 30 个选项",
+  "update_select_language": "选择语言",
+  "update_languages_body": "30 种语言 · 界面、帮助、设置与杜松街烘焙坊对话"
 }

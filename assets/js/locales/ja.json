@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "ほかの車を動かして道を空け、赤い車をジュニパー通りのパン屋まで進めましょう。MoonCurbはWindows 10と11でオフラインで遊べます。",
   "trailer_try_a_board_in_your_browser": "ブラウザーでパズルを試す",
   "trailer_browse_the_396_puzzles": "396問のパズルを見る",
-  "trailer_view_screenshots_and_artwork": "スクリーンショットとアートを見る"
+  "trailer_view_screenshots_and_artwork": "スクリーンショットとアートを見る",
+  "stat_languages": "言語",
+  "update_replay_heading": "解放済みのラウンドをもう一度プレイ",
+  "update_replay_body": "プレイ中にレベル選択を開くと、クリア済みのラウンドに戻ったり、次に解放されたラウンドを始めたりできます。それより先のラウンドはロックされたままです。",
+  "update_access_body": "ヘルプと設定では、文字が大きくなり、コントラストも高くなりました。設定で音楽と効果音を別々に調整できます。",
+  "update_languages_alt": "30 の選択肢が並ぶ MoonCurb の言語選択画面",
+  "update_select_language": "言語を選択",
+  "update_languages_body": "全 30 言語 · UI、遊び方、設定、ジュニパー通りのベーカリー会話"
 }

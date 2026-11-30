@@ -572,5 +572,12 @@
   "trailer_slide_the_other_cars_out_of_the_way_so": "Faites glisser les autres voitures pour dégager le passage de la voiture rouge jusqu’à la boulangerie de Juniper Street. MoonCurb se joue hors ligne sous Windows 10 et 11.",
   "trailer_try_a_board_in_your_browser": "Essayer un plateau dans votre navigateur",
   "trailer_browse_the_396_puzzles": "Parcourir les 396 casse-têtes",
-  "trailer_view_screenshots_and_artwork": "Voir les captures d’écran et les illustrations"
+  "trailer_view_screenshots_and_artwork": "Voir les captures d’écran et les illustrations",
+  "stat_languages": "Langues",
+  "update_replay_heading": "Rejouez les manches débloquées",
+  "update_replay_body": "Pendant la partie, ouvrez le sélecteur de niveaux pour rejouer une manche terminée ou lancer la prochaine manche débloquée. Les suivantes restent verrouillées.",
+  "update_access_body": "L’aide et les paramètres utilisent un texte plus grand et bien contrasté. Réglez séparément la musique et les effets sonores dans les paramètres.",
+  "update_languages_alt": "Sélecteur de langue de MoonCurb affichant les 30 choix",
+  "update_select_language": "Choisir la langue",
+  "update_languages_body": "30 langues · Interface, Aide, Paramètres et dialogues de la Boulangerie de la rue Juniper"
 }
