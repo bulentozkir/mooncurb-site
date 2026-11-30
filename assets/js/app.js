@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=13", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=14", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -225,8 +225,9 @@
     quoteTextEl.textContent = t(`quote_${quoteIndex}`);
     if (bakerReplyEl) {
       const replyTxt = t(`reply_${quoteIndex}`, "");
+      const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
       bakerReplyEl.innerHTML = replyTxt
-        ? `“${replyTxt}” <cite>— Bakery Lady, Juniper Street</cite>`
+        ? `“${replyTxt}” <cite>${citeTxt}</cite>`
         : "";
     }
     if (quotePageEl) quotePageEl.textContent = `${String(quoteIndex + 1).padStart(2, "0")} / ${QUOTE_COUNT}`;
@@ -247,8 +248,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=13", meta: "01 / Gameplay · DEAF KEV — Invincible 8bit (432 Hz)" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=13", meta: "02 / Opening Menu · Retro Arcade (432 Hz)" },
+      { src: "assets/media/mooncurb.mp3?v=14", meta: "01 / Gameplay · DEAF KEV — Invincible 8bit (432 Hz)" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=14", meta: "02 / Opening Menu · Retro Arcade (432 Hz)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -1117,10 +1118,10 @@
       page: "01 / 05",
       part: "START SCREEN",
       title: "Four open 99-round tracks",
-      plate: "assets/help/help-startup.png?v=13",
+      plate: "assets/help/help-startup.png?v=14",
       items: [
-        ["Start on any difficulty", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all open from the first launch, each with separate saved progress."],
-        ["Live board previews", "Each card shows your current or next 6×6 intersection and switches between Play, Resume, and Replay automatically."],
+        ["Start on any difficulty", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all open from the first launch, with a Continue button and live save summary."],
+        ["Quick toggles and gamepad play", "Adjust Audio, Contrast, and Text 1.25× right on the Start screen, or navigate with D-Pad / Stick, A (Play), B (Close), X (Help), and Y (Settings)."],
         ["Top bar shortcuts", "Help, Settings, Copyrights, and the English / Türkçe switch sit in the top bar, with tooltips on every button."],
       ],
     },
@@ -1128,7 +1129,7 @@
       page: "02 / 05",
       part: "CAR CONTROLS",
       title: "Selecting and sliding vehicles",
-      plate: "assets/help/help-intersection.png?v=13",
+      plate: "assets/help/help-intersection.png?v=14",
       items: [
         ["Direct 0–9 and A–Z selection", "Press 0 for the red sports car (★0) or 1–9 and A–Z for blocking vehicles, matching the roof badges and bottom Select car bar."],
         ["Mouse drag or keyboard arrows", "Drag any vehicle along its lane, click an open stop, press Arrows to move 1 cell, or hold Shift + Arrows to slide to the farthest open stop."],
@@ -1137,34 +1138,34 @@
     },
     {
       page: "03 / 05",
-      part: "2.5D & 2D VIEW",
-      title: "Camera toggle and practice tutorial",
-      plate: "assets/help/help-tutorial.png?v=13",
+      part: "2D & 2.5D VIEW",
+      title: "2D default camera and 2-column Help guide",
+      plate: "assets/help/help-tutorial.png?v=14",
       items: [
-        ["Switch between 2.5D and 2D (V)", "Press V or click 2.5D / 2D in the top bar to switch between the angled 2.5D street view and an overhead 2D view without moving any car."],
-        ["4-step practice board", "The Help overlay walks through selecting, sliding, undoing, and exiting on an isolated board without touching campaign saves."],
-        ["Clear sightlines", "Three-cell buses stay low enough that empty tiles and smaller cars behind them remain visible and clickable."],
+        ["2D default, 2.5D on demand (V / LB / RB)", "Boards open in overhead 2D Top-Down by default for clear sightlines; press V or gamepad LB/RB anytime to switch to angled 2.5D without moving any car."],
+        ["Two-column Help guide and practice board", "The Help overlay pairs an isolated 4-step practice board with a side-by-side reference for mouse, touch, keyboard, gamepad, hints, and bakery dialogue."],
+        ["Clear sightlines", "Three-cell buses stay low enough in 2.5D that empty tiles and smaller cars behind them remain visible and clickable."],
       ],
     },
     {
       page: "04 / 05",
       part: "BAKERY SCENE",
-      title: "Juniper Street Bakery and dialogue",
-      plate: "assets/help/help-celebration.png?v=13",
+      title: "Juniper Street Bakery and EN/TR dialogue",
+      plate: "assets/help/help-celebration.png?v=14",
       items: [
         ["Clearing the east exit", "Moving the red sports car out of Row 3 transitions straight to Juniper Street Bakery as the car pulls up to the curb."],
-        ["398 Sun Tzu and Bakery Lady exchanges", "Sun Tzu speaks a quote from The Art of War and the Bakery Lady answers in a second balloon, drawn from a non-repeating 398-quote deck."],
+        ["398 EN/TR Sun Tzu and Bakery Lady exchanges", "Sun Tzu speaks a quote from The Art of War and the Bakery Lady answers 3 seconds later (click or press A to reveal early), translated in both English and Türkçe with murmur voices."],
         ["Held-Enter protection", "Holding Enter at the end of a round will not accidentally skip the celebration or your move summary."],
       ],
     },
     {
       page: "05 / 05",
       part: "SETTINGS",
-      title: "Visual styles, audio, and window mode",
-      plate: "assets/help/help-settings.png?v=13",
+      title: "Visual styles, language, and live save summary",
+      plate: "assets/help/help-settings.png?v=14",
       items: [
-        ["Three visual styles", "Choose Hybrid (default), Sculpted 3D, or Illustrated 2.5D under Settings → Display & accessibility without resetting your board."],
-        ["Independent volume sliders", "Adjust or mute Music and Sound effects separately, and toggle High Contrast, Reduced Motion, or Larger Text (1.25×)."],
+        ["Three visual styles and Language", "Choose Hybrid (default), Sculpted 3D, or Illustrated 2.5D and switch English / Türkçe directly in Settings without resetting your board."],
+        ["Per-track progress and audio sliders", "See cleared counts on every track button, adjust Music and SFX separately, and toggle High Contrast, Reduced Motion, or Larger Text (1.25×)."],
         ["Full screen, Esc, and F11", "The game opens in Full screen. Press Esc with no modal open to switch to a maximized window, and F11 to return to Full screen."],
       ],
     },
@@ -1334,33 +1335,33 @@
         badge: "Style 03 · Illustrated 2.5D",
         title: "Illustrated 2.5D: painted pieces and tiles",
         desc: "Replaces the 3D car bodies with painted fastback, sedan, van, and bus artwork over painted asphalt tiles while keeping the same controls and markings.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=13",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=13",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=14",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=14",
         alt: "Illustrated 2.5D visual style showing painted vehicles over painted asphalt tiles",
       },
       hybrid: {
         badge: "Style 01 · Hybrid (Default)",
         title: "Hybrid: sculpted board and illustrated scenes",
         desc: "The default style. Combines the sculpted 3D street board during play with illustrated Start and Juniper Street Bakery scenes.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=13",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=13",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=14",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=14",
         alt: "Hybrid visual style showing numbered 3D vehicles on the matte gray intersection",
       },
       sculpted: {
         badge: "Style 02 · Sculpted 3D",
         title: "Sculpted 3D: procedural scenes throughout",
         desc: "Uses the sculpted 3D street board along with procedural 3D framing for the Start and Bakery screens.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=13",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=13",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=14",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=14",
         alt: "Sculpted 3D visual style on Medium Round 15",
       },
       topdown: {
-        badge: "Camera · 2D Top-Down (Press V)",
-        title: "2D overhead view",
-        desc: "Press V or click 2.5D / 2D in the top bar to switch from the angled 2.5D camera to a flat overhead view without moving a piece.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=13",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=13",
-        alt: "Overhead 2D board view on Hard Round 25",
+        badge: "Camera · 2D Top-Down (Default)",
+        title: "2D overhead view (default)",
+        desc: "MoonCurb opens boards in 2D Top-Down by default for instant lane reading. Press V or gamepad LB/RB anytime to switch to angled 2.5D without moving a piece.",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=14",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=14",
+        alt: "Default overhead 2D board view on Hard Round 25",
       },
     };
 
