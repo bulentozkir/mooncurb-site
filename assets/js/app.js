@@ -1,6 +1,6 @@
 (function () {
   const I18N = window.MOONCURB_I18N || { languages: [], strings: {}, atlas: {}, playable: [] };
-  const translationsUrl = new URL("i18n-translations.js?v=14", document.currentScript.src);
+  const translationsUrl = new URL("i18n-translations.js?v=16", document.currentScript.src);
   const STORAGE_LANG = "mc_site_lang";
   const STORAGE_CLEAR = "mc_clear_view";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -212,31 +212,146 @@
     }
   });
 
-  // Sun Tzu Night Dispatch Quote Ticker (12 curated quotes from the 398-quote deck)
-  const QUOTE_COUNT = 12;
+  // Sun Tzu & Talking Bakery Lady (24 curated EN/TR exchanges + Web Audio murmur voices)
+  const QUOTE_COUNT = 24;
   let quoteIndex = 0;
+  let banterVoiceOn = true;
+  let banterTimers = [];
+  let murmurCtx = null;
   const quoteTextEl = document.getElementById("quote-ticker-line");
   const bakerReplyEl = document.getElementById("quote-baker-reply");
   const quotePageEl = document.getElementById("quote-index");
+  const chatSunTzuEl = document.getElementById("chat-suntzu-balloon");
+  const chatBakerEl = document.getElementById("chat-baker-balloon");
+  const speakerSunTzuEl = document.getElementById("speaker-suntzu");
+  const speakerBakerEl = document.getElementById("speaker-baker");
+  const banterIndexEl = document.getElementById("banter-index");
 
-  function renderQuoteLine(index) {
-    if (!quoteTextEl) return;
-    quoteIndex = (index + QUOTE_COUNT) % QUOTE_COUNT;
-    quoteTextEl.textContent = t(`quote_${quoteIndex}`);
-    if (bakerReplyEl) {
-      const replyTxt = t(`reply_${quoteIndex}`, "");
-      const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
-      bakerReplyEl.innerHTML = replyTxt
-        ? `“${replyTxt}” <cite>${citeTxt}</cite>`
-        : "";
+  function clearBanterTimers() {
+    banterTimers.forEach((id) => clearTimeout(id));
+    banterTimers = [];
+    speakerSunTzuEl?.classList.remove("is-speaking");
+    speakerBakerEl?.classList.remove("is-speaking");
+  }
+
+  function playMurmurVoice(isBaker, syllables = 5) {
+    if (!banterVoiceOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!murmurCtx) murmurCtx = new AC();
+      if (murmurCtx.state === "suspended") murmurCtx.resume().catch(() => {});
+      const now = murmurCtx.currentTime;
+      const baseHz = isBaker ? 295 : 152;
+      for (let i = 0; i < syllables; i++) {
+        const start = now + i * 0.095;
+        const osc = murmurCtx.createOscillator();
+        const filter = murmurCtx.createBiquadFilter();
+        const gain = murmurCtx.createGain();
+        osc.type = isBaker ? "triangle" : "sawtooth";
+        const jitter = ((i * 37 + quoteIndex * 13) % 5) - 2;
+        osc.frequency.setValueAtTime(baseHz + jitter * (isBaker ? 18 : 9), start);
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(isBaker ? 1080 : 520, start);
+        filter.Q.setValueAtTime(2.6, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(isBaker ? 0.045 : 0.038, start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.082);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(murmurCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.086);
+      }
+    } catch (_) {}
+  }
+
+  function splitQuoteAttribution(fullQuote) {
+    const idx = fullQuote.lastIndexOf(" — ");
+    if (idx > 0) {
+      return [fullQuote.slice(0, idx), `— ${fullQuote.slice(idx + 3)}`];
     }
-    if (quotePageEl) quotePageEl.textContent = `${String(quoteIndex + 1).padStart(2, "0")} / ${QUOTE_COUNT}`;
+    return [fullQuote, "— Sun Tzu, The Art of War"];
+  }
+
+  function renderQuoteLine(index, animateDialogue = false) {
+    clearBanterTimers();
+    quoteIndex = (index + QUOTE_COUNT) % QUOTE_COUNT;
+    const fullQuote = t(`quote_${quoteIndex}`);
+    const replyTxt = t(`reply_${quoteIndex}`, "");
+    const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
+    const pageStr = `${String(quoteIndex + 1).padStart(2, "0")} / ${QUOTE_COUNT}`;
+
+    if (quoteTextEl) quoteTextEl.textContent = fullQuote;
+    if (bakerReplyEl) {
+      bakerReplyEl.innerHTML = replyTxt ? `“${replyTxt}” <cite>${citeTxt}</cite>` : "";
+    }
+    if (quotePageEl) quotePageEl.textContent = pageStr;
+    if (banterIndexEl) banterIndexEl.textContent = pageStr;
+
+    if (chatSunTzuEl && chatBakerEl) {
+      const [qBody, qCite] = splitQuoteAttribution(fullQuote);
+      chatSunTzuEl.innerHTML = `${qBody}<cite>${qCite}</cite>`;
+
+      const showBakerReply = () => {
+        chatBakerEl.classList.remove("is-waiting");
+        chatBakerEl.innerHTML = `“${replyTxt}”<cite>${citeTxt}</cite>`;
+        if (animateDialogue) {
+          speakerSunTzuEl?.classList.remove("is-speaking");
+          speakerBakerEl?.classList.add("is-speaking");
+          playMurmurVoice(true, 6);
+          banterTimers.push(setTimeout(() => speakerBakerEl?.classList.remove("is-speaking"), 720));
+        }
+      };
+
+      if (animateDialogue && !reducedMotion.matches) {
+        speakerSunTzuEl?.classList.add("is-speaking");
+        playMurmurVoice(false, 5);
+        chatBakerEl.classList.add("is-waiting");
+        chatBakerEl.textContent = t("banter_waiting", "Baking a reply…");
+        banterTimers.push(setTimeout(showBakerReply, 850));
+      } else {
+        showBakerReply();
+      }
+    }
   }
 
   if (quotePageEl) {
     quotePageEl.parentElement.hidden = false;
-    document.getElementById("quote-prev")?.addEventListener("click", () => renderQuoteLine(quoteIndex - 1));
-    document.getElementById("quote-next")?.addEventListener("click", () => renderQuoteLine(quoteIndex + 1));
+    document.getElementById("quote-prev")?.addEventListener("click", () => renderQuoteLine(quoteIndex - 1, true));
+    document.getElementById("quote-next")?.addEventListener("click", () => renderQuoteLine(quoteIndex + 1, true));
+  }
+
+  function initTalkingBakeryStage() {
+    const nextBtn = document.getElementById("btn-banter-next");
+    const randBtn = document.getElementById("btn-banter-random");
+    const voiceBtn = document.getElementById("btn-banter-voice");
+    const sunBtn = document.getElementById("btn-talk-suntzu");
+    const bakerBtn = document.getElementById("btn-talk-baker");
+
+    nextBtn?.addEventListener("click", () => renderQuoteLine(quoteIndex + 1, true));
+    randBtn?.addEventListener("click", () => {
+      let pick = Math.floor(Math.random() * QUOTE_COUNT);
+      if (pick === quoteIndex) pick = (pick + 1) % QUOTE_COUNT;
+      renderQuoteLine(pick, true);
+    });
+    voiceBtn?.addEventListener("click", () => {
+      banterVoiceOn = !banterVoiceOn;
+      voiceBtn.setAttribute("aria-pressed", String(banterVoiceOn));
+      if (banterVoiceOn) playMurmurVoice(true, 3);
+    });
+    sunBtn?.addEventListener("click", () => {
+      clearBanterTimers();
+      speakerSunTzuEl?.classList.add("is-speaking");
+      playMurmurVoice(false, 5);
+      banterTimers.push(setTimeout(() => speakerSunTzuEl?.classList.remove("is-speaking"), 650));
+    });
+    bakerBtn?.addEventListener("click", () => {
+      clearBanterTimers();
+      speakerBakerEl?.classList.add("is-speaking");
+      playMurmurVoice(true, 6);
+      banterTimers.push(setTimeout(() => speakerBakerEl?.classList.remove("is-speaking"), 720));
+    });
   }
 
   // Dual 432 Hz Soundtrack Player (matching relicmaze-site track switcher)
@@ -248,8 +363,8 @@
     const error = document.getElementById("soundtrack-error");
     if (!audio) return;
     const tracks = [
-      { src: "assets/media/mooncurb.mp3?v=14", meta: "01 / Gameplay · DEAF KEV — Invincible 8bit (432 Hz)" },
-      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=14", meta: "02 / Opening Menu · Retro Arcade (432 Hz)" },
+      { src: "assets/media/mooncurb.mp3?v=16", meta: "01 / Gameplay · DEAF KEV — Invincible 8bit (432 Hz)" },
+      { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", meta: "02 / Opening Menu · Retro Arcade (432 Hz)" },
     ];
     let track = 0;
     audio.volume = 0.75;
@@ -736,11 +851,25 @@
       const hintSpan = hintBtn.querySelector("span");
       if (hintSpan) hintSpan.textContent = t(freeHintUsed ? "btn_free_hint_used" : "btn_free_hint");
     }
-    if (stepBtn) stepBtn.disabled = isBoardSolved && solutionPlaybackTimer === null;
+    if (stepBtn) {
+      stepBtn.disabled = isBoardSolved && solutionPlaybackTimer === null;
+      const stepSpan = stepBtn.querySelector("span");
+      if (stepSpan) stepSpan.textContent = t(solutionPlaybackTimer !== null ? "btn_stop_solution" : "btn_step_witness");
+    }
 
     if (quoteBox) {
       if (isBoardSolved) {
-        quoteBox.innerHTML = `<strong>Delivery complete · Juniper Street Bakery lit</strong><span>${t(`quote_${activeBoardIdx % 6}`)}</span>`;
+        const qIdx = activeBoardIdx % QUOTE_COUNT;
+        const replyTxt = t(`reply_${qIdx}`, "");
+        const citeTxt = t("baker_cite", "— Bakery Lady, Juniper Street");
+        quoteBox.innerHTML = `<strong>Delivery complete · Juniper Street Bakery lit</strong><span>${t(`quote_${qIdx}`)}</span>${
+          replyTxt ? `<span class="baker-reply-line">“${replyTxt}” <cite>${citeTxt}</cite></span>` : ""
+        }`;
+      } else if (solutionPlaybackTimer !== null && moveHistory.length > 0) {
+        const last = moveHistory[moveHistory.length - 1];
+        const lBadge = badgeByVehId.get(last.id) || "?";
+        const lDelta = last.delta > 0 ? `+${last.delta}` : String(last.delta);
+        quoteBox.innerHTML = `<strong>Watching solution · Move ${moveHistory.length} / ${def.witness.length}</strong><span>Slid [${lBadge}] (${last.id}) ${lDelta}. Next move in 3 seconds…</span>`;
       } else if (activeHintMove) {
         const hBadge = badgeByVehId.get(activeHintMove.id) || "?";
         const dirDelta = activeHintMove.delta > 0 ? `+${activeHintMove.delta}` : String(activeHintMove.delta);
@@ -1050,17 +1179,19 @@
       if (!def?.witness?.length) return;
       loadPlayableBoard(activeBoardIdx, true);
       isAssistedAttempt = true;
-      renderPlayableBoard();
       let stepIdx = 0;
-      const cadence = reducedMotion.matches ? 150 : 360;
-      solutionPlaybackTimer = setInterval(() => {
+      const STEP_INTERVAL_MS = 3000;
+      const advanceStep = () => {
         if (isBoardSolved || stepIdx >= def.witness.length) {
           cancelSolutionPlayback();
+          renderPlayableBoard();
           return;
         }
         const [vid, d] = def.witness[stepIdx++];
         applyPlayableMove(vid, d);
-      }, cadence);
+      };
+      solutionPlaybackTimer = setInterval(advanceStep, STEP_INTERVAL_MS);
+      advanceStep();
     });
 
     loadPlayableBoard(activeBoardIdx);
@@ -1118,7 +1249,7 @@
       page: "01 / 05",
       part: "START SCREEN",
       title: "Four open 99-round tracks",
-      plate: "assets/help/help-startup.png?v=14",
+      plate: "assets/help/help-startup.png?v=16",
       items: [
         ["Start on any difficulty", "Easy (par 3–8), Medium (par 9–16), Hard (par 17–27), and Extreme (par 28–36) are all open from the first launch, with a Continue button and live save summary."],
         ["Quick toggles and gamepad play", "Adjust Audio, Contrast, and Text 1.25× right on the Start screen, or navigate with D-Pad / Stick, A (Play), B (Close), X (Help), and Y (Settings)."],
@@ -1129,7 +1260,7 @@
       page: "02 / 05",
       part: "CAR CONTROLS",
       title: "Selecting and sliding vehicles",
-      plate: "assets/help/help-intersection.png?v=14",
+      plate: "assets/help/help-intersection.png?v=16",
       items: [
         ["Direct 0–9 and A–Z selection", "Press 0 for the red sports car (★0) or 1–9 and A–Z for blocking vehicles, matching the roof badges and bottom Select car bar."],
         ["Mouse drag or keyboard arrows", "Drag any vehicle along its lane, click an open stop, press Arrows to move 1 cell, or hold Shift + Arrows to slide to the farthest open stop."],
@@ -1140,7 +1271,7 @@
       page: "03 / 05",
       part: "2D & 2.5D VIEW",
       title: "2D default camera and 2-column Help guide",
-      plate: "assets/help/help-tutorial.png?v=14",
+      plate: "assets/help/help-tutorial.png?v=16",
       items: [
         ["2D default, 2.5D on demand (V / LB / RB)", "Boards open in overhead 2D Top-Down by default for clear sightlines; press V or gamepad LB/RB anytime to switch to angled 2.5D without moving any car."],
         ["Two-column Help guide and practice board", "The Help overlay pairs an isolated 4-step practice board with a side-by-side reference for mouse, touch, keyboard, gamepad, hints, and bakery dialogue."],
@@ -1151,7 +1282,7 @@
       page: "04 / 05",
       part: "BAKERY SCENE",
       title: "Juniper Street Bakery and EN/TR dialogue",
-      plate: "assets/help/help-celebration.png?v=14",
+      plate: "assets/help/help-celebration.png?v=16",
       items: [
         ["Clearing the east exit", "Moving the red sports car out of Row 3 transitions straight to Juniper Street Bakery as the car pulls up to the curb."],
         ["398 EN/TR Sun Tzu and Bakery Lady exchanges", "Sun Tzu speaks a quote from The Art of War and the Bakery Lady answers 3 seconds later (click or press A to reveal early), translated in both English and Türkçe with murmur voices."],
@@ -1162,7 +1293,7 @@
       page: "05 / 05",
       part: "SETTINGS",
       title: "Visual styles, language, and live save summary",
-      plate: "assets/help/help-settings.png?v=14",
+      plate: "assets/help/help-settings.png?v=16",
       items: [
         ["Three visual styles and Language", "Choose Hybrid (default), Sculpted 3D, or Illustrated 2.5D and switch English / Türkçe directly in Settings without resetting your board."],
         ["Per-track progress and audio sliders", "See cleared counts on every track button, adjust Music and SFX separately, and toggle High Contrast, Reduced Motion, or Larger Text (1.25×)."],
@@ -1335,32 +1466,32 @@
         badge: "Style 03 · Illustrated 2.5D",
         title: "Illustrated 2.5D: painted pieces and tiles",
         desc: "Replaces the 3D car bodies with painted fastback, sedan, van, and bus artwork over painted asphalt tiles while keeping the same controls and markings.",
-        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=14",
-        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=14",
+        thumb: "assets/thumbnails/14-Style-Illustrated-25D.webp?v=16",
+        full: "assets/screenshots/14-Style-Illustrated-25D.png?v=16",
         alt: "Illustrated 2.5D visual style showing painted vehicles over painted asphalt tiles",
       },
       hybrid: {
         badge: "Style 01 · Hybrid (Default)",
         title: "Hybrid: sculpted board and illustrated scenes",
         desc: "The default style. Combines the sculpted 3D street board during play with illustrated Start and Juniper Street Bakery scenes.",
-        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=14",
-        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=14",
+        thumb: "assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=16",
+        full: "assets/screenshots/03-Gameplay-Medium-Crossings.png?v=16",
         alt: "Hybrid visual style showing numbered 3D vehicles on the matte gray intersection",
       },
       sculpted: {
         badge: "Style 02 · Sculpted 3D",
         title: "Sculpted 3D: procedural scenes throughout",
         desc: "Uses the sculpted 3D street board along with procedural 3D framing for the Start and Bakery screens.",
-        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=14",
-        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=14",
+        thumb: "assets/thumbnails/13-Style-Sculpted-3D.webp?v=16",
+        full: "assets/screenshots/13-Style-Sculpted-3D.png?v=16",
         alt: "Sculpted 3D visual style on Medium Round 15",
       },
       topdown: {
         badge: "Camera · 2D Top-Down (Default)",
         title: "2D overhead view (default)",
         desc: "MoonCurb opens boards in 2D Top-Down by default for instant lane reading. Press V or gamepad LB/RB anytime to switch to angled 2.5D without moving a piece.",
-        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=14",
-        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=14",
+        thumb: "assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=16",
+        full: "assets/screenshots/04-Gameplay-TopDown-2D.png?v=16",
         alt: "Default overhead 2D board view on Hard Round 25",
       },
     };
@@ -1389,9 +1520,57 @@
     });
   }
 
+  function initScrollSpyAndBackToTop() {
+    const navLinks = [...document.querySelectorAll("[data-nav-section]")];
+    const backBtn = document.getElementById("back-to-top");
+
+    if (backBtn) {
+      const syncBackBtn = () => {
+        backBtn.hidden = window.scrollY < 600;
+      };
+      window.addEventListener("scroll", syncBackBtn, { passive: true });
+      syncBackBtn();
+    }
+
+    if (!navLinks.length || !("IntersectionObserver" in window)) return;
+    const sectionIds = [...new Set(navLinks.map((a) => a.dataset.navSection))];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let activeId = "";
+    const setActive = (id) => {
+      if (activeId === id) return;
+      activeId = id;
+      navLinks.forEach((link) => {
+        const match = link.dataset.navSection === id;
+        if (match) {
+          link.setAttribute("aria-current", "location");
+          if (link.classList.contains("quick-nav-link") && link.offsetParent !== null) {
+            link.scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.4] }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
   initNavigation();
+  initScrollSpyAndBackToTop();
   initStoreHighlight();
   initSoundtrack();
+  initTalkingBakeryStage();
   initAtlasExplorer();
   initPlayableSandbox();
   initVisualStyleShowcase();

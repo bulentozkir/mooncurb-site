@@ -52,6 +52,9 @@ html {
   background: var(--base);
   scroll-padding-block-start: calc(var(--toolbar-h) + 16px);
 }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   display: flex;
@@ -279,6 +282,63 @@ select {
 .section-link:hover, .menu-panel > a:hover, .footer-links .hud-btn:hover {
   background: var(--raised);
   color: var(--text);
+}
+.section-link[aria-current="location"] {
+  color: var(--accent);
+  background: var(--raised);
+}
+
+.quick-nav {
+  display: none;
+  border-block-start: 1px solid var(--line);
+  background: var(--deep);
+}
+.quick-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  inline-size: min(var(--measure), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 4px;
+}
+.quick-nav-inner::-webkit-scrollbar { display: none; }
+.quick-nav-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--secondary);
+  font: 500 .875rem/1.25 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.quick-nav-link:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.quick-nav-link[aria-current="location"] {
+  border-color: var(--accent);
+  background: var(--panel);
+  color: var(--accent);
+}
+
+.back-to-top {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 9;
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border-color: var(--control-line);
+  background: var(--panel);
+  box-shadow: 0 8px 20px #0008;
 }
 
 .menu-panel [aria-current], .footer-links [aria-current] { color: var(--accent); text-decoration: underline; }
@@ -1174,20 +1234,103 @@ a.enemy-portrait-wrap {
 .bakery-lit .tile-next-guard .diorama-glyph {
   color: var(--accent);
 }
-.dialogue-portraits {
+/* Interactive Sun Tzu & Talking Bakery Lady stage */
+.bakery-chat-stage {
+  margin-block-start: 20px;
+  padding: var(--stage-space);
+}
+.chat-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-end: 16px;
+}
+.chat-stage-head p { color: var(--muted); font-size: .875rem; }
+.chat-speakers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-block-start: 20px;
+  gap: 20px;
+  align-items: start;
 }
-.portrait-card {
+.chat-speaker {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
+  gap: 14px;
   align-items: start;
-  gap: 16px;
-  padding-block: 16px;
+}
+.chat-speaker.is-baker {
+  grid-template-columns: minmax(0, 1fr) 88px;
+}
+.chat-speaker.is-baker .chat-avatar-btn { order: 2; }
+.chat-speaker.is-baker .chat-bubble-wrap { order: 1; }
+.chat-avatar-btn {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 .75rem/1.2 var(--mono);
+  text-align: center;
+}
+.chat-avatar-btn:hover .portrait-avatar { border-color: var(--accent); }
+.chat-speaker.is-speaking .portrait-avatar {
+  border-color: var(--accent);
+  animation: speaker-talk 280ms ease-in-out infinite alternate;
+}
+@keyframes speaker-talk {
+  from { transform: translateY(0) rotate(-1.5deg); }
+  to { transform: translateY(-3px) rotate(1.5deg); }
+}
+.chat-balloon {
+  position: relative;
+  min-block-size: 92px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.chat-balloon.is-suntzu {
+  background: #FFF9EB;
+  border-color: #111318;
+  color: #111318;
+}
+.chat-balloon.is-suntzu cite {
+  display: block;
+  margin-block-start: 6px;
+  color: #414858;
+  font-size: .8125rem;
+  font-style: normal;
+}
+.chat-balloon.is-baker {
+  background: #183042;
+  border-color: var(--accent);
+  color: #FFF5CC;
+}
+.chat-balloon.is-baker cite {
+  display: block;
+  margin-block-start: 6px;
+  color: #F5D076;
+  font-size: .8125rem;
+  font-style: normal;
+}
+body.clear-view .chat-balloon.is-suntzu { background: #fff; color: #000; border: 2px solid #000; }
+body.clear-view .chat-balloon.is-baker { background: #000; color: #fff; border: 2px solid var(--accent); }
+.chat-balloon.is-waiting { opacity: .72; font-style: italic; }
+.chat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 16px;
+  padding-block-start: 16px;
   border-block-start: 1px solid var(--line);
 }
+.chat-controls .plate-index { margin-inline-start: auto; }
 .portrait-avatar {
   inline-size: 88px;
   block-size: 88px;
@@ -1497,10 +1640,19 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .round-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
+  html { scroll-padding-block-start: calc(var(--toolbar-h) + 56px); }
   .toolbar-sections { display: none; }
+  .quick-nav { display: block; }
+}
+
+@media (max-width: 960px) {
   .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 0; }
   .stat-card:nth-child(3n + 1) { border-inline-start: 0; padding-inline-start: 0; }
+  .playable-stage, .style-showcase, .help-book-stage, .a11y-split, .atlas-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scene-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .walkthrough-grid, .relics-grid, .gallery-grid, .cast-grid, .enemies-grid, .engine-proofs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1508,17 +1660,17 @@ body:has(.lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 760px) {
-  .hero-grid, .field-note, .section-header, .playable-stage, .help-book-stage, .style-showcase,
-  .a11y-split, .audio-deck, .warning-note, .voices-grid, .doc-hero .recovery-grid, .atlas-explorer, .update-grid, .dialogue-portraits {
+  .hero-grid, .field-note, .section-header, .audio-deck, .warning-note, .voices-grid,
+  .doc-hero .recovery-grid, .update-grid, .chat-speakers {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-grid { min-block-size: 0; padding-block: 32px; }
-  .hero-title { font-size: clamp(3rem, 11vw, 4.5rem); }
+  .hero-grid { min-block-size: 0; padding-block: 28px; }
+  .hero-title { font-size: clamp(2.75rem, 11vw, 4.25rem); }
   .hero-lead { max-inline-size: 52ch; }
   .section-header { margin-block-end: 24px; }
   .section-header > .section-sub { grid-area: auto; }
   .section-title { text-wrap: wrap; }
-  .bestiary-banners, .logos-trio, .diorama-track, .scene-list, .playable-meters, .bulb-grid {
+  .bestiary-banners, .logos-trio, .diorama-track, .playable-meters, .bulb-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .bulb-grid { gap: 10px 0; }
@@ -1538,6 +1690,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
     white-space: nowrap;
   }
   .menu-panel { padding: 8px; }
+  .back-to-top { inset-block-end: 14px; inset-inline-end: 14px; }
 }
 
 @media (max-width: 460px) {
@@ -1552,9 +1705,13 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .plate-kind { margin-inline-start: 0; }
   .stat-card { padding-inline: 8px; }
   .stat-label { font-size: .8125rem; }
-  .bestiary-banners, .enemies-grid, .logos-trio, .relics-grid, .cast-grid, .engine-proofs-grid, .a11y-pills, .portrait-card {
+  .bestiary-banners, .enemies-grid, .logos-trio, .relics-grid, .cast-grid, .engine-proofs-grid, .a11y-pills, .scene-list {
     grid-template-columns: minmax(0, 1fr);
   }
+  .chat-speaker, .chat-speaker.is-baker { grid-template-columns: 64px minmax(0, 1fr); }
+  .chat-speaker.is-baker .chat-avatar-btn { order: 0; }
+  .chat-speaker.is-baker .chat-bubble-wrap { order: 0; }
+  .portrait-avatar { inline-size: 64px; block-size: 64px; }
   .round-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lightbox { inline-size: calc(100% - 16px); padding: 12px; }
   .lightbox-pagination .hud-btn { font-size: .875rem; padding-inline: 8px; }
