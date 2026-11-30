@@ -490,8 +490,6 @@ window.MOONCURB_I18N = {
       "alt_city_skyline_behind_the_difficulty": "City skyline behind the difficulty selection screen",
       "gallery_downtown_bistro": "Downtown bistro",
       "alt_painted_street_corner_with_a_bistro": "Painted street corner with a bistro",
-      "gallery_all_396_boards": "All 396 boards",
-      "alt_all_396_mooncurb_campaign": "All 396 MoonCurb campaign intersections across Easy, Medium, Hard, and Extreme",
       "aria_how_to_play_chapters": "How to play chapters",
       "help_views": "Views",
       "help_change_the_board_view": "Change the board view",
