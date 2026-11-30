@@ -4,7 +4,7 @@ Static GitHub Pages site for **MoonCurb · Parking Rush**, an offline sliding-bl
 
 ## Structure
 
-- `index.html` — Game overview, updates, playable board, guide, and gallery. The update section covers the unlocked-round picker, the 30-language selector, and the more legible Help and Settings screens.
+- `index.html` — Game overview, gameplay screenshots, playable board, guide, and gallery.
 - `trailer.html` — Dedicated gameplay trailer watch page with `VideoObject` structured data.
 - `support.html` — Installation, saved progress, controls, accessibility, and troubleshooting.
 - `faq.html` — A separate page for frequently asked questions, linked from the navigation and Support.
@@ -16,15 +16,19 @@ Static GitHub Pages site for **MoonCurb · Parking Rush**, an offline sliding-bl
 
 ## Site presentation
 
-The site uses shared CSS and vanilla JavaScript with no build step. Serve the repository with a static HTTP server. When testing the custom 404 page, mount the site under `/mooncurb-site/` to match GitHub Pages so project-root links resolve from missing nested URLs as well. Contrast (`F9`) increases contrast across every page. The Microsoft Store link in the header jumps to the download section, where the matching button opens the MoonCurb Microsoft Store product page (`9P0P6C56KXL4`). The closing button fades from curb-amber to pale mint and back once when it enters view, remaining static under reduced motion or forced colors.
+The site uses shared CSS and vanilla JavaScript with no build step. Serve the repository with a static HTTP server. When testing the custom 404 page, mount the site under `/mooncurb-site/` to match GitHub Pages so project-root links resolve from missing nested URLs as well. Contrast (`F9`) increases contrast across every page. The Microsoft Store link in the header jumps to the download section, where the matching button opens the MoonCurb Microsoft Store product page (`9P0P6C56KXL4`). The closing button briefly deepens its blue once when it enters view, remaining static under reduced motion or forced colors.
+
+The website uses Midnight Navy (`#0B0F1A`), Crisp White (`#FFFFFF`), and a single Electric Blue (`#0066FF`) accent. Links have white text and blue underlines; primary actions have white text on blue, with a deeper blue hover state. Contrast mode switches to a black-and-white palette. Original screenshots, artwork, and the playable board's vehicle colors stay unchanged.
 
 Gameplay videos use seekable, fast-start inline MP4s with `preload="none"`. The 60-second trailer was recorded in the Windows v0.0.4 build. It shows the 3D streets and walking pedestrians, the illustrated and high-contrast wooden boards, the language picker, and the Juniper Street Bakery arrival. The 1280×720 video keeps the game sound effects and uses the original MoonCurb opening theme. The poster on both pages is a still from that recording. Gallery links open the full-size image without JavaScript and an accessible `<dialog>` lightbox when JavaScript is active. Gallery thumbnails and the responsive homepage artwork use WebP.
+
+The five gameplay screenshots below the homepage stats show the welcome screen, difficulty picker, overhead and angled gameplay, and 2D-Simple board in that order. They use WebP thumbnails and lossless full-size images in their own lightbox group.
 
 The website's [language list](./assets/js/i18n-data.js) follows the Windows game's 30 options and their order. English (US) is the default when no preference has been set. Regional and script variants have separate choices. A supported `?lang=tr` (or any other listed locale code) overrides the saved choice. Older links still work, as do the game's `zh-cn` and `zh-tw` codes for `zh-Hans` and `zh-Hant`. Each non-default locale has a JSON catalog in [locales](./assets/js/locales/) that loads only when selected.
 
 When changing text, keep each catalog's keys and `{placeholders}` in sync with English. Run `python tests/test_locales.py` to check catalog and page references.
 
-All seven toolbars put Language after Menu, Contrast, and Microsoft Store in both visual and keyboard order. A navy navigation strip separates the page links from the color-coded controls; each control has a visible label, text at 1.125rem, a minimum height of 3.25rem, and a 4px keyboard focus outline. Current links and the active Contrast toggle are underlined so color isn't their only cue. At narrow widths and high zoom, the toolbar and expanded menu wrap and scroll with the page.
+All seven toolbars put Language after Menu, Contrast, and Microsoft Store in both visual and keyboard order. A navy navigation strip separates the page links from the blue-accented controls; each control has a visible label, text at 1.125rem, a minimum height of 3.25rem, and a 4px keyboard focus outline. Current links and the active Contrast toggle are underlined so color isn't their only cue. At narrow widths and high zoom, the toolbar and expanded menu wrap and scroll with the page.
 
 The gallery includes the game's welcome screen and art, the 2D-Simple wooden board, gameplay, menus, Help, Settings, and bakery scenes. Capture new gameplay in an isolated game copy with separate save data. Use 768×432 thumbnails for standard 16:9 captures and responsive artwork for the hero.
 

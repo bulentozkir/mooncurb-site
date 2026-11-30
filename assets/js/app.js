@@ -489,10 +489,10 @@
   // 4-Track x 99-Round Campaign Atlas Explorer
   // =========================================================================
   const SCENES = [
-    { idx: 0, color: "#e5a93c", count: 100 },
-    { idx: 1, color: "#5a9be6", count: 100 },
-    { idx: 2, color: "#7bd1be", count: 100 },
-    { idx: 3, color: "#e07a9a", count: 96 },
+    { idx: 0, count: 100 },
+    { idx: 1, count: 100 },
+    { idx: 2, count: 100 },
+    { idx: 3, count: 96 },
   ];
   const TIERS = [
     { key: "Easy", parRange: "Par 3–8" },
@@ -575,7 +575,6 @@
 
     list.forEach((entry, idx) => {
       const [, par, , sceneIdx, , isTwin] = entry;
-      const sc = SCENES[sceneIdx] || SCENES[0];
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "round-cell";
@@ -583,7 +582,6 @@
       if (activeSceneFilter !== null && sceneIdx !== activeSceneFilter) btn.classList.add("dimmed");
       btn.dataset.index = String(idx);
       btn.dataset.scene = String(sceneIdx);
-      btn.style.setProperty("--cell-color", sc.color);
       btn.setAttribute("aria-pressed", String(idx === selectedRoundIdx));
       labelRoundCell(btn, idx, entry);
 
@@ -648,7 +646,6 @@
       btn.className = "region-btn";
       btn.dataset.scene = String(sc.idx);
       btn.setAttribute("aria-pressed", "false");
-      btn.style.setProperty("--reg-color", sc.color);
       const name = document.createElement("span");
       name.className = "region-name";
       name.textContent = t(`scene_${sc.idx}`);
