@@ -11,7 +11,7 @@
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/19-Bakery-Spoken-Dialogue.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/intro-street-1440.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/hero-intersection-1280.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/17-Game-Introduction.png</image:loc>
@@ -26,7 +26,7 @@
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/art-intro-keyart.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/18-Gameplay-Simple-2D.png</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-simple.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/logos/MoonCurb-Logo-1920x1080.png</image:loc>
@@ -38,34 +38,34 @@
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/logos/MoonCurb-BoxArt-1080x1080.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/01-Gameplay-Easy-Bakery01.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-overhead.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/03-Gameplay-Medium-Crossings.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-hybrid.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/04-Gameplay-TopDown-2D.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-illustrated.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/05-Gameplay-Extreme-Gridlock.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-level-picker.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/06-Celebration-Juniper-Bakery.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-welcome.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-difficulty-selection.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/09-Help-Practice-Tutorial.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/16-Copyrights-Modal.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/10-Settings-Accessibility.png</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/08-Startup-Four-Tracks.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/09-Help-Practice-Tutorial.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/13-Style-Sculpted-3D.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/14-Style-Illustrated-25D.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/15-Solution-Bulb-Unlocked.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/sun-tzu-portrait.webp</image:loc>
@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/support.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/faq.html</loc>
@@ -109,7 +109,7 @@
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/copyright.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/16-Copyrights-Modal.webp</image:loc>
     </image:image>

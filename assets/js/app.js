@@ -56,7 +56,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=26`, localeDirectory);
+      const url = new URL(`${code}.json?v=27`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -1385,10 +1385,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=26`;
+    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=27`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=26`;
+      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=27`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1527,11 +1527,11 @@
   }
 
   const STYLE_CAPTURES = {
-    simple: "gameplay-hard-02-simple.webp",
-    topdown: "gameplay-hard-02-overhead.webp",
-    hybrid: "03-Gameplay-Medium-Crossings.png",
-    sculpted: "13-Style-Sculpted-3D.png",
-    illustrated: "gameplay-hard-02-illustrated.webp",
+    simple: "gameplay-simple.webp",
+    topdown: "gameplay-overhead.webp",
+    hybrid: "gameplay-hybrid.webp",
+    sculpted: "gameplay-hybrid.webp",
+    illustrated: "gameplay-illustrated.webp",
   };
   let activeStyle = "topdown";
 
@@ -1545,9 +1545,9 @@
     const asset = STYLE_CAPTURES[activeStyle];
     const modeTitle = t(`style_${activeStyle}_title`);
     const boardView = activeStyle === "simple" || activeStyle === "topdown";
-    img.src = `assets/thumbnails/${asset.replace(/\.png$/, ".webp")}?v=26`;
+    img.src = `assets/thumbnails/${asset.replace(/\.png$/, ".webp")}?v=27`;
     img.alt = t(`style_${activeStyle}_alt`);
-    link.href = `assets/screenshots/${asset}?v=26`;
+    link.href = `assets/screenshots/${asset}?v=27`;
     link.dataset.lightboxTitle = modeTitle;
     if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
     if (title) title.textContent = modeTitle;

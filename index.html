@@ -67,9 +67,9 @@
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/hero-intersection-1440.webp",
-          "width": 1440,
-          "height": 810
+          "url": "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/hero-intersection-1280.webp",
+          "width": 1280,
+          "height": 720
         }
       },
       {
@@ -77,6 +77,7 @@
         "@id": "https://bulentozkir.github.io/mooncurb-site/#game",
         "name": "MoonCurb",
         "alternateName": "MoonCurb · Parking Rush",
+        "softwareVersion": "0.0.5",
         "url": "https://bulentozkir.github.io/mooncurb-site/",
         "sameAs": "https://apps.microsoft.com/detail/9P0P6C56KXL4",
         "installUrl": "https://apps.microsoft.com/detail/9P0P6C56KXL4",
@@ -140,20 +141,23 @@
           }
         ],
         "screenshot": [
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/17-Game-Introduction.png",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-welcome.webp",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-difficulty-selection.webp",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-language-selector.webp",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-overhead.webp",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-illustrated.webp",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-simple.webp",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/gameplay-hybrid.webp",
           "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/10-Settings-Accessibility.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/14-Style-Illustrated-25D.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/15-Solution-Bulb-Unlocked.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/03-Gameplay-Medium-Crossings.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/13-Style-Sculpted-3D.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/04-Gameplay-TopDown-2D.png",
-          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/06-Celebration-Juniper-Bakery.png"
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/09-Help-Practice-Tutorial.png",
+          "https://bulentozkir.github.io/mooncurb-site/assets/screenshots/19-Bakery-Spoken-Dialogue.png"
         ],
         "featureList": [
           "396 puzzles from Easy to Extreme, plus a practice board",
           "Angled, overhead, and simplified wooden board views",
           "Mouse, keyboard, touch, and gamepad controls",
+          "Directional arrows mark legal stops for the selected car",
+          "The complete board and menus adapt to the game window",
           "One free hint per round and step-by-step solutions",
           "Replay completed rounds or start the next unlocked round from the level picker",
           "High-contrast Help and Settings, larger text, and reduced motion options",
@@ -167,7 +171,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=18">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=18">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=26">
+  <link rel="stylesheet" href="assets/css/styles.css?v=27">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link" data-i18n="missing_skip_to_main_content">Skip to main content</a>
@@ -244,26 +248,32 @@
             Slide cars out of the way so the red car can reach Juniper Street Bakery.
           </p>
           <div class="cta-row">
-            <a href="trailer.html" class="btn-primary">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-              <span data-i18n="watch_trailer">Watch trailer</span>
+            <a href="#get-mooncurb" class="btn-primary">
+              <span data-i18n="find_store">Find on Microsoft Store</span>
             </a>
             <a href="#playable" class="btn-secondary">
               <span data-i18n="hero_explore">Try a board</span>
               <span class="arrow arrow-next" aria-hidden="true"></span>
             </a>
           </div>
+          <div class="hero-support">
+            <p data-i18n="msstore_banner_sub">Windows 10 and 11 · Offline play · No timers or ads</p>
+            <a href="trailer.html" class="hero-trailer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+              <span data-i18n="trailer_watch_the_60_second_trailer">Watch the 60-second trailer</span>
+            </a>
+          </div>
         </div>
 
         <figure class="hero-plate">
-          <img src="assets/art/intro-street-768.webp"
-            srcset="assets/art/intro-street-480.webp 480w, assets/art/intro-street-768.webp 768w, assets/art/intro-street-1440.webp 1440w"
+          <img src="assets/screenshots/hero-intersection-768.webp?v=27"
+            srcset="assets/screenshots/hero-intersection-480.webp?v=27 480w, assets/screenshots/hero-intersection-768.webp?v=27 768w, assets/screenshots/hero-intersection-1280.webp?v=27 1280w"
             sizes="(max-width: 400px) calc(100vw - 32px), (max-width: 760px) 92vw, (max-width: 1344px) 53vw, 706px"
-            alt="The red car, exit gate, and bakery on Juniper Street at night"
-            width="768" height="432" fetchpriority="high" data-i18n-alt="alt_the_red_car_exit_gate_and_bakery_on">
+            alt="Painted cars on the Illustrated 2.5D board"
+            width="1280" height="720" fetchpriority="high" data-i18n-alt="style_illustrated_alt">
           <figcaption>
-            <strong data-i18n="scene_0">Juniper Street Bakery</strong>
-            <span class="plate-kind" data-i18n="filter_art">Artwork</span>
+            <strong data-i18n="style_illustrated_title">Illustrated 2.5D</strong>
+            <span class="plate-kind"><span data-i18n="gameplay_still">In-game screenshot</span> · <bdi dir="ltr">v0.0.5</bdi></span>
           </figcaption>
         </figure>
       </div>
@@ -301,28 +311,29 @@
     <section id="gameplay-screenshots" class="section" aria-labelledby="gameplay-screenshots-title">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow" data-i18n="gallery_eyebrow">Gallery</p>
+          <p class="eyebrow"><span data-i18n="gameplay_still">In-game screenshot</span> · <bdi dir="ltr">v0.0.5</bdi></p>
           <h2 class="section-title" id="gameplay-screenshots-title" data-i18n="filter_gameplay">Gameplay</h2>
+          <p class="section-sub" data-i18n="game_window_fit">The whole board and every menu stay in view as you resize the game window.</p>
         </div>
         <div class="gameplay-grid" data-viewer-group>
-          <a class="gameplay-shot" href="assets/screenshots/game-welcome.webp" data-lightbox-title="Welcome screen" data-i18n-lightbox-title="gallery_welcome_screen">
-            <img class="gallery-thumb" src="assets/thumbnails/game-welcome.webp" alt="MoonCurb welcome screen with the Start button and language choices" width="768" height="481" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_welcome_screen_with_the_start">
+          <a class="gameplay-shot" href="assets/screenshots/game-welcome.webp?v=27" data-lightbox-title="Welcome screen" data-i18n-lightbox-title="gallery_welcome_screen">
+            <img class="gallery-thumb" src="assets/thumbnails/game-welcome.webp?v=27" alt="MoonCurb welcome screen with the Start button and language choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_welcome_screen_with_the_start">
             <div class="gallery-caption"><strong data-i18n="gallery_welcome_screen">Welcome screen</strong></div>
           </a>
-          <a class="gameplay-shot" href="assets/screenshots/game-difficulty-selection.webp" data-lightbox-title="Choose Easy, Medium, Hard, or Extreme" data-i18n-lightbox-title="gallery_choose_easy_medium_hard_or_extreme">
-            <img class="gallery-thumb" src="assets/thumbnails/game-difficulty-selection.webp" alt="MoonCurb track selection with Easy, Medium, Hard, and Extreme" width="768" height="480" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_track_selection_with_easy">
+          <a class="gameplay-shot" href="assets/screenshots/game-difficulty-selection.webp?v=27" data-lightbox-title="Choose Easy, Medium, Hard, or Extreme" data-i18n-lightbox-title="gallery_choose_easy_medium_hard_or_extreme">
+            <img class="gallery-thumb" src="assets/thumbnails/game-difficulty-selection.webp?v=27" alt="MoonCurb track selection with Easy, Medium, Hard, and Extreme" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_track_selection_with_easy">
             <div class="gallery-caption"><strong data-i18n="guide_start_title">Choose a difficulty</strong></div>
           </a>
-          <a class="gameplay-shot" href="assets/screenshots/gameplay-hard-02-overhead.webp" data-lightbox-title="Overhead 2D" data-i18n-lightbox-title="style_topdown_title">
-            <img class="gallery-thumb" src="assets/thumbnails/gameplay-hard-02-overhead.webp" alt="Painted cars on the Illustrated 2.5D board" width="768" height="480" loading="lazy" decoding="async" data-i18n-alt="style_illustrated_alt">
+          <a class="gameplay-shot" href="assets/screenshots/gameplay-overhead.webp?v=27" data-lightbox-title="Overhead 2D" data-i18n-lightbox-title="style_topdown_title">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-overhead.webp?v=27" alt="The street board viewed from directly above" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_topdown_alt">
             <div class="gallery-caption"><strong data-i18n="style_topdown_title">Overhead 2D</strong></div>
           </a>
-          <a class="gameplay-shot" href="assets/screenshots/gameplay-hard-02-illustrated.webp" data-lightbox-title="Illustrated 2.5D" data-i18n-lightbox-title="style_illustrated_title">
-            <img class="gallery-thumb" src="assets/thumbnails/gameplay-hard-02-illustrated.webp" alt="Painted cars on the Illustrated 2.5D board" width="768" height="481" loading="lazy" decoding="async" data-i18n-alt="style_illustrated_alt">
+          <a class="gameplay-shot" href="assets/screenshots/gameplay-illustrated.webp?v=27" data-lightbox-title="Illustrated 2.5D" data-i18n-lightbox-title="style_illustrated_title">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-illustrated.webp?v=27" alt="Painted cars on the Illustrated 2.5D board" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_illustrated_alt">
             <div class="gallery-caption"><strong data-i18n="style_illustrated_title">Illustrated 2.5D</strong></div>
           </a>
-          <a class="gameplay-shot" href="assets/screenshots/gameplay-hard-02-simple.webp" data-lightbox-title="2D-Simple" data-i18n-lightbox-title="style_simple_title">
-            <img class="gallery-thumb" src="assets/thumbnails/gameplay-hard-02-simple.webp" alt="Overhead board with large wooden blocks in place of cars" width="768" height="475" loading="lazy" decoding="async" data-i18n-alt="style_simple_alt">
+          <a class="gameplay-shot" href="assets/screenshots/gameplay-simple.webp?v=27" data-lightbox-title="2D-Simple" data-i18n-lightbox-title="style_simple_title">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-simple.webp?v=27" alt="Overhead board with large wooden blocks in place of cars" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_simple_alt">
             <div class="gallery-caption"><strong data-i18n="style_simple_title">2D-Simple</strong></div>
           </a>
         </div>
@@ -566,8 +577,8 @@
 
         <div class="temple-frame style-showcase">
           <figure class="style-showcase-plate">
-            <a id="style-showcase-link" href="assets/screenshots/gameplay-hard-02-overhead.webp?v=26" data-lightbox-title="Overhead 2D">
-              <img id="style-showcase-img" src="assets/thumbnails/gameplay-hard-02-overhead.webp?v=26" alt="Illustrated board viewed from above" width="768" height="480" loading="lazy" decoding="async">
+            <a id="style-showcase-link" href="assets/screenshots/gameplay-overhead.webp?v=27" data-lightbox-title="Overhead 2D">
+              <img id="style-showcase-img" src="assets/thumbnails/gameplay-overhead.webp?v=27" alt="Illustrated board viewed from above" width="768" height="432" loading="lazy" decoding="async">
             </a>
           </figure>
           <div class="style-showcase-copy">
@@ -587,13 +598,13 @@
         </div>
 
         <div class="bestiary-banners" data-viewer-group>
-          <a class="bestiary-plate-btn" href="assets/vehicles/plate-downtown-fleet.png?v=18" data-lightbox-title="Hybrid, Sculpted 3D, and Illustrated 2.5D side by side" data-i18n-lightbox-title="fleet_hybrid_sculpted_3d_and_illustrated_2">
-            <img src="assets/vehicles/plate-downtown-fleet.png?v=18" alt="Three-panel comparison of Hybrid, Sculpted 3D, and Illustrated 2.5D on Medium Round 15" width="1040" height="400" loading="lazy" decoding="async" data-i18n-alt="alt_three_panel_comparison_of_hybrid">
-            <div class="gallery-caption"><strong data-i18n="fleet_hybrid_sculpted_3d_illustrated_2_5d">Hybrid · Sculpted 3D · Illustrated 2.5D</strong><span data-i18n="fleet_style_comparison">Style comparison</span></div>
+          <a class="bestiary-plate-btn" href="assets/screenshots/gameplay-hybrid.webp?v=27" data-lightbox-title="Hybrid" data-i18n-lightbox-title="style_hybrid_title">
+            <img src="assets/thumbnails/gameplay-hybrid.webp?v=27" alt="Sculpted street board paired with illustrated menu and bakery scenes" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_hybrid_alt">
+            <div class="gallery-caption"><strong data-i18n="style_hybrid_title">Hybrid</strong><span data-i18n="style_visual_style">Visual style</span></div>
           </a>
 
-          <a class="bestiary-plate-btn" href="assets/vehicles/plate-bakery-celebration.png?v=18" data-lightbox-title="Juniper Street Bakery celebration with Sun Tzu and the Bakery Lady" data-i18n-lightbox-title="fleet_juniper_street_bakery_celebration_with">
-            <img src="assets/vehicles/plate-bakery-celebration.png?v=18" alt="Juniper Street Bakery at night with the red car parked at the curb and speech balloons from Sun Tzu and the Bakery Lady" width="1040" height="400" loading="lazy" decoding="async" data-i18n-alt="alt_juniper_street_bakery_at_night_with">
+          <a class="bestiary-plate-btn" href="assets/screenshots/19-Bakery-Spoken-Dialogue.png?v=27" data-lightbox-title="Sun Tzu and the Bakery Lady" data-i18n-lightbox-title="celebration_sun_tzu_and_the_bakery_lady">
+            <img src="assets/thumbnails/19-Bakery-Spoken-Dialogue.webp?v=27" alt="Sun Tzu and the Bakery Lady talk outside the bakery" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_bakery_alt">
             <div class="gallery-caption"><strong data-i18n="celebration_title">Juniper Street Bakery</strong><span data-i18n="fleet_after_a_round">After a round</span></div>
           </a>
         </div>
@@ -710,8 +721,8 @@
 
         <div class="bakery-feature">
           <figure class="temple-frame bakery-feature-plate" data-viewer-group>
-            <a href="assets/screenshots/19-Bakery-Spoken-Dialogue.png?v=26" data-lightbox-title="Sun Tzu and the Bakery Lady" data-i18n-lightbox-title="celebration_sun_tzu_and_the_bakery_lady">
-              <img src="assets/thumbnails/19-Bakery-Spoken-Dialogue.webp?v=26" alt="Sun Tzu and the Bakery Lady talk outside the bakery" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_bakery_alt">
+            <a href="assets/screenshots/19-Bakery-Spoken-Dialogue.png?v=27" data-lightbox-title="Sun Tzu and the Bakery Lady" data-i18n-lightbox-title="celebration_sun_tzu_and_the_bakery_lady">
+              <img src="assets/thumbnails/19-Bakery-Spoken-Dialogue.webp?v=27" alt="Sun Tzu and the Bakery Lady talk outside the bakery" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_bakery_alt">
             </a>
             <figcaption class="gallery-caption">
               <strong data-i18n="gameplay_still">In-game screenshot</strong>
@@ -875,13 +886,13 @@
         </div>
 
         <div class="gallery-grid" data-viewer-group>
-          <a class="gallery-item" data-category="bakery" href="assets/screenshots/19-Bakery-Spoken-Dialogue.png?v=26" data-lightbox-title="Sun Tzu and the Bakery Lady" data-i18n-lightbox-title="celebration_sun_tzu_and_the_bakery_lady">
-            <img class="gallery-thumb" src="assets/thumbnails/19-Bakery-Spoken-Dialogue.webp?v=26" alt="Sun Tzu and the Bakery Lady talk outside the bakery" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_bakery_alt">
+          <a class="gallery-item" data-category="bakery" href="assets/screenshots/19-Bakery-Spoken-Dialogue.png?v=27" data-lightbox-title="Sun Tzu and the Bakery Lady" data-i18n-lightbox-title="celebration_sun_tzu_and_the_bakery_lady">
+            <img class="gallery-thumb" src="assets/thumbnails/19-Bakery-Spoken-Dialogue.webp?v=27" alt="Sun Tzu and the Bakery Lady talk outside the bakery" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_bakery_alt">
             <div class="gallery-caption"><strong data-i18n="celebration_sun_tzu_and_the_bakery_lady">Sun Tzu and the Bakery Lady</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/game-language-selector.webp" data-lightbox-title="Select language" data-i18n-lightbox-title="update_select_language">
-            <img class="gallery-thumb" src="assets/thumbnails/game-language-selector.webp" alt="MoonCurb language picker showing all 30 choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="update_languages_alt">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/game-language-selector.webp?v=27" data-lightbox-title="Select language" data-i18n-lightbox-title="update_select_language">
+            <img class="gallery-thumb" src="assets/thumbnails/game-language-selector.webp?v=27" alt="MoonCurb language picker showing all 30 choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="update_languages_alt">
             <div class="gallery-caption"><strong data-i18n="update_select_language">Select language</strong></div>
           </a>
 
@@ -890,13 +901,13 @@
             <div class="gallery-caption"><strong data-i18n="scene_0">Juniper Street Bakery</strong><span data-i18n="filter_art">Artwork</span></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/17-Game-Introduction.png?v=21" data-lightbox-title="MoonCurb welcome screen" data-i18n-lightbox-title="update_mooncurb_welcome_screen">
-            <img class="gallery-thumb" src="assets/thumbnails/17-Game-Introduction.webp?v=21" alt="MoonCurb welcome screen with the Start button and language choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_welcome_screen_with_the_start">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/17-Game-Introduction.png?v=27" data-lightbox-title="MoonCurb welcome screen" data-i18n-lightbox-title="update_mooncurb_welcome_screen">
+            <img class="gallery-thumb" src="assets/thumbnails/17-Game-Introduction.webp?v=27" alt="MoonCurb welcome screen with the Start button and language choices" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_welcome_screen_with_the_start">
             <div class="gallery-caption"><strong data-i18n="gallery_welcome_screen">Welcome screen</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/18-Gameplay-Simple-2D.png?v=18" data-lightbox-title="2D-Simple — Medium Round 15" data-i18n-lightbox-title="gallery_2d_simple_medium_round_15">
-            <img class="gallery-thumb" src="assets/thumbnails/18-Gameplay-Simple-2D.webp?v=18" alt="Medium Round 15 with wooden blocks instead of cars" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_medium_round_15_with_wooden_blocks">
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/gameplay-simple.webp?v=27" data-lightbox-title="2D-Simple" data-i18n-lightbox-title="style_simple_title">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-simple.webp?v=27" alt="Overhead board with large wooden blocks in place of cars" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_simple_alt">
             <div class="gallery-caption"><strong data-i18n="style_simple_title">2D-Simple</strong><span data-i18n="gallery_wooden_board">Wooden board</span></div>
           </a>
 
@@ -905,59 +916,29 @@
             <div class="gallery-caption"><strong data-i18n="gallery_welcome_artwork">Welcome artwork</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/01-Gameplay-Easy-Bakery01.png?v=18" data-lightbox-title="Easy Round 1 — Par 3" data-i18n-lightbox-title="gallery_easy_round_1_par_3">
-            <img class="gallery-thumb" src="assets/thumbnails/01-Gameplay-Easy-Bakery01.webp?v=18" alt="Easy Round 1 viewed from above" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_easy_round_1_viewed_from_above">
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/gameplay-overhead.webp?v=27" data-lightbox-title="Easy Round 1 — Par 3" data-i18n-lightbox-title="gallery_easy_round_1_par_3">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-overhead.webp?v=27" alt="Easy Round 1 viewed from above" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_easy_round_1_viewed_from_above">
             <div class="gallery-caption"><strong data-i18n="trailer_easy_round_1">Easy Round 1</strong><span data-i18n="gallery_3_moves_to_solve">3 moves to solve</span></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/02-Gameplay-JamTwin-Bakery02.png?v=18" data-lightbox-title="Easy Round 2 — Par 4" data-i18n-lightbox-title="gallery_easy_round_2_par_4">
-            <img class="gallery-thumb" src="assets/thumbnails/02-Gameplay-JamTwin-Bakery02.webp?v=18" alt="Easy Round 2 with a slightly different opening layout" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_easy_round_2_with_a_slightly_different">
-            <div class="gallery-caption"><strong data-i18n="trailer_easy_round_2">Easy Round 2</strong><span data-i18n="gallery_4_moves_to_solve">4 moves to solve</span></div>
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/gameplay-illustrated.webp?v=27" data-lightbox-title="Illustrated 2.5D" data-i18n-lightbox-title="style_illustrated_title">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-illustrated.webp?v=27" alt="Painted cars on the Illustrated 2.5D board" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_illustrated_alt">
+            <div class="gallery-caption"><strong data-i18n="style_illustrated_title">Illustrated 2.5D</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/14-Style-Illustrated-25D.png?v=18" data-lightbox-title="Illustrated 2.5D — Medium Round 15" data-i18n-lightbox-title="gallery_illustrated_2_5d_medium_round_15">
-            <img class="gallery-thumb" src="assets/thumbnails/14-Style-Illustrated-25D.webp?v=18" alt="Medium Round 15 with painted cars and road tiles" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_medium_round_15_with_painted_cars_and">
-            <div class="gallery-caption"><strong data-i18n="style_illustrated_title">Illustrated 2.5D</strong><span data-i18n="gallery_medium_round_15">Medium Round 15</span></div>
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/game-level-picker.webp?v=27" data-lightbox-title="Replay unlocked rounds" data-i18n-lightbox-title="update_replay_heading">
+            <img class="gallery-thumb" src="assets/thumbnails/game-level-picker.webp?v=27" alt="Replay unlocked rounds" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="update_replay_heading">
+            <div class="gallery-caption"><strong data-i18n="update_replay_heading">Replay unlocked rounds</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/15-Solution-Bulb-Unlocked.png?v=18" data-lightbox-title="Hints and solutions — Medium Round 15" data-i18n-lightbox-title="gallery_hints_and_solutions_medium_round_15">
-            <img class="gallery-thumb" src="assets/thumbnails/15-Solution-Bulb-Unlocked.webp?v=18" alt="Medium Round 15 with a one-move hint and the unlocked solution button" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_medium_round_15_with_a_one_move_hint">
-            <div class="gallery-caption"><strong data-i18n="gallery_hints_and_solutions">Hints and solutions</strong><span data-i18n="gallery_medium_round_15">Medium Round 15</span></div>
+          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/gameplay-hybrid.webp?v=27" data-lightbox-title="Hybrid" data-i18n-lightbox-title="style_hybrid_title">
+            <img class="gallery-thumb" src="assets/thumbnails/gameplay-hybrid.webp?v=27" alt="Sculpted street board paired with illustrated menu and bakery scenes" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="style_hybrid_alt">
+            <div class="gallery-caption"><strong data-i18n="style_hybrid_title">Hybrid</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/03-Gameplay-Medium-Crossings.png?v=18" data-lightbox-title="Hybrid — Medium Round 15" data-i18n-lightbox-title="gallery_hybrid_medium_round_15">
-            <img class="gallery-thumb" src="assets/thumbnails/03-Gameplay-Medium-Crossings.webp?v=18" alt="Hybrid style on Medium Round 15 with numbered and patterned cars" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_hybrid_style_on_medium_round_15_with">
-            <div class="gallery-caption"><strong data-i18n="style_hybrid_title">Hybrid</strong><span data-i18n="gallery_medium_round_15">Medium Round 15</span></div>
-          </a>
-
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/13-Style-Sculpted-3D.png?v=18" data-lightbox-title="Sculpted 3D — Medium Round 15" data-i18n-lightbox-title="gallery_sculpted_3d_medium_round_15">
-            <img class="gallery-thumb" src="assets/thumbnails/13-Style-Sculpted-3D.webp?v=18" alt="Sculpted 3D style on Medium Round 15" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_sculpted_3d_style_on_medium_round_15">
-            <div class="gallery-caption"><strong data-i18n="style_sculpted_title">Sculpted 3D</strong><span data-i18n="gallery_medium_round_15">Medium Round 15</span></div>
-          </a>
-
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/04-Gameplay-TopDown-2D.png?v=18" data-lightbox-title="Hard Round 25 — 2D view" data-i18n-lightbox-title="gallery_hard_round_25_2d_view">
-            <img class="gallery-thumb" src="assets/thumbnails/04-Gameplay-TopDown-2D.webp?v=18" alt="Hard Round 25 in the 2D overhead view with numbered cars" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_hard_round_25_in_the_2d_overhead_view">
-            <div class="gallery-caption"><strong data-i18n="style_topdown_title">Overhead 2D</strong><span data-i18n="gallery_hard_round_25">Hard Round 25</span></div>
-          </a>
-
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/05-Gameplay-Extreme-Gridlock.png?v=18" data-lightbox-title="Extreme Round 99" data-i18n-lightbox-title="gallery_extreme_round_99">
-            <img class="gallery-thumb" src="assets/thumbnails/05-Gameplay-Extreme-Gridlock.webp?v=18" alt="Vehicles filling the streets in the final Extreme round" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_vehicles_filling_the_streets_in_the">
-            <div class="gallery-caption"><strong data-i18n="gallery_extreme_round_99">Extreme Round 99</strong><span data-i18n="gallery_36_moves_to_solve">36 moves to solve</span></div>
-          </a>
-
-          <a class="gallery-item" data-category="gameplay" href="assets/screenshots/11-Gameplay-High-Contrast.png?v=18" data-lightbox-title="High Contrast" data-i18n-lightbox-title="gallery_high_contrast">
-            <img class="gallery-thumb" src="assets/thumbnails/11-Gameplay-High-Contrast.webp?v=18" alt="Car markings stand out on a board in High Contrast" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_car_markings_stand_out_on_a_board_in">
-            <div class="gallery-caption"><strong data-i18n="gallery_high_contrast">High Contrast</strong><span data-i18n="gallery_hard_round_12">Hard Round 12</span></div>
-          </a>
-
-          <a class="gallery-item" data-category="bakery" href="assets/screenshots/06-Celebration-Juniper-Bakery.png?v=21" data-lightbox-title="Juniper Street Bakery" data-i18n-lightbox-title="celebration_title">
-            <img class="gallery-thumb" src="assets/thumbnails/06-Celebration-Juniper-Bakery.webp?v=21" alt="Juniper Street Bakery at night with dialogue from Sun Tzu and the Bakery Lady" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_juniper_street_bakery_at_night_with_2">
-            <div class="gallery-caption"><strong data-i18n="celebration_title">Juniper Street Bakery</strong><span data-i18n="fleet_after_a_round">After a round</span></div>
-          </a>
-
-          <a class="gallery-item" data-category="bakery" href="assets/screenshots/07-Celebration-Night-Dispatch.png?v=18" data-lightbox-title="Starlight Market and Bakery" data-i18n-lightbox-title="gallery_starlight_market_and_bakery">
-            <img class="gallery-thumb" src="assets/thumbnails/07-Celebration-Night-Dispatch.webp?v=18" alt="Starlight Market and Bakery celebration screen with Sun Tzu quote" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_starlight_market_and_bakery">
-            <div class="gallery-caption"><strong data-i18n="scene_3">Starlight Market &amp; Bakery</strong><span data-i18n="fleet_after_a_round">After a round</span></div>
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/16-Copyrights-Modal.png?v=27" data-lightbox-title="Credits" data-i18n-lightbox-title="btn_copyright">
+            <img class="gallery-thumb" src="assets/thumbnails/16-Copyrights-Modal.webp?v=27" alt="The credits screen in the game" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_the_credits_screen_in_the_game">
+            <div class="gallery-caption"><strong data-i18n="btn_copyright">Credits</strong></div>
           </a>
 
           <a class="gallery-item" data-category="art" href="assets/art/art-bakery-suntzu-night.webp?v=18" data-lightbox-title="Bakery illustration" data-i18n-lightbox-title="gallery_bakery_illustration">
@@ -965,24 +946,19 @@
             <div class="gallery-caption"><strong data-i18n="gallery_bakery_illustration">Bakery illustration</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/08-Startup-Four-Tracks.png?v=18" data-lightbox-title="Choose Easy, Medium, Hard, or Extreme" data-i18n-lightbox-title="gallery_choose_easy_medium_hard_or_extreme">
-            <img class="gallery-thumb" src="assets/thumbnails/08-Startup-Four-Tracks.webp?v=18" alt="MoonCurb track selection with Easy, Medium, Hard, and Extreme" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_track_selection_with_easy">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/08-Startup-Four-Tracks.png?v=27" data-lightbox-title="Choose Easy, Medium, Hard, or Extreme" data-i18n-lightbox-title="gallery_choose_easy_medium_hard_or_extreme">
+            <img class="gallery-thumb" src="assets/thumbnails/08-Startup-Four-Tracks.webp?v=27" alt="MoonCurb track selection with Easy, Medium, Hard, and Extreme" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_mooncurb_track_selection_with_easy">
             <div class="gallery-caption"><strong data-i18n="guide_start_title">Choose a difficulty</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/09-Help-Practice-Tutorial.png?v=21" data-lightbox-title="How to play — practice board" data-i18n-lightbox-title="gallery_how_to_play_practice_board">
-            <img class="gallery-thumb" src="assets/thumbnails/09-Help-Practice-Tutorial.webp?v=21" alt="Help screen with a practice board beside the instructions" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_help_screen_with_a_practice_board">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/09-Help-Practice-Tutorial.png?v=27" data-lightbox-title="How to play — practice board" data-i18n-lightbox-title="gallery_how_to_play_practice_board">
+            <img class="gallery-thumb" src="assets/thumbnails/09-Help-Practice-Tutorial.webp?v=27" alt="Help screen with a practice board beside the instructions" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_help_screen_with_a_practice_board">
             <div class="gallery-caption"><strong data-i18n="practice_board">Practice board</strong></div>
           </a>
 
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/10-Settings-Accessibility.png?v=21" data-lightbox-title="Settings — controls, audio, and accessibility" data-i18n-lightbox-title="gallery_settings_controls_audio_and">
-            <img class="gallery-thumb" src="assets/thumbnails/10-Settings-Accessibility.webp?v=21" alt="Game settings for board views, accessibility, and audio" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_settings_alt">
+          <a class="gallery-item" data-category="ui" href="assets/screenshots/10-Settings-Accessibility.png?v=27" data-lightbox-title="Settings — controls, audio, and accessibility" data-i18n-lightbox-title="gallery_settings_controls_audio_and">
+            <img class="gallery-thumb" src="assets/thumbnails/10-Settings-Accessibility.webp?v=27" alt="Game settings for board views, accessibility, and audio" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="guide_settings_alt">
             <div class="gallery-caption"><strong data-i18n="guide_settings_part">Settings</strong></div>
-          </a>
-
-          <a class="gallery-item" data-category="ui" href="assets/screenshots/12-Turkish-Locale-Gameplay.png?v=18" data-lightbox-title="Playing in Turkish" data-i18n-lightbox-title="gallery_playing_in_turkish">
-            <img class="gallery-thumb" src="assets/thumbnails/12-Turkish-Locale-Gameplay.webp?v=18" alt="Medium Round 8 with Turkish controls" width="768" height="432" loading="lazy" decoding="async" data-i18n-alt="alt_medium_round_8_with_turkish_controls">
-            <div class="gallery-caption"><strong data-i18n="gallery_playing_in_turkish">Playing in Turkish</strong></div>
           </a>
 
           <a class="gallery-item" data-category="art" href="assets/logos/MoonCurb-Logo-1024x1024.png?v=18" data-lightbox-title="MoonCurb app icon" data-i18n-lightbox-title="gallery_mooncurb_app_icon">
@@ -1034,14 +1010,23 @@
             <a
               class="help-plate-frame"
               id="help-plate-btn"
-              href="assets/screenshots/08-Startup-Four-Tracks.png?v=18"
+              href="assets/screenshots/08-Startup-Four-Tracks.png?v=27"
               data-lightbox-title="Choose a difficulty"
             >
-              <img id="help-plate-img" src="assets/thumbnails/08-Startup-Four-Tracks.webp?v=18" alt="Difficulty screen with Easy, Medium, Hard, and Extreme" width="768" height="432" loading="lazy" decoding="async">
+              <img id="help-plate-img" src="assets/thumbnails/08-Startup-Four-Tracks.webp?v=27" alt="Difficulty screen with Easy, Medium, Hard, and Extreme" width="768" height="432" loading="lazy" decoding="async">
             </a>
           </div>
 
-          <div class="help-callouts" id="help-callouts"></div>
+          <div class="help-callouts" id="help-callouts">
+            <div class="help-callout-item">
+              <h4 data-i18n="guide_start_heading_1">Pick a language</h4>
+              <p data-i18n="guide_start_body_1">Choose a language on the welcome screen, then press Start.</p>
+            </div>
+            <div class="help-callout-item">
+              <h4 data-i18n="guide_start_heading_2">Start anywhere</h4>
+              <p data-i18n="guide_start_body_2">Choose any of the four difficulties. Select Continue to return to a board you've already started.</p>
+            </div>
+          </div>
         </div>
 
         <div class="engine-proofs-grid">
@@ -1249,7 +1234,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/i18n-data.js?v=26" defer></script>
-  <script src="assets/js/app.js?v=26" defer></script>
+  <script src="assets/js/i18n-data.js?v=27" defer></script>
+  <script src="assets/js/app.js?v=27" defer></script>
 </body>
 </html>

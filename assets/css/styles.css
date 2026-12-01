@@ -518,10 +518,10 @@ select {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
   align-items: center;
-  gap: clamp(24px, 5vw, 72px);
-  min-block-size: 460px;
+  gap: clamp(24px, 4vw, 56px);
+  min-block-size: 500px;
   padding-block: clamp(48px, 6vw, 88px);
 }
 
@@ -531,8 +531,9 @@ select {
   border: 1px solid var(--line);
   border-radius: var(--plate-radius);
   background: var(--panel);
+  box-shadow: 0 16px 40px #0004;
 }
-.hero-plate img { inline-size: 100%; }
+.hero-plate img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
 .hero-plate figcaption {
   display: flex;
   flex-wrap: wrap;
@@ -561,10 +562,10 @@ select {
 }
 
 .eyebrow::before {
-  flex: 0 0 14px;
-  block-size: 10px;
+  flex: 0 0 24px;
+  align-self: center;
+  block-size: 2px;
   background-color: var(--accent);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   content: "";
 }
 
@@ -582,8 +583,13 @@ select {
   margin-block-start: 16px;
   max-inline-size: 44ch;
   color: var(--secondary);
+  font-size: 1.125rem;
 }
 .hero .cta-row, .recovery-grid .cta-row { margin-block-start: 24px; }
+.hero .cta-row { gap: 12px; }
+.hero :is(.btn-primary, .btn-secondary) { min-block-size: 54px; font-weight: 600; }
+.hero-support { display: grid; justify-items: start; gap: 8px; margin-block-start: 20px; color: var(--muted); font-size: .875rem; }
+.hero-trailer { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; }
 
 .stats-ribbon { border-block: 1px solid var(--line); }
 .stats-grid {
@@ -731,6 +737,10 @@ select {
   gap: 16px;
 }
 .walkthrough-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gameplay-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.gameplay-shot { grid-column: span 2; }
+.gameplay-shot:nth-child(-n + 2) { grid-column: span 3; }
+.gameplay-shot .gallery-caption { padding: 16px; }
 .bestiary-banners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .engine-proofs-grid, .cast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
@@ -782,7 +792,7 @@ a[data-lightbox-title]:hover {
 .gallery-thumb, .sanctum-shot-btn img, .help-plate-frame img { inline-size: 100%; }
 .gallery-thumb { aspect-ratio: 16 / 9; object-fit: contain; background: var(--deep); }
 .logo-showcase-card img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--deep); }
-.bestiary-plate-btn img { inline-size: 100%; aspect-ratio: 13 / 5; object-fit: contain; background: var(--deep); }
+.bestiary-plate-btn img { inline-size: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--deep); }
 .gallery-caption {
   display: grid;
   justify-items: start;
@@ -1810,6 +1820,8 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .walkthrough-grid, .relics-grid, .gallery-grid, .gameplay-grid, .cast-grid, .enemies-grid, .engine-proofs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .gameplay-shot, .gameplay-shot:nth-child(-n + 2) { grid-column: auto; }
+  .gameplay-shot:first-child { grid-column: 1 / -1; }
   .boards-rail, .help-tabs-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -1837,6 +1849,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
+  .quick-nav { display: none; }
   .language-picker { flex: 1 1 100%; grid-template-columns: auto minmax(0, 1fr); }
   .language-picker > span { padding-block: .5rem; }
   .quick-nav-link { flex: 1 1 min(100%, 8rem); }
