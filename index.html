@@ -167,7 +167,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="assets/logos/MoonCurb-Logo-128x128.png?v=18">
   <link rel="apple-touch-icon" sizes="150x150" href="assets/logos/MoonCurb-Logo-150x150.png?v=18">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/css/styles.css?v=24">
+  <link rel="stylesheet" href="assets/css/styles.css?v=25">
 </head>
 <body data-page="home">
   <a href="#main-content" class="skip-link" data-i18n="missing_skip_to_main_content">Skip to main content</a>
@@ -375,16 +375,18 @@
           <div class="audio-deck">
             <div class="audio-deck-heading">
               <div>
-                <h3 data-i18n="soundtrack_label">Soundtrack</h3>
+                <h3 id="soundtrack" data-i18n="soundtrack_label">Soundtrack</h3>
                 <span class="audio-deck-meta" id="audio-track-meta">Gameplay music</span>
               </div>
+              <a href="copyright.html" data-i18n="btn_copyright">Credits</a>
             </div>
             <div class="audio-deck-controls">
               <label class="track-picker">
                 <span class="sr-only" data-i18n="soundtrack_label">Soundtrack</span>
                 <select id="audio-track">
-                  <option value="0" data-i18n="gameplay_music">Gameplay music</option>
-                  <option value="1" data-i18n="opening_theme">Opening theme</option>
+                  <option value="0" lang="en" dir="ltr">[NCS 8BIT] DEAF KEV - Invincible 8bit</option>
+                  <option value="1" lang="en" dir="ltr">Rob Gasser - Ricochet</option>
+                  <option value="2" data-i18n="opening_theme">Opening theme</option>
                 </select>
               </label>
               <audio id="mc-audio" class="audio-player" controls src="assets/media/mooncurb.mp3?v=16" preload="none" aria-label="MoonCurb soundtrack" data-i18n-aria-label="aria_mooncurb_soundtrack"></audio>
@@ -1226,6 +1228,6 @@
   </footer>
 
   <script src="assets/js/i18n-data.js?v=22" defer></script>
-  <script src="assets/js/app.js?v=23" defer></script>
+  <script src="assets/js/app.js?v=25" defer></script>
 </body>
 </html>

@@ -717,7 +717,7 @@ select {
 }
 .audio-deck-heading h3 { font-size: 1rem; }
 .audio-deck-meta { color: var(--muted); font-size: .875rem; }
-.track-picker { flex: 1 1 220px; }
+.track-picker { flex: 1 1 220px; min-inline-size: 0; max-inline-size: 100%; }
 .track-picker select { inline-size: 100%; font-size: .925rem; }
 .audio-player { flex: 2 1 240px; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
 .media-error { padding: 12px 16px; color: var(--warning); }

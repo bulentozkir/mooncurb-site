@@ -428,9 +428,9 @@
     });
   }
 
-  // Dual 432 Hz Soundtrack Player (matching relicmaze-site track switcher)
   function initSoundtrack() {
     const audio = document.getElementById("mc-audio");
+    const trailer = document.getElementById("trailer-video");
     const menuButton = document.getElementById("toolbar-music-btn");
     const picker = document.getElementById("audio-track");
     const metaLabel = document.getElementById("audio-track-meta");
@@ -438,6 +438,7 @@
     if (!audio) return;
     const tracks = [
       { src: "assets/media/mooncurb.mp3?v=16", label: "gameplay_music" },
+      { src: "assets/media/mooncurb2.mp3?v=25", label: "gameplay_music" },
       { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", label: "opening_theme" },
     ];
     let track = 0;
@@ -464,6 +465,7 @@
 
     audio.addEventListener("play", () => {
       if (error) error.hidden = true;
+      if (trailer) trailer.muted = true;
       menuButton?.setAttribute("aria-pressed", "true");
     });
     audio.addEventListener("pause", () => menuButton?.setAttribute("aria-pressed", "false"));
@@ -473,7 +475,15 @@
       if (audio.paused) audio.play().catch(reportAudioError);
       else audio.pause();
     });
-    picker?.addEventListener("change", () => setTrack(Number(picker.value), !audio.paused));
+    picker?.addEventListener("change", () => setTrack(Number(picker.value), !audio.paused || Boolean(trailer && !trailer.paused)));
+    trailer?.addEventListener("play", () => {
+      if (trailer.muted) audio.play().catch(reportAudioError);
+    });
+    trailer?.addEventListener("pause", () => audio.pause());
+    trailer?.addEventListener("ended", () => audio.pause());
+    trailer?.addEventListener("volumechange", () => {
+      if (!trailer.muted) audio.pause();
+    });
   }
 
   const trailer = document.getElementById("trailer-video");
