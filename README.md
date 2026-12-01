@@ -26,6 +26,8 @@ The game's gameplay music alternates between `mooncurb.mp3` (“[NCS 8BIT] DEAF 
 
 The five gameplay screenshots below the homepage stats show the welcome screen, difficulty picker, overhead and angled gameplay, and 2D-Simple board in that order. They use WebP thumbnails and lossless full-size images in their own lightbox group.
 
+The bakery feature, gallery, and guide show the current v0.0.4 spoken dialogue and portrait reactions, captured from an isolated exported game with `--smoke-release --capture-previews`. The screenshot stays at its native resolution; the 768×432 WebP preview is padded rather than cropped. The browser's 24 sample exchanges follow game quote IDs 1–24, using their current quotes and replies in all 30 languages. Browser portraits play clearly labelled sound effects, not the Windows game's offline-generated speech. In the animated preview, the Bakery Lady replies after five seconds; reduced motion shows the text immediately. The style preview starts with the game's overhead 2D view and Illustrated 2.5D artwork.
+
 The website's [language list](./assets/js/i18n-data.js) follows the Windows game's 30 options and their order. English (US) is the default when no preference has been set. Regional and script variants have separate choices. A supported `?lang=tr` (or any other listed locale code) overrides the saved choice. Older links still work, as do the game's `zh-cn` and `zh-tw` codes for `zh-Hans` and `zh-Hant`. Each non-default locale has a JSON catalog in [locales](./assets/js/locales/) that loads only when selected.
 
 When changing text, keep each catalog's keys and `{placeholders}` in sync with English. Run `python tests/test_locales.py` to check catalog and page references.

@@ -56,7 +56,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=22`, localeDirectory);
+      const url = new URL(`${code}.json?v=26`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -277,7 +277,7 @@
     }
   });
 
-  // Sun Tzu & Talking Bakery Lady (24 curated EN/TR exchanges + Web Audio murmur voices)
+  // The website preview uses effects; offline speech belongs to the Windows game.
   const QUOTE_COUNT = 24;
   let quoteIndex = 0;
   let banterVoiceOn = true;
@@ -383,7 +383,7 @@
         playMurmurVoice(false, 5);
         chatBakerEl.classList.add("is-waiting");
         chatBakerEl.textContent = t("banter_waiting");
-        banterTimers.push(setTimeout(showBakerReply, 850));
+        banterTimers.push(setTimeout(showBakerReply, 5000));
       } else {
         showBakerReply();
       }
@@ -1362,7 +1362,7 @@
     { page: "01 / 05", id: "start", part: "guide_start_part", title: "guide_start_title", capture: "08-Startup-Four-Tracks" },
     { page: "02 / 05", id: "controls", part: "controls", title: "guide_controls_title", capture: "01-Gameplay-Easy-Bakery01" },
     { page: "03 / 05", id: "help", part: "guide_help_part", title: "guide_help_title", capture: "09-Help-Practice-Tutorial" },
-    { page: "04 / 05", id: "bakery", part: "filter_bakery", title: "fleet_after_a_round", capture: "06-Celebration-Juniper-Bakery" },
+    { page: "04 / 05", id: "bakery", part: "filter_bakery", title: "fleet_after_a_round", capture: "19-Bakery-Spoken-Dialogue" },
     { page: "05 / 05", id: "settings", part: "guide_settings_part", title: "guide_settings_title", capture: "10-Settings-Accessibility" },
   ];
   let activeHelpIdx = 0;
@@ -1385,10 +1385,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=21`;
+    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=26`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=21`;
+      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=26`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1527,13 +1527,13 @@
   }
 
   const STYLE_CAPTURES = {
-    simple: "18-Gameplay-Simple-2D",
-    topdown: "04-Gameplay-TopDown-2D",
-    hybrid: "03-Gameplay-Medium-Crossings",
-    sculpted: "13-Style-Sculpted-3D",
-    illustrated: "14-Style-Illustrated-25D",
+    simple: "gameplay-hard-02-simple.webp",
+    topdown: "gameplay-hard-02-overhead.webp",
+    hybrid: "03-Gameplay-Medium-Crossings.png",
+    sculpted: "13-Style-Sculpted-3D.png",
+    illustrated: "gameplay-hard-02-illustrated.webp",
   };
-  let activeStyle = "simple";
+  let activeStyle = "topdown";
 
   function renderVisualStyle() {
     const img = document.getElementById("style-showcase-img");
@@ -1545,9 +1545,9 @@
     const asset = STYLE_CAPTURES[activeStyle];
     const modeTitle = t(`style_${activeStyle}_title`);
     const boardView = activeStyle === "simple" || activeStyle === "topdown";
-    img.src = `assets/thumbnails/${asset}.webp?v=18`;
+    img.src = `assets/thumbnails/${asset.replace(/\.png$/, ".webp")}?v=26`;
     img.alt = t(`style_${activeStyle}_alt`);
-    link.href = `assets/screenshots/${asset}.png?v=18`;
+    link.href = `assets/screenshots/${asset}?v=26`;
     link.dataset.lightboxTitle = modeTitle;
     if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
     if (title) title.textContent = modeTitle;
