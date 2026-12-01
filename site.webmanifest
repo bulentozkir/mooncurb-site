@@ -60,37 +60,37 @@
   ],
   "screenshots": [
     {
-      "src": "assets/screenshots/18-Gameplay-Simple-2D.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
+      "src": "assets/screenshots/gameplay-simple.webp",
+      "sizes": "1280x718",
+      "type": "image/webp",
       "form_factor": "wide",
       "label": "2D-Simple wooden board"
     },
     {
-      "src": "assets/screenshots/17-Game-Introduction.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
+      "src": "assets/screenshots/game-welcome.webp",
+      "sizes": "1280x718",
+      "type": "image/webp",
       "form_factor": "wide",
       "label": "Welcome screen"
     },
     {
-      "src": "assets/screenshots/14-Style-Illustrated-25D.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
+      "src": "assets/screenshots/gameplay-illustrated.webp",
+      "sizes": "1280x718",
+      "type": "image/webp",
       "form_factor": "wide",
       "label": "Illustrated 2.5D"
     },
     {
-      "src": "assets/screenshots/15-Solution-Bulb-Unlocked.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
+      "src": "assets/screenshots/game-help.webp",
+      "sizes": "1280x718",
+      "type": "image/webp",
       "form_factor": "wide",
-      "label": "Hints and solutions"
+      "label": "Help and practice board"
     },
     {
-      "src": "assets/screenshots/06-Celebration-Juniper-Bakery.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
+      "src": "assets/screenshots/bakery-dialogue.webp",
+      "sizes": "1280x718",
+      "type": "image/webp",
       "form_factor": "wide",
       "label": "Juniper Street Bakery after a round"
     }

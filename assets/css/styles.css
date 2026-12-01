@@ -728,15 +728,12 @@ select {
 .audio-player { flex: 2 1 240px; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; }
 .media-error { padding: 12px 16px; color: var(--warning); }
 
-.walkthrough-strip { margin-block-start: 32px; }
-.walkthrough-strip h3 { margin-block-end: 12px; font-size: 1.125rem; }
-.walkthrough-grid, .relics-grid, .engine-proofs-grid, .cast-grid, .voices-grid,
-.gallery-grid, .gameplay-grid, .enemies-grid, .bestiary-banners, .logos-trio {
+.relics-grid, .engine-proofs-grid, .cast-grid, .voices-grid,
+.gallery-grid, .gameplay-grid, .bestiary-banners, .logos-trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
-.walkthrough-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .gameplay-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
 .gameplay-shot { grid-column: span 2; }
 .gameplay-shot:nth-child(-n + 2) { grid-column: span 3; }
@@ -764,29 +761,9 @@ a[data-lightbox-title]:hover {
   background: var(--raised);
 }
 
-.walkthrough-card, .gallery-item, .gameplay-shot, .logo-showcase-card, .bestiary-plate-btn {
+.gallery-item, .gameplay-shot, .logo-showcase-card, .bestiary-plate-btn {
   position: relative;
   align-self: start;
-}
-.walkthrough-card img {
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: var(--deep);
-}
-.walkthrough-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
-  font-size: .875rem;
-}
-.walkthrough-card[data-lightbox-video] .walkthrough-label::before {
-  flex: 0 0 10px;
-  block-size: 11px;
-  background: var(--accent);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  content: "";
 }
 
 .gallery-thumb, .sanctum-shot-btn img, .help-plate-frame img { inline-size: 100%; }
@@ -1309,26 +1286,8 @@ body.clear-view .street-vehicle {
 .warning-note h3 { margin-block-end: 4px; font-size: 1rem; }
 .warning-note p { color: var(--secondary); font-size: .925rem; }
 
-.enemy-card {
-  min-inline-size: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--plate-radius);
-  background: var(--panel);
-}
-a.enemy-portrait-wrap {
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--plate-radius) var(--plate-radius) 0 0;
-  background: var(--deep);
-}
-.enemy-portrait-wrap img { inline-size: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--deep); }
-.enemy-bounty { display: block; padding: 8px 16px; border-block-end: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
-.enemy-body { display: grid; gap: 8px; padding: 16px; }
-.enemy-body h3, .relic-card h3, .cast-card h3, .proof-card h3 { font-size: 1.125rem; }
-.enemy-body p, .relic-card p, .cast-card p, .proof-card p, .voice-card p { color: var(--secondary); font-size: .9375rem; }
-.enemy-chips { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.enemy-chip { color: var(--muted); font-size: .8125rem; }
-.enemy-chip::before { color: var(--accent); content: "\00B7 "; }
+.relic-card h3, .cast-card h3, .proof-card h3 { font-size: 1.125rem; }
+.relic-card p, .cast-card p, .proof-card p, .voice-card p { color: var(--secondary); font-size: .9375rem; }
 
 .bakery-feature {
   display: grid;
@@ -1695,8 +1654,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
 }
 .lightbox-bar h2 { font-size: 1rem; }
 .lightbox-media { display: grid; place-items: center; margin-block: 12px; background: var(--deep); }
-.lightbox-media img, .lightbox-media video { max-block-size: min(68vh, 720px); object-fit: contain; }
-.lightbox-media video { inline-size: min(100%, 640px); aspect-ratio: 16 / 9; }
+.lightbox-media img { max-block-size: min(68vh, 720px); object-fit: contain; }
 
 .doc-hero {
   padding-block: clamp(32px, 5vw, 64px);
@@ -1817,7 +1775,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, 1fr);
   }
   .scene-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .walkthrough-grid, .relics-grid, .gallery-grid, .gameplay-grid, .cast-grid, .enemies-grid, .engine-proofs-grid {
+  .relics-grid, .gallery-grid, .gameplay-grid, .cast-grid, .engine-proofs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .gameplay-shot, .gameplay-shot:nth-child(-n + 2) { grid-column: auto; }
@@ -1872,7 +1830,7 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .plate-kind { margin-inline-start: 0; }
   .stat-card { padding-inline: 8px; }
   .stat-label { font-size: .8125rem; }
-  .bestiary-banners, .enemies-grid, .logos-trio, .gameplay-grid, .relics-grid, .cast-grid, .engine-proofs-grid, .a11y-pills, .scene-list {
+  .bestiary-banners, .logos-trio, .gameplay-grid, .relics-grid, .cast-grid, .engine-proofs-grid, .a11y-pills, .scene-list {
     grid-template-columns: minmax(0, 1fr);
   }
   .chat-speaker, .chat-speaker.is-baker { grid-template-columns: 64px minmax(0, 1fr); }

@@ -56,7 +56,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=27`, localeDirectory);
+      const url = new URL(`${code}.json?v=28`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -438,7 +438,7 @@
     if (!audio) return;
     const tracks = [
       { src: "assets/media/mooncurb.mp3?v=16", label: "gameplay_music" },
-      { src: "assets/media/mooncurb2.mp3?v=25", label: "gameplay_music" },
+      { src: "assets/media/mooncurb2.mp3?v=28", label: "gameplay_music" },
       { src: "assets/media/mooncurb-arcade-432hz.mp3?v=16", label: "opening_theme" },
     ];
     let track = 0;
@@ -1312,23 +1312,8 @@
   }
 
   // =========================================================================
-  // Fleet Filters & Juniper Street Bakery Unlit -> Lit Diorama
+  // Juniper Street Bakery Unlit -> Lit Diorama
   // =========================================================================
-  function initFleetFilters() {
-    const btns = document.querySelectorAll("[data-fleet-filter]");
-    const cards = document.querySelectorAll(".enemy-card");
-    if (!btns.length || !cards.length) return;
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const f = btn.dataset.fleetFilter;
-        btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        cards.forEach((c) => {
-          c.hidden = f !== "all" && c.dataset.fleetGroup !== f;
-        });
-      });
-    });
-  }
-
   const celebrationSection = document.getElementById("celebration");
   const curbToggleBtn = document.getElementById("btn-curb-toggle");
   const curbStatusPill = document.getElementById("curb-status-pill");
@@ -1359,11 +1344,11 @@
   // How to Play Interactive Tabs
   // =========================================================================
   const HELP_CHAPTERS = [
-    { page: "01 / 05", id: "start", part: "guide_start_part", title: "guide_start_title", capture: "08-Startup-Four-Tracks" },
-    { page: "02 / 05", id: "controls", part: "controls", title: "guide_controls_title", capture: "01-Gameplay-Easy-Bakery01" },
-    { page: "03 / 05", id: "help", part: "guide_help_part", title: "guide_help_title", capture: "09-Help-Practice-Tutorial" },
-    { page: "04 / 05", id: "bakery", part: "filter_bakery", title: "fleet_after_a_round", capture: "19-Bakery-Spoken-Dialogue" },
-    { page: "05 / 05", id: "settings", part: "guide_settings_part", title: "guide_settings_title", capture: "10-Settings-Accessibility" },
+    { page: "01 / 05", id: "start", part: "guide_start_part", title: "guide_start_title", capture: "game-difficulty-selection.webp" },
+    { page: "02 / 05", id: "controls", part: "controls", title: "guide_controls_title", capture: "gameplay-overhead.webp" },
+    { page: "03 / 05", id: "help", part: "guide_help_part", title: "guide_help_title", capture: "game-help.webp" },
+    { page: "04 / 05", id: "bakery", part: "filter_bakery", title: "fleet_after_a_round", capture: "bakery-dialogue.webp" },
+    { page: "05 / 05", id: "settings", part: "guide_settings_part", title: "guide_settings_title", capture: "game-settings.webp" },
   ];
   let activeHelpIdx = 0;
 
@@ -1385,10 +1370,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}.webp?v=27`;
+    plateImg.src = `assets/thumbnails/${ch.capture}?v=28`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}.png?v=27`;
+      plateBtn.href = `assets/screenshots/${ch.capture}?v=28`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1446,7 +1431,6 @@
     const dialog = document.getElementById("lightbox");
     if (!dialog || typeof dialog.showModal !== "function") return;
     const image = document.getElementById("lightbox-img");
-    const player = document.getElementById("lightbox-video");
     const caption = document.getElementById("lightbox-caption");
     const index = document.getElementById("lightbox-index");
     const pagination = index.parentElement;
@@ -1455,33 +1439,15 @@
     let items = [];
     let current = 0;
 
-    function clearVideo() {
-      if (!player.hasAttribute("src")) return;
-      player.pause();
-      player.removeAttribute("src");
-      player.load();
-    }
-
     function show(indexInGroup) {
       current = (indexInGroup + items.length) % items.length;
       const link = items[current];
       const { lightboxTitle } = link.dataset;
-      const lightboxVideo = link.hasAttribute("data-lightbox-video");
       const thumb = link.querySelector("img");
       const title = lightboxTitle || "MoonCurb";
-      clearVideo();
-      image.hidden = Boolean(lightboxVideo);
-      player.hidden = !lightboxVideo;
       error.hidden = true;
-      if (lightboxVideo) {
-        image.removeAttribute("src");
-        player.poster = thumb?.currentSrc || thumb?.src || "";
-        player.setAttribute("aria-label", title);
-        player.src = link.href;
-      } else {
-        image.alt = thumb?.alt || title;
-        image.src = link.href;
-      }
+      image.alt = thumb?.alt || title;
+      image.src = link.href;
       caption.textContent = title;
       index.textContent = `${current + 1} / ${items.length}`;
       pagination.hidden = items.length < 2;
@@ -1502,15 +1468,14 @@
 
     document.getElementById("lightbox-prev")?.addEventListener("click", () => show(current - 1));
     document.getElementById("lightbox-next")?.addEventListener("click", () => show(current + 1));
-    image.addEventListener("error", () => { if (!image.hidden) error.hidden = false; });
-    player.addEventListener("error", () => { if (!player.hidden) error.hidden = false; });
+    image.addEventListener("error", () => { error.hidden = false; });
     dialog.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
         dialog.close();
         return;
       }
-      if (items.length < 2 || event.target === player || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      if (items.length < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
       event.preventDefault();
       const step = (event.key === "ArrowRight") === (document.documentElement.dir !== "rtl") ? 1 : -1;
       show(current + step);
@@ -1520,10 +1485,7 @@
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
-    dialog.addEventListener("close", () => {
-      clearVideo();
-      opener?.focus({ preventScroll: true });
-    });
+    dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
   }
 
   const STYLE_CAPTURES = {
@@ -1545,9 +1507,9 @@
     const asset = STYLE_CAPTURES[activeStyle];
     const modeTitle = t(`style_${activeStyle}_title`);
     const boardView = activeStyle === "simple" || activeStyle === "topdown";
-    img.src = `assets/thumbnails/${asset.replace(/\.png$/, ".webp")}?v=27`;
+    img.src = `assets/thumbnails/${asset}?v=28`;
     img.alt = t(`style_${activeStyle}_alt`);
-    link.href = `assets/screenshots/${asset}?v=27`;
+    link.href = `assets/screenshots/${asset}?v=28`;
     link.dataset.lightboxTitle = modeTitle;
     if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
     if (title) title.textContent = modeTitle;
@@ -1631,7 +1593,6 @@
   initAtlasExplorer();
   initPlayableSandbox();
   initVisualStyleShowcase();
-  initFleetFilters();
   syncCurbDioramaState();
   initHelpExplorer();
   initLightbox();
