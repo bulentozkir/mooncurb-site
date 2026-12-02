@@ -59,7 +59,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=30`, localeDirectory);
+      const url = new URL(`${code}.json?v=31`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -1454,10 +1454,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}?v=30`;
+    plateImg.src = `assets/thumbnails/${ch.capture}?v=31`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}?v=30`;
+      plateBtn.href = `assets/screenshots/${ch.capture}?v=31`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1591,9 +1591,9 @@
     const asset = STYLE_CAPTURES[activeStyle];
     const modeTitle = t(`style_${activeStyle}_title`);
     const boardView = activeStyle === "simple" || activeStyle === "topdown";
-    img.src = `assets/thumbnails/${asset}?v=30`;
+    img.src = `assets/thumbnails/${asset}?v=31`;
     img.alt = t(`style_${activeStyle}_alt`);
-    link.href = `assets/screenshots/${asset}?v=30`;
+    link.href = `assets/screenshots/${asset}?v=31`;
     link.dataset.lightboxTitle = modeTitle;
     if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
     if (title) title.textContent = modeTitle;
