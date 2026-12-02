@@ -59,7 +59,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=29`, localeDirectory);
+      const url = new URL(`${code}.json?v=30`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -733,7 +733,7 @@
   // Interactive 6x6 Playable Street Intersection + Live BFS Solver
   // =========================================================================
   const PLAYABLE_BOARDS = I18N.playable || [];
-  const SELECTOR_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const SELECTOR_ALPHABET = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let activeBoardIdx = 1; // Default bakery-01 (Easy Round 1, Par 3)
   let liveVehicles = [];
   let moveHistory = [];
@@ -782,29 +782,64 @@
     });
   }
 
-  // Exact CVD-verified Okabe-Ito palette from VehicleColorPalette (WCAG >= 3:1 against #111318 & spatial graph-colored)
-  const ACCESSIBLE_PALETTE = [
-    ["#F02B3E", "#ffffff"], // 0: Crimson Hero (twin white stripes + ★0)
-    ["#006EC4", "#ffffff"], // 1: Cobalt Blue   (L* 45.8)
-    ["#F5E83D", "#05060a"], // 2: Bright Yellow (L* 90.5)
-    ["#56B4E9", "#05060a"], // 3: Sky Cyan      (L* 69.8)
-    ["#EB9600", "#05060a"], // 4: Amber Orange  (L* 69.2)
-    ["#008A66", "#ffffff"], // 5: Bluish Green  (L* 50.8)
-    ["#D46AA8", "#05060a"], // 6: Orchid Rose   (L* 59.1)
-    ["#7BE092", "#05060a"], // 7: Mint Lime     (L* 81.6)
-    ["#F4F6FA", "#05060a"], // 8: Pearl Ivory   (L* 96.8)
+  // Default selector paints from VehicleColorPalette.SelectorPaints, with WCAG AA label ink.
+  const CAR_PAINTS = [
+    ["#DC143C", "#ffffff"],
+    ["#FFEB20", "#05060a"],
+    ["#1677FF", "#05060a"],
+    ["#39FF14", "#05060a"],
+    ["#FF8000", "#05060a"],
+    ["#FFFFFF", "#05060a"],
+    ["#FF269E", "#05060a"],
+    ["#00DBDC", "#05060a"],
+    ["#B5E629", "#05060a"],
+    ["#FFBF00", "#05060a"],
+    ["#BEA1EF", "#05060a"],
+    ["#FF776B", "#05060a"],
+    ["#BCC3CC", "#05060a"],
+    ["#87CEFA", "#05060a"],
+    ["#98EDC7", "#05060a"],
+    ["#FFBC99", "#05060a"],
   ];
 
-  function accessibleSpecForVehicle(def, vehId, keyChar, isTarget) {
-    const spec = def?.colors?.[vehId];
-    if (spec && spec.length >= 3) {
-      return [spec[0], spec[1], Number(spec[2]) || 0];
-    }
-    if (isTarget) return [ACCESSIBLE_PALETTE[0][0], ACCESSIBLE_PALETTE[0][1], 0];
-    const idx = SELECTOR_ALPHABET.indexOf(String(keyChar).toUpperCase());
-    const safeIdx = idx <= 0 ? 1 : 1 + ((idx - 1) % (ACCESSIBLE_PALETTE.length - 1));
-    const patIdx = idx <= 0 ? 1 : 1 + ((idx - 1) % 7);
-    return [ACCESSIBLE_PALETTE[safeIdx][0], ACCESSIBLE_PALETTE[safeIdx][1], patIdx];
+  function selectorLabel(key) {
+    return key === "0" ? "10" : key;
+  }
+
+  function accessibleSpecForVehicle(def, vehId, keyChar) {
+    const [background, foreground] = CAR_PAINTS[SELECTOR_ALPHABET.indexOf(keyChar)];
+    return [background, foreground, def.patterns[vehId]];
+  }
+
+  function renderCarPalette() {
+    const names = t("car_paint_names").split("|");
+    document.querySelectorAll("[data-car-palette]").forEach((palette) => {
+      const showPatterns = palette.dataset.carPalette === "board";
+      palette.replaceChildren();
+      CAR_PAINTS.forEach(([background, foreground], index) => {
+        const key = SELECTOR_ALPHABET[index];
+        const vehicleId = selectorMap.get(key);
+        if (showPatterns && !vehicleId) return;
+        const chip = document.createElement("li");
+        const label = selectorLabel(key);
+        chip.className = "palette-chip";
+        chip.style.setProperty("--sw-bg", background);
+        chip.style.setProperty("--sw-fg", foreground);
+        if (showPatterns) {
+          const board = PLAYABLE_BOARDS[activeBoardIdx];
+          chip.dataset.pattern = String(board.patterns[vehicleId]);
+          const badge = textElement("span", vehicleId === board.target ? `\u2605${label}` : label);
+          badge.className = "veh-badge";
+          chip.appendChild(badge);
+        } else {
+          chip.textContent = label;
+        }
+        chip.title = `${t("board_car", { car: label })}: ${names[index]}`;
+        chip.setAttribute("aria-label", chip.title);
+        palette.appendChild(chip);
+      });
+      palette.hidden = false;
+    });
   }
 
   function buildOccupancy(vehicles) {
@@ -932,6 +967,7 @@
   function renderPlayableBoard() {
     const gridEl = document.getElementById("street-grid");
     if (!gridEl || !PLAYABLE_BOARDS.length) return;
+    const hadFocusInPlayable = document.getElementById("playable")?.contains(document.activeElement);
     const def = PLAYABLE_BOARDS[activeBoardIdx];
 
     document.querySelectorAll(".board-tab").forEach((btn, idx) => {
@@ -957,7 +993,7 @@
     const hintBtn = document.getElementById("btn-free-hint");
     const stepBtn = document.getElementById("btn-step-witness");
     const stripEl = document.getElementById("selector-strip");
-    const selBadge = badgeByVehId.get(selectedVehId) || "0";
+    const selBadge = selectorLabel(badgeByVehId.get(selectedVehId));
 
     const occ = buildOccupancy(liveVehicles);
     const targetVeh = liveVehicles.find((v) => v.id === def.target);
@@ -993,7 +1029,7 @@
     if (statusEl) {
       statusEl.textContent = isBoardSolved
         ? t("board_solved", { count: movesCount })
-        : selBadge === "0" ? t("board_red_car") : t("board_car", { car: selBadge });
+        : selectedVehId === def.target ? t("board_red_car") : t("board_car", { car: selBadge });
     }
     if (undoBtn) undoBtn.disabled = moveHistory.length === 0 || isBoardSolved;
     if (redoBtn) redoBtn.disabled = redoHistory.length === 0 || isBoardSolved;
@@ -1021,7 +1057,7 @@
           textElement("span", t("board_solution_wait"))
         );
       } else if (activeHintMove) {
-        const hBadge = badgeByVehId.get(activeHintMove.id) || "?";
+        const hBadge = selectorLabel(badgeByVehId.get(activeHintMove.id));
         const vehicle = liveVehicles.find((v) => v.id === activeHintMove.id);
         const direction = vehicle?.axis === "H"
           ? (activeHintMove.delta > 0 ? "right" : "left")
@@ -1047,17 +1083,18 @@
       stripEl.appendChild(lbl);
       selectorMap.forEach((vid, ch) => {
         const isHero = vid === def.target;
-        const [pBg, pFg] = accessibleSpecForVehicle(def, vid, ch, isHero);
+        const label = selectorLabel(ch);
+        const [pBg, pFg] = accessibleSpecForVehicle(def, vid, ch);
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "selector-pill";
         if (isHero) pill.classList.add("is-hero");
         pill.style.setProperty("--pill-bg", pBg);
         pill.style.setProperty("--pill-fg", pFg);
-        pill.textContent = isHero ? "\u26050" : ch;
+        pill.textContent = isHero ? `\u2605${label}` : label;
         pill.disabled = isBoardSolved;
         pill.setAttribute("aria-pressed", String(vid === selectedVehId));
-        pill.setAttribute("aria-label", isHero ? t("board_select_red") : t("board_select_car", { car: ch }));
+        pill.setAttribute("aria-label", isHero ? t("board_select_red", { car: label }) : t("board_select_car", { car: label }));
         pill.addEventListener("click", () => {
           selectedVehId = vid;
           renderPlayableBoard();
@@ -1066,7 +1103,6 @@
       });
     }
 
-    const hadFocusInPlayable = document.getElementById("playable")?.contains(document.activeElement);
     gridEl.replaceChildren();
     const selVeh = liveVehicles.find((v) => v.id === selectedVehId);
     const selBounds = !isBoardSolved && selVeh ? getSlideBounds(liveVehicles, selectedVehId) : { min: 0, max: 0 };
@@ -1112,8 +1148,9 @@
 
     liveVehicles.forEach((v) => {
       const isTarget = v.id === def.target;
-      const badge = badgeByVehId.get(v.id) || "?";
-      const [bg, fg, patIdx] = accessibleSpecForVehicle(def, v.id, badge, isTarget);
+      const key = badgeByVehId.get(v.id);
+      const badge = selectorLabel(key);
+      const [bg, fg, patIdx] = accessibleSpecForVehicle(def, v.id, key);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
@@ -1138,7 +1175,7 @@
       badgeEl.textContent = isTarget ? `\u2605${badge}` : badge;
       btn.append(cStart, badgeEl, cEnd);
       btn.setAttribute("aria-label", t("board_car_details", {
-        car: isTarget ? `${t("board_red_car")} (0)` : t("board_car", { car: badge }),
+        car: isTarget ? `${t("board_red_car")} (${badge})` : t("board_car", { car: badge }),
         axis: t(v.axis === "H" ? "board_car_horizontal" : "board_car_vertical"),
         length: v.len,
       }));
@@ -1199,6 +1236,7 @@
       gridEl.appendChild(btn);
     });
 
+    renderCarPalette();
     if (hadFocusInPlayable && !isBoardSolved) {
       gridEl.querySelector(".street-vehicle.is-selected")?.focus({ preventScroll: true });
     }
@@ -1416,10 +1454,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}?v=28`;
+    plateImg.src = `assets/thumbnails/${ch.capture}?v=30`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}?v=28`;
+      plateBtn.href = `assets/screenshots/${ch.capture}?v=30`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1553,9 +1591,9 @@
     const asset = STYLE_CAPTURES[activeStyle];
     const modeTitle = t(`style_${activeStyle}_title`);
     const boardView = activeStyle === "simple" || activeStyle === "topdown";
-    img.src = `assets/thumbnails/${asset}?v=28`;
+    img.src = `assets/thumbnails/${asset}?v=30`;
     img.alt = t(`style_${activeStyle}_alt`);
-    link.href = `assets/screenshots/${asset}?v=28`;
+    link.href = `assets/screenshots/${asset}?v=30`;
     link.dataset.lightboxTitle = modeTitle;
     if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
     if (title) title.textContent = modeTitle;

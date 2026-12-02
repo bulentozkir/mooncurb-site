@@ -1026,7 +1026,7 @@ body.clear-view .street-cell {
   padding: 2px;
   border: 2.5px solid #111318;
   border-radius: 7px;
-  background-color: var(--veh-bg, #006EC4);
+  background-color: var(--veh-bg);
   color: var(--veh-fg, #ffffff);
   box-shadow: inset 0 0 0 1.5px #f4f7fcd9, 0 3px 6px #0008;
   cursor: grab;
@@ -1513,16 +1513,20 @@ body.clear-view .chat-balloon.is-baker { background: #000; color: #fff; border: 
 }
 .palette-swatches {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
 }
 @media (max-width: 520px) {
-  .palette-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .palette-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+.palette-description { color: var(--secondary); }
 .palette-chip {
   display: grid;
   place-items: center;
-  min-block-size: 32px;
+  min-block-size: 44px;
   border: 1.5px solid #05060acc;
   border-block-end-width: 3px;
   border-radius: 6px;

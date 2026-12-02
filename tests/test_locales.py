@@ -2,6 +2,7 @@ import json
 import re
 import unittest
 from collections import Counter
+from html import unescape
 from pathlib import Path
 
 
@@ -89,6 +90,33 @@ class LocaleTests(unittest.TestCase):
         keys = set(re.findall(r'\bt\("(\w+)"', source))
         self.assertTrue(keys)
         self.assertFalse(keys - self.english.keys(), f"Unknown UI keys: {keys - self.english.keys()}")
+
+    def test_playable_visual_data_preserves_patterns_without_overriding_selector_paints(self):
+        for board in self.data["playable"]:
+            with self.subTest(board=board["id"]):
+                vehicles = {vehicle[0] for vehicle in board["vehicles"]}
+                self.assertNotIn("colors", board)
+                self.assertEqual(set(board["patterns"]), vehicles)
+                self.assertLessEqual(len(vehicles), 16)
+                self.assertEqual(board["patterns"][board["target"]], 0)
+                self.assertTrue(all(isinstance(pattern, int) and 0 <= pattern <= 7 for pattern in board["patterns"].values()))
+
+    def test_paint_reference_has_a_localized_name_for_every_distinct_finish(self):
+        for language in self.data["languages"]:
+            code = language["code"]
+            with self.subTest(locale=code):
+                names = self.catalog(code)["car_paint_names"].split("|")
+                self.assertEqual(len(names), 16)
+                self.assertEqual(len(set(names)), len(names))
+                self.assertTrue(all(name.strip() for name in names))
+
+    def test_paint_reference_keeps_matching_copy_without_javascript(self):
+        page = (ROOT / "index.html").read_text(encoding="utf-8")
+        for key in ("car_colors_title", "car_colors_body"):
+            with self.subTest(key=key):
+                match = re.search(r'data-i18n="' + key + r'">([^<]+)<', page)
+                self.assertIsNotNone(match)
+                self.assertEqual(unescape(match[1]), self.english[key])
 
 
 if __name__ == "__main__":
