@@ -59,7 +59,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=31`, localeDirectory);
+      const url = new URL(`${code}.json?v=32`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -782,58 +782,49 @@
     });
   }
 
-  // Default selector paints from VehicleColorPalette.SelectorPaints, with WCAG AA label ink.
+  // Default selector paints from the game's VehicleColorPalette.SelectorPaints.
   const CAR_PAINTS = [
-    ["#DC143C", "#ffffff"],
-    ["#FFEB20", "#05060a"],
-    ["#1677FF", "#05060a"],
-    ["#39FF14", "#05060a"],
-    ["#FF8000", "#05060a"],
-    ["#FFFFFF", "#05060a"],
-    ["#FF269E", "#05060a"],
-    ["#00DBDC", "#05060a"],
-    ["#B5E629", "#05060a"],
-    ["#FFBF00", "#05060a"],
-    ["#BEA1EF", "#05060a"],
-    ["#FF776B", "#05060a"],
-    ["#BCC3CC", "#05060a"],
-    ["#87CEFA", "#05060a"],
-    ["#98EDC7", "#05060a"],
-    ["#FFBC99", "#05060a"],
+    "#E63946", "#F4B400", "#1E5BD8", "#9BD11E",
+    "#F57C1F", "#F2F2F2", "#D81B87", "#00A6A6",
+    "#2E9E4F", "#C9A227", "#B39DDB", "#FF8A80",
+    "#7A8794", "#1B2A4A", "#7FD8BE", "#7B1E2B",
   ];
 
   function selectorLabel(key) {
     return key === "0" ? "10" : key;
   }
 
-  function accessibleSpecForVehicle(def, vehId, keyChar) {
-    const [background, foreground] = CAR_PAINTS[SELECTOR_ALPHABET.indexOf(keyChar)];
-    return [background, foreground, def.patterns[vehId]];
+  function vehicleArtwork(key, cells, axis = "H") {
+    const image = document.createElement("img");
+    image.className = "vehicle-art";
+    image.src = `assets/vehicles/car-${key.toLowerCase()}-${cells}-${axis.toLowerCase()}.webp?v=32`;
+    image.alt = "";
+    image.width = axis === "H" ? cells * 128 : 128;
+    image.height = axis === "H" ? 128 : cells * 128;
+    image.draggable = false;
+    return image;
   }
 
   function renderCarPalette() {
     const names = t("car_paint_names").split("|");
     document.querySelectorAll("[data-car-palette]").forEach((palette) => {
-      const showPatterns = palette.dataset.carPalette === "board";
+      const showBoardCars = palette.dataset.carPalette === "board";
+      const board = PLAYABLE_BOARDS[activeBoardIdx];
       palette.replaceChildren();
-      CAR_PAINTS.forEach(([background, foreground], index) => {
+      CAR_PAINTS.forEach((background, index) => {
         const key = SELECTOR_ALPHABET[index];
         const vehicleId = selectorMap.get(key);
-        if (showPatterns && !vehicleId) return;
+        if (showBoardCars && !vehicleId) return;
+        const cells = showBoardCars
+          ? board.vehicles.find(([id]) => id === vehicleId)[2]
+          : ("23780F".includes(key) ? 3 : 2);
         const chip = document.createElement("li");
         const label = selectorLabel(key);
         chip.className = "palette-chip";
         chip.style.setProperty("--sw-bg", background);
-        chip.style.setProperty("--sw-fg", foreground);
-        if (showPatterns) {
-          const board = PLAYABLE_BOARDS[activeBoardIdx];
-          chip.dataset.pattern = String(board.patterns[vehicleId]);
-          const badge = textElement("span", vehicleId === board.target ? `\u2605${label}` : label);
-          badge.className = "veh-badge";
-          chip.appendChild(badge);
-        } else {
-          chip.textContent = label;
-        }
+        const badge = textElement("span", key === "1" ? `\u2605${label}` : label);
+        badge.className = "veh-badge";
+        chip.append(vehicleArtwork(key, cells), badge);
         chip.title = `${t("board_car", { car: label })}: ${names[index]}`;
         chip.setAttribute("aria-label", chip.title);
         palette.appendChild(chip);
@@ -1084,14 +1075,14 @@
       selectorMap.forEach((vid, ch) => {
         const isHero = vid === def.target;
         const label = selectorLabel(ch);
-        const [pBg, pFg] = accessibleSpecForVehicle(def, vid, ch);
+        const paint = CAR_PAINTS[SELECTOR_ALPHABET.indexOf(ch)];
+        const vehicle = liveVehicles.find((item) => item.id === vid);
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "selector-pill";
         if (isHero) pill.classList.add("is-hero");
-        pill.style.setProperty("--pill-bg", pBg);
-        pill.style.setProperty("--pill-fg", pFg);
-        pill.textContent = isHero ? `\u2605${label}` : label;
+        pill.style.setProperty("--pill-bg", paint);
+        pill.append(vehicleArtwork(ch, vehicle.len), textElement("span", isHero ? `\u2605${label}` : label));
         pill.disabled = isBoardSolved;
         pill.setAttribute("aria-pressed", String(vid === selectedVehId));
         pill.setAttribute("aria-label", isHero ? t("board_select_red", { car: label }) : t("board_select_car", { car: label }));
@@ -1138,7 +1129,7 @@
             applyPlayableMove(selectedVehId, stopDelta);
           });
         } else {
-          cell.className = r === 2 && c >= 4 ? "street-cell is-exit-lane" : "street-cell";
+          cell.className = r === 2 ? "street-cell is-exit-lane" : "street-cell";
         }
         cell.style.gridRow = String(r + 1);
         cell.style.gridColumn = String(c + 1);
@@ -1150,30 +1141,18 @@
       const isTarget = v.id === def.target;
       const key = badgeByVehId.get(v.id);
       const badge = selectorLabel(key);
-      const [bg, fg, patIdx] = accessibleSpecForVehicle(def, v.id, key);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `street-vehicle ${v.axis === "H" ? "axis-h" : "axis-v"}`;
-      btn.dataset.pattern = String(patIdx);
       if (isTarget) btn.classList.add("is-target");
       if (v.id === selectedVehId) btn.classList.add("is-selected");
       if (activeHintMove && activeHintMove.id === v.id) btn.classList.add("is-hinted");
-      btn.style.setProperty("--veh-bg", bg);
-      btn.style.setProperty("--veh-fg", fg);
       btn.style.gridRow = v.axis === "V" ? `${v.row + 1} / span ${v.len}` : String(v.row + 1);
       btn.style.gridColumn = v.axis === "H" ? `${v.col + 1} / span ${v.len}` : String(v.col + 1);
-      const cStart = document.createElement("span");
-      cStart.className = "veh-chevron veh-chevron-start";
-      cStart.setAttribute("aria-hidden", "true");
-      cStart.textContent = v.axis === "H" ? "\u2039" : "\u25B4";
-      const cEnd = document.createElement("span");
-      cEnd.className = "veh-chevron veh-chevron-end";
-      cEnd.setAttribute("aria-hidden", "true");
-      cEnd.textContent = v.axis === "H" ? "\u203A" : "\u25BE";
       const badgeEl = document.createElement("span");
       badgeEl.className = "veh-badge";
       badgeEl.textContent = isTarget ? `\u2605${badge}` : badge;
-      btn.append(cStart, badgeEl, cEnd);
+      btn.append(vehicleArtwork(key, v.len, v.axis), badgeEl);
       btn.setAttribute("aria-label", t("board_car_details", {
         car: isTarget ? `${t("board_red_car")} (${badge})` : t("board_car", { car: badge }),
         axis: t(v.axis === "H" ? "board_car_horizontal" : "board_car_vertical"),
@@ -1454,10 +1433,10 @@
     if (badgePage) badgePage.textContent = t("guide_page", { page: ch.page });
     if (badgePart) badgePart.textContent = t(ch.part);
     if (stageTitle) stageTitle.textContent = t(ch.title);
-    plateImg.src = `assets/thumbnails/${ch.capture}?v=31`;
+    plateImg.src = `assets/thumbnails/${ch.capture}?v=32`;
     plateImg.alt = t(`guide_${ch.id}_alt`);
     if (plateBtn) {
-      plateBtn.href = `assets/screenshots/${ch.capture}?v=31`;
+      plateBtn.href = `assets/screenshots/${ch.capture}?v=32`;
       plateBtn.dataset.lightboxTitle = t(ch.title);
     }
 
@@ -1590,10 +1569,10 @@
     const desc = document.getElementById("style-showcase-desc");
     const asset = STYLE_CAPTURES[activeStyle];
     const modeTitle = t(`style_${activeStyle}_title`);
-    const boardView = activeStyle === "simple" || activeStyle === "topdown";
-    img.src = `assets/thumbnails/${asset}?v=31`;
+    const boardView = ["simple", "topdown", "illustrated"].includes(activeStyle);
+    img.src = `assets/thumbnails/${asset}?v=32`;
     img.alt = t(`style_${activeStyle}_alt`);
-    link.href = `assets/screenshots/${asset}?v=31`;
+    link.href = `assets/screenshots/${asset}?v=32`;
     link.dataset.lightboxTitle = modeTitle;
     if (badge) badge.textContent = t(boardView ? "style_board_view" : "style_visual_style");
     if (title) title.textContent = modeTitle;

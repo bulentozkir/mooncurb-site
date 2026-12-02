@@ -946,17 +946,24 @@ a[data-lightbox-title]:hover {
   font-size: .8125rem;
 }
 .selector-pill {
-  display: inline-grid;
-  place-items: center;
-  min-inline-size: 38px;
-  min-block-size: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: 76px;
+  min-block-size: 44px;
   padding: 4px 8px;
-  border: 1.5px solid #05060a;
+  border: 1.5px solid var(--line);
+  border-block-end: 3px solid var(--pill-bg);
   border-radius: 6px;
-  background: var(--pill-bg, var(--panel));
-  color: var(--pill-fg, var(--text));
+  background: var(--panel);
+  color: var(--text);
   font: 700 .875rem/1 var(--mono);
-  box-shadow: inset 0 1px 0 #ffffff33;
+}
+.selector-pill .vehicle-art {
+  position: static;
+  inline-size: 42px;
+  block-size: 28px;
 }
 .selector-pill:hover {
   border-color: #fff;
@@ -1005,10 +1012,13 @@ body.clear-view .street-cell {
   inset: 0;
   display: grid;
   place-items: center;
-  color: #F5E83De6;
+  color: #ffe1dc;
   font: 700 1.125rem/1 var(--mono);
   pointer-events: none;
   content: "\203A";
+}
+.street-cell.is-exit-lane {
+  background: #e6394640;
 }
 .street-cell.is-stop {
   border-color: #111318;
@@ -1023,20 +1033,25 @@ body.clear-view .street-cell {
   place-items: center;
   min-inline-size: 0;
   min-block-size: 0;
-  padding: 2px;
-  border: 2.5px solid #111318;
+  padding: 0;
+  border: 0;
   border-radius: 7px;
-  background-color: var(--veh-bg);
-  color: var(--veh-fg, #ffffff);
-  box-shadow: inset 0 0 0 1.5px #f4f7fcd9, 0 3px 6px #0008;
+  background: transparent;
+  color: #19232e;
+  box-shadow: none;
   cursor: grab;
   touch-action: none;
   user-select: none;
   z-index: 1;
   transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
 }
-body.clear-view .street-vehicle {
-  border-color: #05060A;
+.vehicle-art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
 }
 .street-vehicle:hover {
   transform: translateY(-1px);
@@ -1045,96 +1060,33 @@ body.clear-view .street-vehicle {
   z-index: 4;
   cursor: grabbing;
   transition: none;
-  box-shadow: 0 10px 22px #000c, 0 0 0 2px #fff, inset 0 0 0 1.5px #f4f7fc;
+  box-shadow: 0 10px 22px #0008;
 }
-:is(.street-vehicle, .palette-chip)[data-pattern="1"] {
-  background-image: repeating-linear-gradient(45deg, transparent 0 6px, #05060a33 6px 10px);
-}
-:is(.street-vehicle, .palette-chip)[data-pattern="2"] {
-  background-image: radial-gradient(#05060a40 2px, transparent 2.5px);
-  background-size: 10px 10px;
-}
-:is(.street-vehicle, .palette-chip)[data-pattern="3"] {
-  background-image:
-    repeating-linear-gradient(45deg, transparent 0 7px, #05060a2b 7px 9px),
-    repeating-linear-gradient(-45deg, transparent 0 7px, #05060a2b 7px 9px);
-}
-:is(.street-vehicle, .palette-chip)[data-pattern="4"] {
-  background-image: repeating-linear-gradient(90deg, transparent 0 7px, #ffffff33 7px 10px);
-}
-:is(.street-vehicle, .palette-chip)[data-pattern="5"] {
-  background-image: repeating-conic-gradient(#05060a29 0% 25%, transparent 0% 50%);
-  background-size: 12px 12px;
-}
-:is(.street-vehicle, .palette-chip)[data-pattern="6"] {
-  background-image: repeating-linear-gradient(135deg, transparent 0 5px, #05060a30 5px 8px);
-}
-:is(.street-vehicle, .palette-chip)[data-pattern="7"] {
-  background-image:
-    linear-gradient(45deg, #05060a26 25%, transparent 25%, transparent 75%, #05060a26 75%),
-    linear-gradient(-45deg, #05060a26 25%, transparent 25%, transparent 75%, #05060a26 75%);
-  background-size: 12px 12px;
-}
-.palette-chip[data-pattern="0"] {
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(50% - 3.5px),
-    #f7f4eed9 calc(50% - 3.5px),
-    #f7f4eed9 calc(50% - 1.5px),
-    transparent calc(50% - 1.5px),
-    transparent calc(50% + 1.5px),
-    #f7f4eed9 calc(50% + 1.5px),
-    #f7f4eed9 calc(50% + 3.5px),
-    transparent calc(50% + 3.5px)
-  );
-}
-.veh-chevron {
-  position: absolute;
-  color: var(--veh-fg, #fff);
-  opacity: .86;
-  font: 700 .75rem/1 var(--mono);
-  pointer-events: none;
-}
-.street-vehicle.axis-h .veh-chevron-start { inset-inline-start: 4px; }
-.street-vehicle.axis-h .veh-chevron-end { inset-inline-end: 4px; }
-.street-vehicle.axis-v .veh-chevron-start { inset-block-start: 2px; }
-.street-vehicle.axis-v .veh-chevron-end { inset-block-end: 2px; }
-.street-vehicle.is-target {
-  background-image: linear-gradient(
-    to bottom,
-    transparent calc(50% - 4px),
-    #f7f4eee6 calc(50% - 4px),
-    #f7f4eee6 calc(50% - 1.5px),
-    transparent calc(50% - 1.5px),
-    transparent calc(50% + 1.5px),
-    #f7f4eee6 calc(50% + 1.5px),
-    #f7f4eee6 calc(50% + 4px),
-    transparent calc(50% + 4px)
-  );
+.street-vehicle.is-target .vehicle-art {
+  filter: drop-shadow(0 0 4px #e6394680);
 }
 .veh-badge {
   position: relative;
   z-index: 1;
   display: inline-grid;
   place-items: center;
-  min-inline-size: 26px;
-  min-block-size: 26px;
-  padding-inline: 5px;
-  border: 2px solid #ffffffeb;
-  border-radius: 6px;
-  background: #05060af5;
-  color: #fff;
+  min-inline-size: 22px;
+  min-block-size: 22px;
+  padding-inline: 3px;
+  border: 1px solid #c9cfd5;
+  border-radius: 2px;
+  background: #fafafa;
+  color: #19232e;
   font: 700 .8125rem/1 var(--mono);
+  pointer-events: none;
 }
 .street-vehicle.is-selected {
-  outline: 2.5px solid #ffe066;
+  outline: 2px solid #bcfff6;
   outline-offset: 2px;
-  box-shadow: 0 0 0 1.5px #f4f7fc, inset 0 0 0 1.5px #f4f7fc, 0 4px 12px #000c;
+  box-shadow: 0 0 8px #bcfff640;
 }
-.street-vehicle.is-selected .veh-badge {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+.street-vehicle.is-selected .vehicle-art {
+  filter: drop-shadow(0 0 3px #bcfff680);
 }
 .street-vehicle.is-hinted {
   outline: 2.5px solid var(--accent);
@@ -1524,16 +1476,22 @@ body.clear-view .chat-balloon.is-baker { background: #000; color: #fff; border: 
 }
 .palette-description { color: var(--secondary); }
 .palette-chip {
+  position: relative;
   display: grid;
   place-items: center;
-  min-block-size: 44px;
-  border: 1.5px solid #05060acc;
-  border-block-end-width: 3px;
+  min-block-size: 64px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-block-end: 3px solid var(--sw-bg);
   border-radius: 6px;
-  background-color: var(--sw-bg);
-  color: var(--sw-fg);
+  background: var(--deep);
+  color: var(--text);
   font: 700 .8125rem/1 var(--mono);
-  box-shadow: inset 0 0 0 1px #f4f7fcb3;
+}
+.palette-chip .vehicle-art {
+  inset: 4px;
+  inline-size: calc(100% - 8px);
+  block-size: calc(100% - 8px);
 }
 .a11y-btn-row {
   display: flex;

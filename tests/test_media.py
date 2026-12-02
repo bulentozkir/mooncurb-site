@@ -30,6 +30,19 @@ class MediaTests(unittest.TestCase):
             for capture in cls.captures
             for folder in ("screenshots", "thumbnails")
         )
+        paints = re.search(r"const CAR_PAINTS = \[(.*?)\];", source, re.S)
+        if paints is None:
+            raise AssertionError("The fleet must declare its default selector paints")
+        paint_count = len(re.findall(r"#[0-9A-Fa-f]{6}", paints.group(1)))
+        selectors = re.search(r'const SELECTOR_ALPHABET = "([^"]+)"', source)
+        if selectors is None:
+            raise AssertionError("The fleet must declare its selector order")
+        cls.references.update(
+            f"assets/vehicles/car-{key.lower()}-{cells}-{axis}.webp"
+            for key in selectors.group(1)[:paint_count]
+            for cells in (2, 3)
+            for axis in ("h", "v")
+        )
 
     def test_local_asset_references_exist(self):
         self.assertTrue(self.references)
@@ -43,10 +56,10 @@ class MediaTests(unittest.TestCase):
                 with self.subTest(capture=capture, folder=folder):
                     self.assertTrue((ROOT / "assets" / folder / capture).is_file())
 
-    def test_screenshot_libraries_have_no_unreferenced_media(self):
+    def test_media_libraries_have_no_unreferenced_media(self):
         unused = sorted(
             path.relative_to(ROOT).as_posix()
-            for folder in ("screenshots", "thumbnails")
+            for folder in ("screenshots", "thumbnails", "vehicles")
             for path in (ROOT / "assets" / folder).iterdir()
             if path.is_file() and path.relative_to(ROOT).as_posix() not in self.references
         )

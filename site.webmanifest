@@ -60,35 +60,35 @@
   ],
   "screenshots": [
     {
-      "src": "assets/screenshots/gameplay-simple.webp?v=31",
+      "src": "assets/screenshots/gameplay-simple.webp?v=32",
       "sizes": "1280x718",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "2D-Simple wooden board"
+      "label": "Classic view with bold vehicle markings"
     },
     {
-      "src": "assets/screenshots/game-welcome.webp?v=31",
+      "src": "assets/screenshots/game-welcome.webp?v=32",
       "sizes": "1280x718",
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Welcome screen"
     },
     {
-      "src": "assets/screenshots/gameplay-illustrated.webp?v=31",
+      "src": "assets/screenshots/gameplay-illustrated.webp?v=32",
       "sizes": "1280x718",
       "type": "image/webp",
       "form_factor": "wide",
-      "label": "Illustrated 2.5D"
+      "label": "Illustrated 3D"
     },
     {
-      "src": "assets/screenshots/game-help.webp?v=31",
+      "src": "assets/screenshots/game-help.webp?v=32",
       "sizes": "1280x718",
       "type": "image/webp",
       "form_factor": "wide",
       "label": "Help and practice board"
     },
     {
-      "src": "assets/screenshots/bakery-dialogue.webp?v=31",
+      "src": "assets/screenshots/bakery-dialogue.webp?v=32",
       "sizes": "1280x718",
       "type": "image/webp",
       "form_factor": "wide",
