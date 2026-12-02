@@ -48,4 +48,25 @@ This design follows [Unslop](https://github.com/heydamir/unslop) by Damir Sokolo
 
 ## Search indexing
 
-After publishing, add `https://bulentozkir.github.io/mooncurb-site/` as a URL-prefix property in Google Search Console and submit [sitemap.xml](https://bulentozkir.github.io/mooncurb-site/sitemap.xml). Crawlers look for `robots.txt` at the host root rather than under the `/mooncurb-site/` project path, so submit the sitemap directly or reference it from a host-root `robots.txt` if present. Inspect the home and [trailer](./trailer.html) URLs once live and verify video indexing in Search Console.
+All six indexable pages ship their unique titles, descriptions, canonical URLs, social cards, and JSON-LD in the HTML, without requiring JavaScript. The homepage identifies the full game name in its main heading and discovers its stylesheet before its structured-data block. The responsive hero image retains high fetch priority without a competing preload, and the watch page's video poster is preloaded. Below-the-fold images remain lazy-loaded, and audio and video retain `preload="none"`.
+
+The language selector also translates search descriptions, social titles and descriptions, image descriptions where annotated, and Open Graph locales. Page, game, video, breadcrumb, and FAQ structured data stay synchronized with the rendered language; FAQ answers include all their visible explanatory paragraphs. Keep the six `meta_*_description` keys translated in every catalog, and keep the English HTML and JSON-LD values aligned with the English catalog.
+
+Language query parameters remain **UI preferences**, not independently indexed translations: GitHub Pages serves the same English HTML for every query string. Canonical and social URLs intentionally stay on the clean English URLs, and the sitemap lists those URLs only. Do not add `hreflang` links to these query variants; separately indexable translations would need their own pre-rendered HTML URLs and reciprocal language annotations.
+
+The sitemap uses full-size image URLs rather than gallery thumbnails. Its video title, description, file, and poster match the dedicated [watch page](./trailer.html). Update `lastmod` and the corresponding page's `dateModified` when that page's substantive content or metadata changes, not automatically on every deployment. Keep the actual trailer publication date distinct from page modification dates. Do not invent prices, reviews, ratings, or rich-result eligibility.
+
+Run the dependency-free checks before publishing:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+The SEO tests check static metadata and localization references, structured data against visible FAQ and breadcrumb content, sitemap coverage and dates, video metadata, image loading and poster preloading, and internal links and fragments. Browser checks should also cover a non-English language, Arabic right-to-left layout, switching back to English, mobile widths, and the nested custom 404 page.
+
+After publishing:
+
+1. Add `https://bulentozkir.github.io/mooncurb-site/` as a URL-prefix property in [Google Search Console](https://search.google.com/search-console/) and submit [sitemap.xml](https://bulentozkir.github.io/mooncurb-site/sitemap.xml). Submit the same sitemap in [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+2. Crawlers look for `robots.txt` at the **host root**, not under the `/mooncurb-site/` project path. Submit the sitemap directly or reference it from a host-root `robots.txt` in the host-root site's repository. This project cannot configure that file or host-wide HTTP redirects and caching headers.
+3. Inspect the home and [trailer](./trailer.html) URLs once live. Check the rendered HTML, canonical selection, video indexing, real HTTP 404 responses for missing URLs, and the [Rich Results Test](https://search.google.com/test/rich-results). Valid structured data does not guarantee a rich result; Google limits FAQ rich results to eligible government and health sites.
+4. Monitor mobile Core Web Vitals and indexing in Search Console. Use [PageSpeed Insights](https://pagespeed.web.dev/) on the published URLs; local checks cannot establish real-user performance or guarantee search rankings.

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "assets" / "js"
 TOKENS = re.compile(r"\{[a-z][a-z0-9_]*\}")
-HTML_KEYS = re.compile(r'\bdata-i18n(?:-alt|-title|-aria-label|-lightbox-title)?="(\w+)"')
+HTML_KEYS = re.compile(r'\bdata-i18n(?:-alt|-title|-aria-label|-lightbox-title|-content)?="(\w+)"')
 REQUESTED_ORDER = (
     "en-US ja ko es-419 pt-BR de fr-FR hi id ar zh-Hant es-ES it ru tr "
     "vi th pl en-GB nl zh-Hans fil ms uk sv fr-CA pt-PT bn ta cs"

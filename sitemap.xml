@@ -6,7 +6,7 @@
 >
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/bakery-dialogue.webp</image:loc>
     </image:image>
@@ -68,22 +68,25 @@
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/baker-portrait.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/art-board-downtown-illustrated.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/art-board-downtown-illustrated.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/art-start-city-dusk.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/art-start-city-dusk.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/thumbnails/art-bakery-suntzu-night.webp</image:loc>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/art/art-bakery-suntzu-night.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/trailer.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
+    <image:image>
+      <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer-poster.webp?v=24</image:loc>
+    </image:image>
     <video:video>
       <video:thumbnail_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer-poster.webp?v=24</video:thumbnail_loc>
-      <video:title>MoonCurb · Parking Rush v0.0.4 — Gameplay Trailer</video:title>
-      <video:description>Watch MoonCurb v0.0.4: clear a jam on an animated 3D street, switch to the high-contrast wooden board, and reach Juniper Street Bakery.</video:description>
+      <video:title>MoonCurb Gameplay Trailer | v0.0.4</video:title>
+      <video:description>Watch the 60-second MoonCurb Parking Rush v0.0.4 gameplay trailer: 3D streets, wooden puzzle boards, and the arrival at Juniper Street Bakery.</video:description>
       <video:content_loc>https://bulentozkir.github.io/mooncurb-site/assets/media/trailer.mp4?v=24</video:content_loc>
       <video:duration>60</video:duration>
       <video:publication_date>2026-11-30</video:publication_date>
@@ -91,19 +94,19 @@
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/support.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/faq.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/privacy.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://bulentozkir.github.io/mooncurb-site/copyright.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <image:image>
       <image:loc>https://bulentozkir.github.io/mooncurb-site/assets/screenshots/game-credits.webp</image:loc>
     </image:image>

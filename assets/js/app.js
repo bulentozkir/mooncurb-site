@@ -21,7 +21,10 @@
     alt: "alt",
     title: "title",
     "lightbox-title": "data-lightbox-title",
+    content: "content",
   };
+  const structuredData = [...document.querySelectorAll('script[type="application/ld+json"]')]
+    .map((script) => ({ script, data: JSON.parse(script.textContent) }));
   const tokenPattern = /\{([a-z][a-z0-9_]*)\}/g;
   const pendingTranslations = new Map();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -56,7 +59,7 @@
 
   function loadTranslations(code) {
     if (!pendingTranslations.has(code)) {
-      const url = new URL(`${code}.json?v=28`, localeDirectory);
+      const url = new URL(`${code}.json?v=29`, localeDirectory);
       const request = fetch(url).then(async (response) => {
         if (!response.ok) throw new Error(`Could not load ${url.pathname}: HTTP ${response.status}`);
         const table = await response.json();
@@ -105,6 +108,48 @@
     if (request === languageRequest) applyLanguage(code, updateUrl);
   }
 
+  function syncPageMetadata() {
+    const description = document.querySelector('meta[name="description"]')?.content;
+    const locale = document.querySelector('meta[property="og:locale"]');
+    if (locale) locale.content = languageByCode.get(currentLang.toLowerCase()).ogLocale;
+
+    const text = (element) => element.textContent.replace(/\s+/g, " ").trim();
+    const breadcrumbs = [...document.querySelectorAll(".breadcrumb-list li")].map(text);
+    structuredData.forEach(({ script, data }) => {
+      data["@graph"].forEach((entity) => {
+        if (entity["@type"] === "WebPage" || entity["@type"] === "FAQPage") {
+          entity.name = document.title;
+          entity.description = description;
+          entity.inLanguage = currentLang;
+        }
+        if (entity["@type"] === "WebSite") {
+          entity.description = description;
+          entity.inLanguage = currentLang;
+        }
+        if (entity["@type"] === "VideoGame" || entity["@type"] === "VideoObject") {
+          entity.description = description;
+        }
+        if (entity["@type"] === "VideoObject") entity.name = document.title;
+        if (entity["@type"] === "BreadcrumbList") {
+          entity.itemListElement.forEach((item, index) => {
+            item.name = breadcrumbs[index];
+          });
+        }
+        if (entity["@type"] === "FAQPage") {
+          entity.mainEntity = [...document.querySelectorAll(".faq-item")].map((item) => ({
+            "@type": "Question",
+            name: text(item.querySelector("summary")),
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: [...item.querySelectorAll("p[data-i18n]")].map(text).join(" "),
+            },
+          }));
+        }
+      });
+      script.textContent = JSON.stringify(data);
+    });
+  }
+
   function applyLanguage(code, updateUrl) {
     currentLang = code;
     try {
@@ -140,6 +185,7 @@
         if (english[key]) el.setAttribute(attribute, t(key));
       });
     }
+    syncPageMetadata();
 
     syncCurbDioramaState();
     renderQuoteLine(quoteIndex);
